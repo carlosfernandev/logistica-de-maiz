@@ -108,10 +108,10 @@
 - **Descripción:**
   Implementar el libro mayor de inventario (`movimientos_inventario`) donde el stock disponible por nodo y en tránsito se obtiene exclusivamente mediante agregación de movimientos (`entrada`, `salida`, `ajuste`, `reversa`), impidiendo alteraciones directas de saldo.
 - **Checklist de implementación:**
-  - [ ] Crear migración y modelo `MovimientoInventario` (`tenant_id`, `nodo_id`, `viaje_id`, `tipo`, `qq`, `motivo`, `referencia_type`, `referencia_id`, `user_id`).
-  - [ ] Implementar `InventarioService` con métodos atómicos para registrar entradas, salidas y reversas dentro de transacciones SQL.
-  - [ ] Exponer `GET /api/inventario` retornando el stock calculado por cada nodo del tenant y el total en tránsito.
-  - [ ] Exponer `POST /api/inventario/ajustes` exigiendo `motivo` obligatorio (`RF-041`).
+  - [x] Crear migración y modelo `MovimientoInventario` (`tenant_id`, `nodo_id`, `viaje_id`, `tipo`, `qq`, `motivo`, `referencia_type`, `referencia_id`, `user_id`).
+  - [x] Implementar `InventarioService` con métodos atómicos para registrar entradas, salidas y reversas dentro de transacciones SQL.
+  - [x] Exponer `GET /api/inventario` retornando el stock calculado por cada nodo del tenant y el total en tránsito.
+  - [x] Exponer `POST /api/inventario/ajustes` exigiendo `motivo` obligatorio (`RF-041`).
 - **Criterios de verificación:**
   - **Given** una recepción de entrada por `100 qq` y un despacho de salida por `40 qq` en el mismo nodo, **When** se consulta `GET /api/inventario`, **Then** el stock disponible reportado es exactamente `60.00 qq`.
   - **Given** una petición a `POST /api/inventario/ajustes` sin campo `motivo`, **When** se envía a la API, **Then** responde `HTTP 422 Unprocessable Entity`.

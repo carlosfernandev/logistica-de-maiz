@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\CuentaFinanciera;
 use App\Models\Finquero;
-use App\Models\MovimientoInventario;
 use App\Models\OrdenRecoleccion;
 use App\Models\Recepcion;
 use App\Models\User;
@@ -13,6 +12,8 @@ use Illuminate\Validation\ValidationException;
 
 class RecepcionService
 {
+    public function __construct(private readonly InventarioService $inventario) {}
+
     /**
      * Register the physical reception and its inventory entry atomically.
      *
@@ -46,16 +47,13 @@ class RecepcionService
 
             $orden->update(['estado' => 'concretada']);
 
-            MovimientoInventario::create([
-                'tenant_id' => $user->tenant_id,
-                'nodo_id' => $orden->nodo_id,
-                'tipo' => 'entrada',
-                'qq' => $recepcion->qq_reales,
-                'motivo' => 'Recepción en finca',
-                'referencia_type' => Recepcion::class,
-                'referencia_id' => $recepcion->id,
-                'user_id' => $user->id,
-            ]);
+            $this->inventario->registrarEntrada(
+                $orden->nodo_id,
+                (float) $recepcion->qq_reales,
+                $user,
+                'Recepción en finca',
+                $recepcion,
+            );
 
             return $recepcion->load(['orden.nodo.territorio', 'nodo.territorio']);
         });

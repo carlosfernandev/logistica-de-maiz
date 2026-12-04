@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CamionController;
 use App\Http\Controllers\CompradorController;
 use App\Http\Controllers\FinqueroController;
+use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\NodoController;
 use App\Http\Controllers\OrdenRecoleccionController;
 use App\Http\Controllers\RecepcionController;
@@ -52,4 +53,7 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::post('/viajes', [ViajeController::class, 'store']);
     Route::get('/viajes/{viaje}', [ViajeController::class, 'show']);
     Route::put('/viajes/{viaje}/cerrar', [ViajeController::class, 'cerrar']);
+
+    Route::get('/inventario', [InventarioController::class, 'index']);
+    Route::post('/inventario/ajustes', [InventarioController::class, 'ajuste']);
 });
