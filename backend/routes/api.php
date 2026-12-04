@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CamionController;
 use App\Http\Controllers\CompradorController;
 use App\Http\Controllers\FinqueroController;
 use App\Http\Controllers\NodoController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\RecepcionController;
 use App\Http\Controllers\TenantController;
 use App\Http\Controllers\TerritorioController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ViajeController;
 use App\Http\Resources\UserResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -44,4 +46,10 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
         ->middleware('role:Recolector,Jefe');
     Route::put('/recepciones/{recepcion}/precio', [RecepcionController::class, 'precio'])
         ->middleware('can:confirm-price');
+
+    Route::apiResource('camiones', CamionController::class)
+        ->parameters(['camiones' => 'camion']);
+    Route::post('/viajes', [ViajeController::class, 'store']);
+    Route::get('/viajes/{viaje}', [ViajeController::class, 'show']);
+    Route::put('/viajes/{viaje}/cerrar', [ViajeController::class, 'cerrar']);
 });

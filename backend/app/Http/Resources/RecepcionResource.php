@@ -23,6 +23,7 @@ class RecepcionResource extends JsonResource
             'tenant_id' => $this->tenant_id,
             'orden_recoleccion_id' => $this->orden_recoleccion_id,
             'nodo_id' => $this->nodo_id,
+            'viaje_id' => $this->viaje_id,
             'qq_reales' => $this->qq_reales,
             'humedad' => $this->humedad,
             'impurezas' => $this->impurezas,

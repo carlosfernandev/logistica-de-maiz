@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Hito 2 — `BE-04` completado; siguiente `BE-05`
+- **Fase actual:** Hito 2 — `BE-05` completado; siguiente `BE-06`
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -12,8 +12,8 @@
 - [x] `BE-02`: Autenticación JWT/Sanctum, CORS, Middleware Tenant y Policies -> **COMPLETADO**
 - [x] `BE-03`: CRUD Territorios, Nodos, Finqueros y Compradores -> **COMPLETADO**
 - [x] `BE-04`: Órdenes de recolección y Recepciones -> **COMPLETADO**
+- [x] `BE-05`: Camiones y Viajes (con cálculo de merma) -> **COMPLETADO**
 - [ ] `FE-01`: Base React SPA, Login JWT y Layout por rol
-- [ ] `BE-05`: Camiones y Viajes (con cálculo de merma)
 - [ ] `BE-06`: Motor de Stock derivado (`movimientos_inventario`)
 - [ ] `FE-02`: Vistas React de Catálogos, Recepción móvil (360px) y Viajes
 - [ ] `BE-07`: Pedidos de venta y Máquina de estados con rollback
@@ -40,6 +40,10 @@
 - `BE-04` implementado: migraciones `2026_12_04_000007`–`000010` (`ordenes_recoleccion`, `recepciones`, `movimientos_inventario`, `cuentas_financieras`), modelos con `BelongsToTenant`, `RecepcionService` transaccional, `OrdenRecoleccionController` y `RecepcionController`, `FormRequests` acotados al tenant y `Resources` planos.
 - `BE-04` flujo: `PUT /api/tenant/precios` (solo `Jefe`) configura `precio_base`/`precio_piso`/`precio_techo`; `POST /api/ordenes` (solo `Jefe`) exige una finca del tenant con `finquero`; `GET /api/ordenes` acepta `?estado=` y `?agrupar=canton` (devuelve `{grupos:[{canton, ordenes:[]}]}`); `PUT /api/ordenes/{id}/cancelar` exige `motivo` y solo aplica a órdenes `pendiente` sin recepción.
 - `BE-04` recepción: `POST /api/recepciones` (`Recolector`/`Jefe`) registra `qq_reales`, `humedad`, `impurezas`, `fecha_hora_real` y `observaciones`; marca la orden `concretada`, crea el `MovimientoInventario` de `entrada` y rechaza (`422`) una segunda recepción. `PUT /api/recepciones/{id}/precio` (gate `confirm-price`, solo `Jefe`) calcula `total = qq_reales * precio_final`, genera `CuentaFinanciera` `por_pagar` al finquero y devuelve `advertencia_precio` si el precio sale de `[piso, techo]` (sin advertencia si la banda es `null`). No se permite reconfirmar precio (`422`).
-- `BE-04` tablas compartidas: `movimientos_inventario` y `cuentas_financieras` se crearon en versión mínima para cumplir la transacción de recepción. **`BE-06` debe extender `movimientos_inventario` y `BE-08` debe extender `cuentas_financieras`; no las recreen.** `movimientos_inventario.viaje_id` quedó sin FK porque `viajes` se crea en `BE-05`; `BE-05` debe agregar la restricción.
+- `BE-04` tablas compartidas: `movimientos_inventario` y `cuentas_financieras` se crearon en versión mínima para cumplir la transacción de recepción. **`BE-06` debe extender `movimientos_inventario` y `BE-08` debe extender `cuentas_financieras`; no las recreen.** `BE-05` ya agregó la FK `movimientos_inventario.viaje_id → viajes`.
 - Verificación `BE-04`: `php artisan test` → 30 pruebas OK (253 aserciones), incluyendo `tests/Feature/BE04RecepcionTest.php` (9 pruebas); `vendor/bin/pint --test` PASS.
-- Siguiente tarea: `BE-05` (issue #5) — camiones y consolidación de viajes.
+- `BE-05` implementado: migraciones `2026_12_04_000011`–`000014` (`camiones`, `viajes`, `recepciones.viaje_id` y la FK pendiente de `movimientos_inventario.viaje_id`), modelos `Camion` y `Viaje` con `BelongsToTenant`, `ViajeService` transaccional, `CamionController`, `ViajeController`, `FormRequests` acotados al tenant y `Resources` con campos calculados.
+- `BE-05` flujo: `apiResource('camiones')` (`placa` única por tenant, `capacidad_qq`) usa el parámetro `{camion}`. `POST /api/viajes` recibe `camion_id`, `conductor_id`, `fecha` y `recepcion_ids` (una o más, del tenant y sin viaje previo); carga las recepciones en una transacción. `GET /api/viajes/{id}` devuelve `carga_total`, `capacidad_qq`, `excede_capacidad` y `exceso_qq` (exceso = `max(0, carga - capacidad)`). `PUT /api/viajes/{id}/cerrar` recibe `peso_entregado`, calcula `merma = carga_total - peso_entregado` y deja el viaje en `Cerrado`; re-cerrar o cerrar sin recepciones devuelve `422`.
+- Estados de `viajes.estado`: enum `Abierto`/`Cerrado` (capitalizado, alineado al criterio literal del backlog). `viajes.gastos_total` existe con default `0`; **`RF-034` (registro de gastos) no se implementó porque no está en el alcance de `BE-05`.**
+- Verificación `BE-05`: `php artisan test` → 35 pruebas OK (313 aserciones), incluyendo `tests/Feature/BE05ViajesTest.php` (5 pruebas, 60 aserciones); `vendor/bin/pint --test` PASS.
+- Siguiente tarea: `BE-06` (issue #6) — motor de stock derivado sobre `movimientos_inventario`.

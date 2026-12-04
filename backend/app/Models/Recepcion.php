@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
     'tenant_id',
     'orden_recoleccion_id',
     'nodo_id',
+    'viaje_id',
     'qq_reales',
     'humedad',
     'impurezas',
@@ -49,6 +50,11 @@ class Recepcion extends Model
     public function nodo(): BelongsTo
     {
         return $this->belongsTo(Nodo::class);
+    }
+
+    public function viaje(): BelongsTo
+    {
+        return $this->belongsTo(Viaje::class);
     }
 
     public function movimientosInventario(): MorphMany
