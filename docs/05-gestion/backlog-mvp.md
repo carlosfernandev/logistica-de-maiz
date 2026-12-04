@@ -77,11 +77,11 @@
 - **Descripción:**
   Implementar el flujo de compra en finca separando la planificación (`OrdenRecoleccion` creada por el Jefe), la captura física en campo (`Recepcion` registrada por el Recolector con peso real, humedad e impurezas) y la liquidación económica (`Jefe` confirma precio final dentro de la banda piso/techo configurada).
 - **Checklist de implementación:**
-  - [ ] Crear migraciones y modelos para `ordenes_recoleccion` y `recepciones` (incluyendo `qq_reales`, `humedad`, `impurezas`, `precio_final` nullable, `fecha_hora_real`).
-  - [ ] Implementar endpoint `PUT /api/tenant/precios` (`RF-025`) para configurar `precio_base`, `precio_piso` y `precio_techo`.
-  - [ ] Implementar `OrdenRecoleccionController` (`POST /api/ordenes`, `GET /api/ordenes` agrupable por cantón, `PUT /api/ordenes/{id}/cancelar` con motivo si no tiene recepción).
-  - [ ] Implementar `RecepcionController` (`POST /api/recepciones`) registrando datos físicos y generando movimiento de entrada en inventario dentro de `DB::transaction()`.
-  - [ ] Implementar endpoint exclusivo del `Jefe` (`PUT /api/recepciones/{id}/precio`) que confirma `precio_final`, calcula `total = qq_reales * precio_final` y devuelve bandera de advertencia si sale del rango `[piso, techo]` (`RF-026`).
+  - [x] Crear migraciones y modelos para `ordenes_recoleccion` y `recepciones` (incluyendo `qq_reales`, `humedad`, `impurezas`, `precio_final` nullable, `fecha_hora_real`).
+  - [x] Implementar endpoint `PUT /api/tenant/precios` (`RF-025`) para configurar `precio_base`, `precio_piso` y `precio_techo`.
+  - [x] Implementar `OrdenRecoleccionController` (`POST /api/ordenes`, `GET /api/ordenes` agrupable por cantón, `PUT /api/ordenes/{id}/cancelar` con motivo si no tiene recepción).
+  - [x] Implementar `RecepcionController` (`POST /api/recepciones`) registrando datos físicos y generando movimiento de entrada en inventario dentro de `DB::transaction()`.
+  - [x] Implementar endpoint exclusivo del `Jefe` (`PUT /api/recepciones/{id}/precio`) que confirma `precio_final`, calcula `total = qq_reales * precio_final` y devuelve bandera de advertencia si sale del rango `[piso, techo]` (`RF-026`).
 - **Criterios de verificación:**
   - **Given** una orden pendiente para una finca, **When** el `Recolector` envía `POST /api/recepciones` con `40 qq`, `13%` humedad y `1%` impurezas, **Then** se guarda la recepción sin precio final y se incrementa el stock.
   - **Given** una recepción registrada de `40 qq`, **When** el `Jefe` ejecuta `PUT /api/recepciones/{id}/precio` con `$18.00`, **Then** el sistema calcula `$720.00` y dispara la creación de la cuenta por pagar dentro de la misma transacción.

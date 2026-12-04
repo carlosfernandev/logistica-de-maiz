@@ -4,6 +4,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompradorController;
 use App\Http\Controllers\FinqueroController;
 use App\Http\Controllers\NodoController;
+use App\Http\Controllers\OrdenRecoleccionController;
+use App\Http\Controllers\RecepcionController;
 use App\Http\Controllers\TenantController;
 use App\Http\Controllers\TerritorioController;
 use App\Http\Controllers\UserController;
@@ -27,4 +29,19 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::apiResource('finqueros', FinqueroController::class);
     Route::apiResource('compradores', CompradorController::class)
         ->parameters(['compradores' => 'comprador']);
+
+    Route::put('/tenant/precios', [TenantController::class, 'updatePrecios'])
+        ->middleware('role:Jefe');
+
+    Route::get('/ordenes', [OrdenRecoleccionController::class, 'index']);
+    Route::post('/ordenes', [OrdenRecoleccionController::class, 'store'])
+        ->middleware('role:Jefe');
+    Route::get('/ordenes/{orden}', [OrdenRecoleccionController::class, 'show']);
+    Route::put('/ordenes/{orden}/cancelar', [OrdenRecoleccionController::class, 'cancelar'])
+        ->middleware('role:Jefe');
+
+    Route::post('/recepciones', [RecepcionController::class, 'store'])
+        ->middleware('role:Recolector,Jefe');
+    Route::put('/recepciones/{recepcion}/precio', [RecepcionController::class, 'precio'])
+        ->middleware('can:confirm-price');
 });

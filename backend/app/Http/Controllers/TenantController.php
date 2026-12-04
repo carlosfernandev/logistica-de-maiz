@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTenantRequest;
+use App\Http\Requests\UpdateTenantPricesRequest;
 use App\Http\Resources\TenantResource;
 use App\Http\Resources\UserResource;
 use App\Services\TenantRegistrationService;
@@ -26,5 +27,17 @@ class TenantController extends Controller
             'tenant' => new TenantResource($tenant),
             'user' => new UserResource($jefe->load('tenant')),
         ], Response::HTTP_CREATED);
+    }
+
+    /**
+     * Configure the tenant price band (base, floor and ceiling).
+     */
+    public function updatePrecios(UpdateTenantPricesRequest $request): TenantResource
+    {
+        $tenant = $request->user()->tenant;
+
+        $tenant->update($request->validated());
+
+        return new TenantResource($tenant);
     }
 }
