@@ -5,9 +5,9 @@
 Hoy el repositorio contiene la documentación (`docs/` v0.2), el handoff de
 agentes en `.agents/`, este archivo y el backend en `backend/`: **Laravel 13
 como API REST** montado sobre Docker Compose con **PostgreSQL 16**. El frontend
-(`frontend/`) todavía **no existe**. El ítem `BE-01` (esquema PostgreSQL y
-multitenancy) está implementado; el resto del backlog sigue pendiente. No
-inventes funcionalidades ni comandos fuera de lo que fija
+(`frontend/`) todavía **no existe**. El estado de implementación por issue se
+mantiene en `.agents/STATE.md`; consúltalo antes de trabajar. No inventes
+funcionalidades ni comandos fuera de lo que fija
 `docs/05-gestion/backlog-mvp.md`.
 
 Los comandos de backend se ejecutan **dentro de los contenedores** (el host no

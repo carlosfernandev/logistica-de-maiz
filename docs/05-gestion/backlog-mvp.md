@@ -140,10 +140,10 @@
 - **Descripción:**
   Implementar la gestión de pedidos de venta con estructura cabecera-detalle (`PedidoVenta` / `ItemPedido`), registro de número de factura externa y máquina de estados controlada (`Pendiente` $\rightarrow$ `Pagado` $\rightarrow$ `Procesando` $\rightarrow$ `Enviado` / `Cancelado`) con impacto transaccional en inventario.
 - **Checklist de implementación:**
-  - [ ] Crear migraciones y modelos `pedidos_venta` (`comprador_id`, `nodo_origen_id`, `fecha_entrega`, `numero_factura`, `estado`, `total`) e `items_pedido` (`pedido_venta_id`, `descripcion`, `qq_solicitados`, `precio_qq`, `subtotal`).
-  - [ ] Implementar `POST /api/pedidos` creando cabecera e ítems en estado `Pendiente` dentro de `DB::transaction()`, incluyendo alerta si `qq_solicitados > stock_disponible` (`RF-051`).
-  - [ ] Implementar `PUT /api/pedidos/{id}/estado` validando transiciones permitidas: al pasar a `Procesando` descuenta stock en `movimientos_inventario`; al pasar a `Enviado` registra entrega y dispara cuenta por cobrar; al pasar a `Cancelado` ejecuta rollback automático de inventario si ya había descontado stock.
-  - [ ] Implementar `PATCH /api/pedidos/{id}/factura` para registrar el `numero_factura` emitido externamente (`RF-055`).
+  - [x] Crear migraciones y modelos `pedidos_venta` (`comprador_id`, `nodo_origen_id`, `fecha_entrega`, `numero_factura`, `estado`, `total`) e `items_pedido` (`pedido_venta_id`, `descripcion`, `qq_solicitados`, `precio_qq`, `subtotal`).
+  - [x] Implementar `POST /api/pedidos` creando cabecera e ítems en estado `Pendiente` dentro de `DB::transaction()`, incluyendo alerta si `qq_solicitados > stock_disponible` (`RF-051`).
+  - [x] Implementar `PUT /api/pedidos/{id}/estado` validando transiciones permitidas: al pasar a `Procesando` descuenta stock en `movimientos_inventario`; al pasar a `Enviado` registra entrega y dispara cuenta por cobrar; al pasar a `Cancelado` ejecuta rollback automático de inventario si ya había descontado stock.
+  - [x] Implementar `PATCH /api/pedidos/{id}/factura` para registrar el `numero_factura` emitido externamente (`RF-055`).
 - **Criterios de verificación:**
   - **Given** un pedido de `50 qq` en estado `Pendiente`, **When** avanza a `Procesando` mediante `PUT /api/pedidos/{id}/estado`, **Then** el stock disponible se reduce en `50.00 qq` atómicamente.
   - **Given** el mismo pedido en estado `Procesando`, **When** cambia a `Cancelado`, **Then** se genera una reversa de inventario restaurando los `50.00 qq` al stock.

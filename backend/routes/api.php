@@ -7,6 +7,7 @@ use App\Http\Controllers\FinqueroController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\NodoController;
 use App\Http\Controllers\OrdenRecoleccionController;
+use App\Http\Controllers\PedidoVentaController;
 use App\Http\Controllers\RecepcionController;
 use App\Http\Controllers\TenantController;
 use App\Http\Controllers\TerritorioController;
@@ -53,6 +54,12 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::post('/viajes', [ViajeController::class, 'store']);
     Route::get('/viajes/{viaje}', [ViajeController::class, 'show']);
     Route::put('/viajes/{viaje}/cerrar', [ViajeController::class, 'cerrar']);
+
+    Route::get('/pedidos', [PedidoVentaController::class, 'index']);
+    Route::post('/pedidos', [PedidoVentaController::class, 'store'])->middleware('role:Jefe');
+    Route::get('/pedidos/{pedido}', [PedidoVentaController::class, 'show']);
+    Route::put('/pedidos/{pedido}/estado', [PedidoVentaController::class, 'cambiarEstado'])->middleware('role:Jefe');
+    Route::patch('/pedidos/{pedido}/factura', [PedidoVentaController::class, 'factura'])->middleware('role:Jefe');
 
     Route::get('/inventario', [InventarioController::class, 'index']);
     Route::post('/inventario/ajustes', [InventarioController::class, 'ajuste']);

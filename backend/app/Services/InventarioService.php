@@ -12,6 +12,19 @@ use Illuminate\Validation\ValidationException;
 
 class InventarioService
 {
+    /** Return ledger-derived stock for one node. */
+    public function stockDisponible(int $nodoId): float
+    {
+        return round((float) MovimientoInventario::query()
+            ->where('nodo_id', $nodoId)
+            ->selectRaw("COALESCE(SUM(CASE
+                WHEN tipo = 'entrada' THEN qq
+                WHEN tipo = 'salida' THEN -qq
+                WHEN tipo IN ('ajuste', 'reversa') THEN qq
+                ELSE 0 END), 0) as stock")
+            ->value('stock'),  2);
+    }
+
     /**
      * Register a stock entry atomically.
      */

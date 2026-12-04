@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Hito 2 — `BE-06` completado; siguiente `BE-07`
+- **Fase actual:** Hito 3 — `BE-07` completado; siguiente `BE-08`
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -16,7 +16,7 @@
 - [ ] `FE-01`: Base React SPA, Login JWT y Layout por rol
 - [x] `BE-06`: Motor de Stock derivado (`movimientos_inventario`) -> **COMPLETADO**
 - [ ] `FE-02`: Vistas React de Catálogos, Recepción móvil (360px) y Viajes
-- [ ] `BE-07`: Pedidos de venta y Máquina de estados con rollback
+- [x] `BE-07`: Pedidos de venta y Máquina de estados con rollback -> **COMPLETADO**
 - [ ] `BE-08`: Cuentas por pagar/cobrar y Movimientos financieros inmutables
 - [ ] `BE-09`: Job asíncrono de comprobante PDF / notificación
 - [ ] `BE-10`: Pruebas de integración y aislamiento multi-tenant
@@ -50,4 +50,7 @@
 - `BE-06` convención de signo: `entrada` suma `qq`, `salida` resta `qq`, y `ajuste`/`reversa` mueven un `qq` **firmado** (positivo aumenta, negativo disminuye). El stock por nodo se calcula por agregación `SUM(CASE ...)`, nunca con una columna editable.
 - `BE-06` endpoints: `GET /api/inventario` devuelve `{nodos:[{nodo_id,nombre,tipo,stock_qq}], stock_total, total_en_transito}`; `total_en_transito` suma `qq_reales` de recepciones cuyo viaje está `Abierto`. `POST /api/inventario/ajustes` exige `nodo_id` del tenant, `qq` distinto de cero y `motivo` obligatorio (`422` si falta).
 - Verificación `BE-06`: `php artisan test` → 40 pruebas OK (354 aserciones), incluyendo `tests/Feature/BE06InventarioTest.php` (5 pruebas, 41 aserciones); `vendor/bin/pint --test` PASS.
-- Siguiente tarea: `BE-07` (issue #7) — pedidos de venta y máquina de estados con rollback de inventario.
+- `BE-07` implementado: migraciones/modelos de pedidos de venta e ítems, `PedidoVentaService` transaccional y endpoints autenticados `GET/POST /api/pedidos`, `GET /api/pedidos/{id}`, `PUT /api/pedidos/{id}/estado` y `PATCH /api/pedidos/{id}/factura`. La creación informa stock disponible y alerta si la cantidad solicitada lo supera; solo permite procesar cuando hay stock suficiente. Al procesar registra una salida; al cancelar después de procesar crea reversa; al confirmar `Enviado` registra cantidad recibida y crea cuenta por cobrar con monto proporcional al precio unitario promedio del pedido. El número de factura solo puede registrarse una vez y no se admite para pedidos cancelados.
+- Autorización de pedidos: operaciones de escritura limitadas al rol `Jefe`; validación de comprador/nodo y resolución de pedidos bajo el tenant activo. Pruebas `tests/Feature/BE07PedidosTest.php` cubren creación, advertencia, transiciones, atomicidad de inventario, reversa, entrega, cuenta por cobrar, factura y aislamiento entre tenants.
+- Verificación `BE-07`: `php artisan test` → 45 pruebas OK (405 aserciones), incluida `tests/Feature/BE07PedidosTest.php` (5 pruebas).
+- Siguiente tarea: `BE-08` (issue #8) — cuentas por pagar/cobrar y movimientos financieros inmutables.
