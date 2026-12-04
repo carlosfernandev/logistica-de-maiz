@@ -1,0 +1,12 @@
+```mermaid
+stateDiagram-v2
+    [*] --> Pendiente : POST /api/pedidos
+    Pendiente --> Pagado : Pago validado
+    Pendiente --> Procesando : Preparación de stock
+    Pendiente --> Cancelado : Anulación
+    Pagado --> Procesando : Preparación de stock
+    Pagado --> Cancelado : Anulación (Rollback)
+    Procesando --> Enviado : Despacho / Entrega confirmada
+    Procesando --> Cancelado : Anulación (Rollback stock)
+    Enviado --> [*]
+    Cancelado --> [*]

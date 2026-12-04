@@ -1,0 +1,11 @@
+# Control de cambios de la documentación
+
+> Versión 0.2 · 04/12/2026
+
+## Historial de versiones
+
+| Versión | Fecha | Autor | Descripción del cambio | Archivos afectados |
+|---|---|---|---|---|
+| **0.1-borrador** | 03/12/2026 | Autor del proyecto | Levantamiento inicial del SRS monolítico. | `srs.md` |
+| **0.1-modular** | 04/12/2026 | Equipo técnico | División en estructura modular `docs/` (`01-requerimientos` a `05-gestion`). | Todos los archivos en `docs/` |
+| **0.2** | 04/12/2026 | Equipo técnico | Alineación con `U3 T4`: arquitectura API RESTful Stateless (JSON) + SPA, PostgreSQL como motor ACID, autenticación JWT/Sanctum con Middleware Tenant, cabecera-detalle en `PedidoVenta`/`ItemPedido`, máquina de estados de pedido, colas asíncronas (`Laravel Jobs`) e incorporación de `impurezas` en `Recepcion` y exclusividad del Jefe en `RF-003`. | `srs.md`, `requerimientos-funcionales.md`, `requerimientos-no-funcionales.md`, `modelo-de-dominio.md`, `c4-contexto.md`, `multitenancy.md`, `adr-0001`, `adr-0002`, `control-de-cambios.md` |
