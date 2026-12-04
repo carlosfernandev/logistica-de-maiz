@@ -28,11 +28,11 @@
 - **Descripción:**
   Implementar autenticación *Stateless* basada en tokens Bearer (Sanctum/JWT), habilitar CORS para el cliente React SPA, crear el middleware de resolución de contexto de tenant y restringir las acciones según el rol del usuario (`Jefe`, `Recolector`, `Conductor`, `Admin`).
 - **Checklist de implementación:**
-  - [ ] Configurar Sanctum/JWT para emisión de tokens API sin sesiones en servidor y configurar `config/cors.php` para el origen de Vite/React.
-  - [ ] Implementar `AuthController` con `POST /api/login` (retorna token, datos del usuario, rol y tenant) y `POST /api/logout`.
-  - [ ] Implementar `ResolveTenantMiddleware` que valida el usuario autenticado, verifica su `tenant_id` y lo vincula en el contenedor de servicios de Laravel.
-  - [ ] Crear `Policies` o middleware de rol para garantizar que solo `Jefe` pueda confirmar precios finales (`RF-022`) y ejecutar operaciones financieras (`RF-062`, `RF-064`).
-  - [ ] Implementar endpoint `POST /api/tenants` y `POST /api/users` para alta de tenants y usuarios por rol.
+  - [x] Configurar Sanctum/JWT para emisión de tokens API sin sesiones en servidor y configurar `config/cors.php` para el origen de Vite/React.
+  - [x] Implementar `AuthController` con `POST /api/login` (retorna token, datos del usuario, rol y tenant) y `POST /api/logout`.
+  - [x] Implementar `ResolveTenantMiddleware` que valida el usuario autenticado, verifica su `tenant_id` y lo vincula en el contenedor de servicios de Laravel.
+  - [x] Crear `Policies` o middleware de rol para garantizar que solo `Jefe` pueda confirmar precios finales (`RF-022`) y ejecutar operaciones financieras (`RF-062`, `RF-064`).
+  - [x] Implementar endpoint `POST /api/tenants` y `POST /api/users` para alta de tenants y usuarios por rol.
 - **Criterios de verificación:**
   - **Given** una petición a una ruta protegida sin cabecera `Authorization: Bearer`, **When** llega a la API, **Then** responde `HTTP 401 Unauthenticated`.
   - **Given** un usuario autenticado con rol `Recolector`, **When** intenta acceder a endpoints de aprobación de precio o movimientos financieros, **Then** el sistema rechaza la petición con `HTTP 403 Forbidden`.
