@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Hito 1 — `BE-02` completado; siguiente `BE-03`
+- **Fase actual:** Hito 1 — `BE-03` completado; siguiente `BE-04`
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -10,7 +10,7 @@
 ## Estado de Issues del MVP
 - [x] `BE-01`: Esquema inicial PostgreSQL y Multitenancy (`BelongsToTenant`) -> **COMPLETADO**
 - [x] `BE-02`: Autenticación JWT/Sanctum, CORS, Middleware Tenant y Policies -> **COMPLETADO**
-- [ ] `BE-03`: CRUD Territorios, Nodos, Finqueros y Compradores -> **SIGUIENTE TAREA**
+- [x] `BE-03`: CRUD Territorios, Nodos, Finqueros y Compradores -> **COMPLETADO**
 - [ ] `FE-01`: Base React SPA, Login JWT y Layout por rol
 - [ ] `BE-04`: Órdenes de recolección y Recepciones
 - [ ] `BE-05`: Camiones y Viajes (con cálculo de merma)
@@ -32,4 +32,9 @@
 - Middleware `tenant` (`ResolveTenantMiddleware`) deriva el tenant del usuario autenticado y lo expone en `TenantContext` con limpieza por petición; middleware `role` (`EnsureRole`) aplica `403` por rol. Gates en `AppServiceProvider`: `confirm-price` y `manage-finances` (solo `Jefe`), `manage-users` (`Jefe`/`Admin`).
 - Se publicó la migración `2026_12_04_191940_create_personal_access_tokens_table.php` (faltaba; Sanctum la requiere para emitir tokens). `phpunit.xml` apunta a PostgreSQL (`logistica_maiz_test`, host `db`) y se agregó `tests/Feature/BE02AuthTest.php` (9 pruebas, 46 aserciones).
 - Verificación `BE-02`: `php artisan test` → 11 pruebas OK (48 aserciones); CORS preflight `204` con `Access-Control-Allow-Origin` de Vite; `GET /api/user` sin token → `401`; `Recolector` en `POST /api/users` → `403`; alta de tenant → `201` y aislamiento por `tenant_id` confirmado.
-- Siguiente tarea: `BE-03` (issue #3) — CRUD de territorios, nodos, finqueros y compradores (`RF-010` a `RF-013`).
+- `BE-03` implementado: `GET /api/territorios` (catálogo compartido, filtros `provincia`/`canton`/`parroquia`) y `apiResource` de `nodos`, `finqueros` y `compradores`. `NodoController` filtra por `tipo`, `territorio_id`, `finquero_id`, `provincia`, `canton` y `parroquia`. `FinqueroService` asocia/sincroniza fincas (`nodos` de tipo `finca`) dentro de `DB::transaction()`.
+- Aislamiento en `BE-03`: como el *route-model binding* implícito corre antes del middleware `tenant`, los controladores reciben `int $id` y resuelven con `findOrFail()` ya con el Global Scope activo; un ID de otro tenant devuelve `404`. `apiResource('compradores')` se corrigió con `->parameters(['compradores' => 'comprador'])`.
+- `BE-03` validaciones: `NodoRequest` acota `unique` de `nombre` y `exists` de `finquero_id` al `tenant_id` activo y prohíbe `finquero_id` salvo `tipo=finca`; `FinqueroRequest` valida que las fincas sean `nodos` del tenant y de tipo `finca`.
+- Serialización: `JsonResource::withoutWrapping()` en `AppServiceProvider` deja las respuestas JSON planas (sin clave `data`) para requests y colecciones.
+- Verificación `BE-03`: `php artisan test` → 21 pruebas OK (158 aserciones), incluyendo `tests/Feature/BE03CatalogsTest.php` (10 pruebas); `vendor/bin/pint --test` PASS.
+- Siguiente tarea: `BE-04` (issue #4) — órdenes de recolección y recepciones.

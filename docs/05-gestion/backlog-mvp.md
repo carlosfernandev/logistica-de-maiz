@@ -44,11 +44,11 @@
 - **Descripción:**
   Exponer los *Resource Controllers* RESTful en formato JSON para consultar el catálogo compartido de territorios y administrar nodos (fincas, centros de acopio, bodegas, puntos de venta), finqueros y compradores dentro del tenant activo.
 - **Checklist de implementación:**
-  - [ ] Crear endpoint `GET /api/territorios` (solo lectura compartido) con filtros opcionales por provincia/cantón.
-  - [ ] Implementar `NodoController` (`GET`, `POST`, `PUT`, `DELETE` en `/api/nodos`) con filtro por `canton_id` / `parroquia_id` (`RF-014`).
-  - [ ] Implementar `FinqueroController` (`/api/finqueros`) permitiendo asociar una o más fincas (`nodos` de tipo `finca`).
-  - [ ] Implementar `CompradorController` (`/api/compradores`) con nombre, teléfono y punto de entrega.
-  - [ ] Crear `FormRequests` validando reglas `exists` y `unique` acotadas estrictamente al `tenant_id` activo y transformar respuestas con `ApiResource`.
+  - [x] Crear endpoint `GET /api/territorios` (solo lectura compartido) con filtros opcionales por provincia/cantón.
+  - [x] Implementar `NodoController` (`GET`, `POST`, `PUT`, `DELETE` en `/api/nodos`) con filtro por `canton_id` / `parroquia_id` (`RF-014`).
+  - [x] Implementar `FinqueroController` (`/api/finqueros`) permitiendo asociar una o más fincas (`nodos` de tipo `finca`).
+  - [x] Implementar `CompradorController` (`/api/compradores`) con nombre, teléfono y punto de entrega.
+  - [x] Crear `FormRequests` validando reglas `exists` y `unique` acotadas estrictamente al `tenant_id` activo y transformar respuestas con `ApiResource`.
 - **Criterios de verificación:**
   - **Given** dos usuarios de tenants distintos, **When** ambos consultan `GET /api/territorios`, **Then** reciben exactamente el mismo catálogo de Ecuador.
   - **Given** un finquero creado en `Tenant A`, **When** `Tenant B` consulta `GET /api/finqueros` o intenta ver su detalle por ID, **Then** el listado aparece vacío y el acceso directo devuelve `HTTP 404`.
