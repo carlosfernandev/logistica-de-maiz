@@ -155,11 +155,11 @@
 - **Descripción:**
   Implementar el subsistema financiero exclusivo del rol `Jefe` con generación automática de cuentas por pagar (al confirmar precio de recepción) y cuentas por cobrar (al confirmar entrega de pedido), registro de abonos parciales o totales e inmutabilidad estricta (prohibido `DELETE`, solo reversas con motivo).
 - **Checklist de implementación:**
-  - [ ] Crear migraciones y modelos `cuentas_financieras` (`tipo`: `por_pagar`/`por_cobrar`, `entidad_type`, `entidad_id`, `origen_type`, `origen_id`, `monto_total`, `saldo_pendiente`, `estado`) y `movimientos_financieros` (`cuenta_id`, `tipo`: `pago`/`cobro`/`reversa`, `monto`, `metodo`: `efectivo`/`transferencia`, `motivo`, `user_id`).
-  - [ ] Bloquear físicamente el borrado en el modelo `MovimientoFinanciero` (evento `deleting` lanza excepción HTTP 403/405) y eliminar ruta `DELETE`.
-  - [ ] Implementar `POST /api/finanzas/movimientos` (solo `Jefe`) para registrar pagos/cobros parciales o totales recalculando `saldo_pendiente` dentro de `DB::transaction()`.
-  - [ ] Implementar `POST /api/finanzas/movimientos/{id}/reversar` exigiendo `motivo` obligatorio y restaurando el saldo de la cuenta.
-  - [ ] Implementar `GET /api/finanzas/saldos` mostrando deuda acumulada por finquero y por comprador.
+  - [x] Crear migraciones y modelos `cuentas_financieras` (`tipo`: `por_pagar`/`por_cobrar`, `entidad_type`, `entidad_id`, `origen_type`, `origen_id`, `monto_total`, `saldo_pendiente`, `estado`) y `movimientos_financieros` (`cuenta_id`, `tipo`: `pago`/`cobro`/`reversa`, `monto`, `metodo`: `efectivo`/`transferencia`, `motivo`, `user_id`). `cuentas_financieras` ya existía desde BE-04 y se reutilizó.
+  - [x] Bloquear físicamente el borrado en el modelo `MovimientoFinanciero` (evento `deleting` lanza excepción HTTP 403/405) y eliminar ruta `DELETE`.
+  - [x] Implementar `POST /api/finanzas/movimientos` (solo `Jefe`) para registrar pagos/cobros parciales o totales recalculando `saldo_pendiente` dentro de `DB::transaction()`.
+  - [x] Implementar `POST /api/finanzas/movimientos/{id}/reversar` exigiendo `motivo` obligatorio y restaurando el saldo de la cuenta.
+  - [x] Implementar `GET /api/finanzas/saldos` mostrando deuda acumulada por finquero y por comprador.
 - **Criterios de verificación:**
   - **Given** un finquero con dos cuentas por pagar pendientes de `$300` y `$200`, **When** se registra un pago parcial de `$200` en efectivo, **Then** el saldo individual de esa cuenta queda en `$100` y el saldo total del finquero en `$300`.
   - **Given** un movimiento financiero registrado, **When** se intenta eliminar o se solicita una reversa sin motivo, **Then** la API rechaza la operación; al enviar motivo válido, crea un movimiento de reversa y restaura el saldo.

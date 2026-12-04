@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Hito 3 — `BE-07` completado; siguiente `BE-08`
+- **Fase actual:** Hito 3 — `BE-08` completado; siguiente `BE-09`
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -17,7 +17,7 @@
 - [x] `BE-06`: Motor de Stock derivado (`movimientos_inventario`) -> **COMPLETADO**
 - [ ] `FE-02`: Vistas React de Catálogos, Recepción móvil (360px) y Viajes
 - [x] `BE-07`: Pedidos de venta y Máquina de estados con rollback -> **COMPLETADO**
-- [ ] `BE-08`: Cuentas por pagar/cobrar y Movimientos financieros inmutables
+- [x] `BE-08`: Cuentas por pagar/cobrar y Movimientos financieros inmutables -> **COMPLETADO**
 - [ ] `BE-09`: Job asíncrono de comprobante PDF / notificación
 - [ ] `BE-10`: Pruebas de integración y aislamiento multi-tenant
 - [ ] `FE-03`: Vistas React de Pedidos y Control Financiero
@@ -53,4 +53,8 @@
 - `BE-07` implementado: migraciones/modelos de pedidos de venta e ítems, `PedidoVentaService` transaccional y endpoints autenticados `GET/POST /api/pedidos`, `GET /api/pedidos/{id}`, `PUT /api/pedidos/{id}/estado` y `PATCH /api/pedidos/{id}/factura`. La creación informa stock disponible y alerta si la cantidad solicitada lo supera; solo permite procesar cuando hay stock suficiente. Al procesar registra una salida; al cancelar después de procesar crea reversa; al confirmar `Enviado` registra cantidad recibida y crea cuenta por cobrar con monto proporcional al precio unitario promedio del pedido. El número de factura solo puede registrarse una vez y no se admite para pedidos cancelados.
 - Autorización de pedidos: operaciones de escritura limitadas al rol `Jefe`; validación de comprador/nodo y resolución de pedidos bajo el tenant activo. Pruebas `tests/Feature/BE07PedidosTest.php` cubren creación, advertencia, transiciones, atomicidad de inventario, reversa, entrega, cuenta por cobrar, factura y aislamiento entre tenants.
 - Verificación `BE-07`: `php artisan test` → 45 pruebas OK (405 aserciones), incluida `tests/Feature/BE07PedidosTest.php` (5 pruebas).
-- Siguiente tarea: `BE-08` (issue #8) — cuentas por pagar/cobrar y movimientos financieros inmutables.
+- `BE-08` implementado: se reutiliza `cuentas_financieras` creada en BE-04 y se añade la migración/modelo `MovimientoFinanciero` con referencias a cuenta y a movimiento original, método, motivo, usuario, fecha y saldos anterior/posterior para auditoría. `FinanzasService` registra pagos/cobros parciales o totales bajo bloqueo transaccional, recalcula estados de cuenta, permite una sola reversa por movimiento original y restaura saldo; el modelo lanza `403` al intentar eliminar movimientos.
+- Endpoints financieros disponibles solo para `Jefe`: `POST /api/finanzas/movimientos`, `POST /api/finanzas/movimientos/{id}/reversar` y `GET /api/finanzas/saldos`. Los saldos agrupan cuentas pendientes por finquero y comprador. No se define ruta DELETE.
+- Pruebas `tests/Feature/BE08FinanzasTest.php` cubren abonos y cobros, límite de saldo, autorización, reversas con motivo, inmutabilidad y aislamiento multi-tenant.
+- Verificación `BE-08`: `php artisan test` → 50 pruebas OK (468 aserciones), incluida `tests/Feature/BE08FinanzasTest.php` (5 pruebas).
+- Siguiente tarea: `BE-09` (issue #9) — job asíncrono de comprobante PDF / notificación.

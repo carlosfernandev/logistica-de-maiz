@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CamionController;
 use App\Http\Controllers\CompradorController;
 use App\Http\Controllers\FinqueroController;
+use App\Http\Controllers\FinanzasController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\NodoController;
 use App\Http\Controllers\OrdenRecoleccionController;
@@ -60,6 +61,12 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::get('/pedidos/{pedido}', [PedidoVentaController::class, 'show']);
     Route::put('/pedidos/{pedido}/estado', [PedidoVentaController::class, 'cambiarEstado'])->middleware('role:Jefe');
     Route::patch('/pedidos/{pedido}/factura', [PedidoVentaController::class, 'factura'])->middleware('role:Jefe');
+
+    Route::prefix('finanzas')->middleware('role:Jefe')->group(function (): void {
+        Route::get('/saldos', [FinanzasController::class, 'saldos']);
+        Route::post('/movimientos', [FinanzasController::class, 'movimiento']);
+        Route::post('/movimientos/{movimiento}/reversar', [FinanzasController::class, 'reversar']);
+    });
 
     Route::get('/inventario', [InventarioController::class, 'index']);
     Route::post('/inventario/ajustes', [InventarioController::class, 'ajuste']);

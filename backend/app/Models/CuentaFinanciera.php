@@ -6,6 +6,7 @@ use App\Traits\BelongsToTenant;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'tenant_id',
@@ -43,5 +44,10 @@ class CuentaFinanciera extends Model
     public function origen(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    public function movimientos(): HasMany
+    {
+        return $this->hasMany(MovimientoFinanciero::class, 'cuenta_id');
     }
 }
