@@ -23,4 +23,5 @@
 - [ ] `FE-03`: Vistas React de Pedidos y Control Financiero
 
 ## Notas de continuidad para el siguiente agente
-- Pendiente crear los issues en GitHub usando `gh cli` a partir de `docs/05-gestion/backlog-mvp.md` (o iniciar directamente `BE-01`).
+- Issues del MVP creados en GitHub (#1 a #13) desde `docs/05-gestion/backlog-mvp.md`, agrupados en los milestones `Hito 1`, `Hito 2` y `Hito 3`.
+- Siguiente tarea: iniciar `BE-01` (issue #1).

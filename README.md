@@ -11,11 +11,13 @@ Lee en orden: primero el qué (requerimientos), luego el modelo, después el có
 
 | Carpeta | Contenido | Pregunta que responde |
 |---|---|---|
-| [`01-requerimientos/`](01-requerimientos/) | SRS, glosario, necesidades, RF, RNF, casos de uso, preguntas abiertas | ¿Qué necesita el cliente y qué debe hacer el sistema? |
-| [`02-modelos/`](02-modelos/) | Modelo de dominio, DFD, fuentes de diagramas | ¿Qué entidades y flujos de datos existen? |
-| [`03-arquitectura/`](03-arquitectura/) | C4, multitenancy, ADR | ¿Cómo se construye y por qué así? |
-| [`04-pruebas/`](04-pruebas/) | Matriz de trazabilidad, casos de prueba | ¿Cómo se comprueba que se cumplió? |
-| [`05-gestion/`](05-gestion/) | Control de cambios, riesgos y supuestos | ¿Cómo se gobiernan los cambios? |
+| [`01-requerimientos/`](docs/01-requerimientos/) | SRS, glosario, necesidades, RF, RNF, casos de uso, preguntas abiertas | ¿Qué necesita el cliente y qué debe hacer el sistema? |
+| [`02-modelos/`](docs/02-modelos/) | Modelo de dominio, DFD, fuentes de diagramas | ¿Qué entidades y flujos de datos existen? |
+| [`03-arquitectura/`](docs/03-arquitectura/) | C4, multitenancy, ADR | ¿Cómo se construye y por qué así? |
+| [`04-pruebas/`](docs/04-pruebas/) | Matriz de trazabilidad, casos de prueba | ¿Cómo se comprueba que se cumplió? |
+| [`05-gestion/`](docs/05-gestion/) | Control de cambios, riesgos y supuestos | ¿Cómo se gobiernan los cambios? |
+| [`06-wireframes/`](docs/06-wireframes/) | Wireframes ASCII de baja fidelidad (`WF-01` a `WF-06`) | ¿Cómo se ve cada pantalla? |
+| [`07-ui/`](docs/07-ui/) | Sistema de diseño e identidad visual | ¿Cómo se ve y se siente la interfaz? |
 
 ## Convenciones
 
@@ -38,3 +40,5 @@ La documentación se está generando por partes a partir del SRS original (docum
 | 4 | `02-modelos/` (`modelo-de-dominio.md`, `dfd-nivel-0.md`, `diagramas/*.mmd`) | ✅ Entregada |
 | 5 | `03-arquitectura/` (`c4-contexto.md`, `multitenancy.md`, `adr/adr-0001`, `adr/adr-0002`) | ✅ Entregada |
 | 6 | `04-pruebas/` (`matriz-de-trazabilidad.md`, `casos-de-prueba.md`), `05-gestion/` (`riesgos-y-supuestos.md`, `control-de-cambios.md`) | ✅ Entregada |
+| 7 | `06-wireframes/` (`WIREFRAMES.md`, `WF-01` a `WF-06`), `05-gestion/backlog-mvp.md` | ✅ Entregada |
+| 8 | `07-ui/` (`ui-design.md`, `ui-identity.jpeg`) | ✅ Entregada |

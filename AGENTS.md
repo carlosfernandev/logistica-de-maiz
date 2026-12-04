@@ -29,7 +29,7 @@ Antes de proponer o escribir código:
 
 1. Lee `.agents/STATE.md` para saber qué issue (`BE-xx` o `FE-xx`) está en curso
    y qué se hizo en la sesión anterior.
-2. Lee la especificación del módulo correspondiente en `docs/` (SRS v0.2) y, si trabajas en interfaz, consulta `docs/03-arquitectura/ui-design.md` y `docs/03-arquitectura/wireframes.md`.
+2. Lee la especificación del módulo correspondiente en `docs/` (SRS v0.2) y, si trabajas en interfaz, consulta `docs/07-ui/ui-design.md` y `docs/06-wireframes/WIREFRAMES.md`.
 3. Lee el `SKILL.md` que corresponda a tu capa: `.agents/skills/laravel-api-mvp/`
    para backend o `.agents/skills/react-spa-mvp/` para frontend. No cargues la
    que no usás.
