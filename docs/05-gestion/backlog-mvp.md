@@ -186,9 +186,9 @@
 - **Descripción:**
   Crear la batería de pruebas automatizadas (`Pest` / `PHPUnit`) que valide el flujo operativo completo de extremo a extremo y certifique cero filtraciones de datos entre tenants en los endpoints principales.
 - **Checklist de implementación:**
-  - [ ] Crear test de aislamiento cruzado (`TenantIsolationTest`): `Tenant B` intenta leer, editar o cambiar estado de órdenes, recepciones, viajes, pedidos y cuentas de `Tenant A` recibiendo `404`.
-  - [ ] Crear test de permisos por rol (`RoleAuthorizationTest`): `Recolector` intenta aprobar precio de recepción o registrar pago recibiendo `403`.
-  - [ ] Crear test de flujo end-to-end (`AcopioVentaFlowTest`): Orden $\rightarrow$ Recepción $\rightarrow$ Precio Final $\rightarrow$ Viaje con merma $\rightarrow$ Pedido `Procesando` $\rightarrow$ `Cancelado` (rollback stock) $\rightarrow$ Nuevo Pedido `Enviado` $\rightarrow$ Pago parcial y reversa.
+  - [x] Crear test de aislamiento cruzado (`TenantIsolationTest`): `Tenant B` intenta leer, editar o cambiar estado de órdenes, recepciones, viajes, pedidos y cuentas de `Tenant A` recibiendo `404`.
+  - [x] Crear test de permisos por rol (`RoleAuthorizationTest`): `Recolector` intenta aprobar precio de recepción o registrar pago recibiendo `403`.
+  - [x] Crear test de flujo end-to-end (`AcopioVentaFlowTest`): Orden $\rightarrow$ Recepción $\rightarrow$ Precio Final $\rightarrow$ Viaje con merma $\rightarrow$ Pedido `Procesando` $\rightarrow$ `Cancelado` (rollback stock) $\rightarrow$ Nuevo Pedido `Enviado` $\rightarrow$ Pago parcial y reversa.
 - **Criterios de verificación:**
   - **Given** la suite completa en `tests/Feature/`, **When** se ejecuta `php artisan test`, **Then** el 100 % de las pruebas pasan en verde sin errores ni fugas entre tenants.
 

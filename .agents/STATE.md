@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Hito 3 — `BE-09` completado; siguiente `BE-10`
+- **Fase actual:** Hito 3 — `BE-10` completado; siguiente `FE-01`
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -19,7 +19,7 @@
 - [x] `BE-07`: Pedidos de venta y Máquina de estados con rollback -> **COMPLETADO**
 - [x] `BE-08`: Cuentas por pagar/cobrar y Movimientos financieros inmutables -> **COMPLETADO**
 - [x] `BE-09`: Job asíncrono de comprobante PDF / notificación -> **COMPLETADO**
-- [ ] `BE-10`: Pruebas de integración y aislamiento multi-tenant
+- [x] `BE-10`: Pruebas de integración y aislamiento multi-tenant -> **COMPLETADO**
 - [ ] `FE-03`: Vistas React de Pedidos y Control Financiero
 
 ## Notas de continuidad para el siguiente agente
@@ -60,4 +60,7 @@
 - `BE-09` implementado: `QUEUE_CONNECTION=database` ya estaba configurado en `.env`/`.env.example`, y la migración base ya crea `jobs` en PostgreSQL. Se agregó `barryvdh/laravel-dompdf`, plantilla HTML escapada, campos `comprobante_path`, tabla tenant-scoped `notificaciones_pedido` y `GenerarComprobantePedidoJob`. La transición a `Enviado` encola un comprobante de entrega y los cobros de cuentas por cobrar asociadas a pedidos encolan el recibo de pago. El job genera PDF en `storage/app/comprobantes/`, guarda su ruta y registra notificación de forma idempotente; `GET /api/pedidos/{id}/comprobante` descarga el archivo bajo el tenant activo.
 - Pruebas `tests/Feature/BE09ComprobantesTest.php` verifican respuesta HTTP inmediata con trabajo encolado en PostgreSQL, ejecución de `queue:work --once`, PDF descargable, registro de notificación, trabajo por cobro de pedido y aislamiento entre tenants.
 - Verificación `BE-09`: `php artisan test` → 52 pruebas OK (490 aserciones); también se ejecutó `php artisan queue:work --once` dentro del contenedor.
-- Siguiente tarea: `BE-10` (issue #10) — pruebas de integración completas y aislamiento multi-tenant.
+- `BE-10` implementado: `TenantIsolationTest` comprueba lecturas y mutaciones cruzadas en órdenes, recepciones, viajes, pedidos, comprobantes y finanzas; los IDs de cuentas ajenas se rechazan por validación y los movimientos ajenos no se pueden reversar. `RoleAuthorizationTest` verifica que `Recolector` recibe `403` para confirmar precios y registrar pagos. `AcopioVentaFlowTest` recorre orden, recepción, precio final, viaje con merma, pedido cancelado con reversa de stock, pedido enviado, cobro parcial y reversa.
+- Se configura `QUEUE_CONNECTION=database` en `backend/phpunit.xml`, alineando los tests con la cola asíncrona de PostgreSQL.
+- Verificación `BE-10`: `docker compose exec -T app php artisan test` → 55 pruebas OK (553 aserciones).
+- Siguiente tarea: `FE-01` (issue #11) — Base React SPA, Login JWT y Layout por rol.
