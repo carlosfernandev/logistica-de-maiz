@@ -1,76 +1,85 @@
 # AGENTS.md — Sistema de Gestión de Acopio y Logística de Maíz
 
-## Qué es este repositorio
+## 1. Estado actual y alcance del repositorio
 
-Repositorio **solo de documentación** para un SaaS multitenant de acopio y
-logística de maíz. No hay código de aplicación, manifiestos de paquetes, build,
-tests, lint ni CI: **no inventes ni ejecutes comandos de ese tipo**.
+Hoy el repositorio contiene **solo documentación** (`docs/` v0.2), el handoff de
+agentes en `.agents/` y este archivo. **No existen todavía** `backend/`,
+`frontend/`, `composer.json`, `package.json`, build, tests ni CI. No inventes ni
+ejecutes comandos de ese tipo hasta que el esqueleto esté creado.
 
-El árbol `docs/` está pensado para colocarse en la raíz de un futuro proyecto
-Laravel, junto a `app/` y `tests/` (ver `docs/index.md`). El producto objetivo se
-describe en `docs/03-arquitectura/`; aquí no se implementa.
+El objetivo del MVP es un SaaS multitenant de acopio y logística de maíz con dos
+aplicaciones desacopladas:
 
-## Fuente de verdad y orden de lectura
-
-- La especificación completa vive en `docs/` (SRS v0.2). Antes de implementar un
-  módulo, lee `docs/01-requerimientos/requerimientos-funcionales.md`,
-  `docs/02-modelos/modelo-de-dominio.md` y `docs/03-arquitectura/multitenancy.md`.
-- Los ADR son la fuente de verdad para la arquitectura. `README.md` y
-  `docs/index.md` contienen contenido desactualizado; no los sigas a ciegas:
-  - `README.md` es el mejor índice, pero su línea de "Stack" todavía dice
-    **Laravel MVC + Eloquent**, superado por `ADR-0001` (API + SPA + PostgreSQL).
-    Su tabla de estado de entrega omite `docs/06-wireframes/`.
-  - `docs/index.md` es un andamio anterior: apunta a `docs/README.md` (el índice
-    real es el `README.md` de la raíz), lista nombres/rutas de ADR antiguos
-    (p. ej. `0001-laravel-mvc-con-eloquent.md`), describe el diseño MVC +
-    Eloquent superado, dice que `casos-de-prueba/` es una carpeta aunque
-    `docs/04-pruebas/casos-de-prueba.md` es un archivo, y omite
-    `docs/06-wireframes/`.
-  - `ADR-0001` dice que reemplaza a `adr-0001-laravel-mvc-eloquent.md`, que no
-    está en el repositorio.
-
-## Idioma y convenciones documentales
-
-- Escribe la documentación del repositorio en **español**, con el tono formal
-  existente. No traduzcas términos como *finquero*, *nodo*, *recepción*,
-  *viaje*, *merma*, *cuenta por pagar/cobrar* ni *quintal (qq)*.
-- IDs estables: `N-xx`, `RF-xxx`, `RNF-xxx`, `CU-xx`, `CP-xxx`, `ADR-xxxx`,
-  `PA-xx`, `HU-xx`, `WF-xx`. **Nunca reutilices un ID**; lo retirado se marca
-  como "retirado".
-- Los requerimientos describen el *qué*, con la forma "El sistema deberá…". El
-  *cómo* técnico vive solo en `docs/03-arquitectura/`.
-- Prioridades MoSCoW (`MUST` / `SHOULD` / `COULD` / `WON'T`).
-- Archivos en minúsculas con guiones; un caso de uso por archivo.
-- Los diagramas se versionan como código (Mermaid `.mmd` en `diagramas/`);
-  mantén sincronizado el `.mmd` con el bloque Mermaid incrustado en el Markdown.
-- "a validar" marca datos del cliente sin confirmar; no los presentes como
-  hechos.
-- Los ADR son inmutables: no reescribas uno aceptado; crea otro que lo reemplace.
-- Los documentos que ya llevan encabezado de versión/fecha deben mantenerlo.
-  Ante un cambio material, actualiza ese encabezado, registra el cambio en
-  `docs/05-gestion/control-de-cambios.md` y refresca la tabla de estado de
-  `README.md` si cambia el estado de una parte.
-
-## Stack y convenciones técnicas objetivo
-
-- **Backend:** Laravel como **API RESTful stateless** con respuestas
-  exclusivamente JSON, códigos HTTP estándar, Resource Controllers y lógica
-  transaccional en servicios inyectados (Service Container).
+- **`backend/` (objetivo):** Laravel como **API RESTful stateless**, respuestas
+  exclusivamente JSON, CORS habilitado para el cliente React, Resource
+  Controllers, lógica transaccional en servicios inyectados (Service Container)
+  y Laravel Queues con driver `database`. **Sin vistas Blade.**
+- **`frontend/` (objetivo):** React SPA con Vite, desacoplado, que se comunica
+  únicamente por HTTP/JSON con token `Authorization: Bearer`.
 - **Base de datos:** PostgreSQL con migraciones versionadas deterministas e
   integridad referencial nativa.
-- **Autenticación:** tokens **JWT / Sanctum** en la cabecera
-  `Authorization: Bearer`.
-- **Multitenancy:** aislamiento estricto por `tenant_id` a nivel de fila mediante
-  middleware de contexto y el trait `BelongsToTenant` (Global Scope de Eloquent).
-- **Concurrencia y colas:** toda operación multi-entidad (recepciones,
-  despachos, cambios de estado, inventario, dinero) se ejecuta dentro de
-  `DB::transaction()`. La generación de PDF y las notificaciones van a
-  `Laravel Jobs / Queues`, sin bloquear la respuesta HTTP.
 
-## Invariantes de arquitectura (según ADR)
+El alcance ejecutable es el backlog oficial
+`docs/05-gestion/backlog-mvp.md`: `BE-01` a `BE-10` y `FE-01` a `FE-03`. **No
+agregues funcionalidades fuera de esos ítems ni de los RF/RNF que citan.**
 
-- Tenant = *asociación* (no un punto de venta ni un cantón). Toda tabla operativa
-  lleva `tenant_id NOT NULL`; el middleware deriva el tenant del token.
+## 2. Protocolo de inicio de sesión (obligatorio para todo agente)
+
+Antes de proponer o escribir código:
+
+1. Lee `.agents/STATE.md` para saber qué issue (`BE-xx` o `FE-xx`) está en curso
+   y qué se hizo en la sesión anterior.
+2. Lee la especificación del módulo correspondiente en `docs/` (SRS v0.2) y, si trabajas en interfaz, consulta `docs/03-arquitectura/ui-design.md` y `docs/03-arquitectura/wireframes.md`.
+3. Lee el `SKILL.md` que corresponda a tu capa: `.agents/skills/laravel-api-mvp/`
+   para backend o `.agents/skills/react-spa-mvp/` para frontend. No cargues la
+   que no usás.
+4. Al cerrar el turno o el issue, actualiza `.agents/STATE.md` (casillas de
+   issues, fase actual y notas de continuidad). Si el cambio es material,
+   registralo también en `docs/05-gestion/control-de-cambios.md`.
+
+Un issue no se da por terminado sin cumplir su **criterio de aceptación**
+literal del backlog.
+
+## 3. Fuente de verdad y orden de lectura
+
+1. `docs/03-arquitectura/adr/` — los ADR son la fuente de verdad de la
+   arquitectura (`ADR-0001` API + SPA + PostgreSQL; `ADR-0002` multitenancy).
+2. `docs/01-requerimientos/requerimientos-funcionales.md` y
+   `requerimientos-no-funcionales.md` — el *qué* y sus criterios de verificación.
+3. `docs/02-modelos/modelo-de-dominio.md` — entidades, relaciones e invariantes.
+4. `docs/03-arquitectura/multitenancy.md` — aislamiento por `tenant_id`.
+5. `docs/06-wireframes/WIREFRAMES.md` — `WF-01` a `WF-06` para el frontend.
+6. `docs/05-gestion/backlog-mvp.md` — alcance y criterios de aceptación del MVP.
+
+`README.md` y `docs/index.md` **no** son confiables para arquitectura:
+
+- `README.md` es el mejor índice, pero su línea de "Stack" todavía dice
+  **Laravel MVC + Eloquent**, superado por `ADR-0001`. Su tabla de estado de
+  entrega omite `docs/06-wireframes/`.
+- `docs/index.md` es un andamio anterior: apunta a `docs/README.md` (el índice
+  real es el `README.md` de la raíz), lista nombres/rutas de ADR antiguos
+  (p. ej. `0001-laravel-mvc-con-eloquent.md`), describe el diseño MVC +
+  Eloquent superado, dice que `casos-de-prueba/` es una carpeta aunque
+  `docs/04-pruebas/casos-de-prueba.md` es un archivo, y omite
+  `docs/06-wireframes/`.
+- `ADR-0001` dice que reemplaza a `adr-0001-laravel-mvc-eloquent.md`, que no
+  está en el repositorio.
+
+## 4. Backlog y verificación
+
+- Copiá los IDs y criterios de aceptación **literalmente** desde
+  `docs/05-gestion/backlog-mvp.md`; no los renombres ni los reinterpreten.
+- Los únicos comandos de verificación que el backlog fija de forma explícita son
+  `php artisan migrate --seed` (`BE-01`), `php artisan queue:work --once`
+  (`BE-09`) y `php artisan test` (`BE-10`). No inventes otros; mientras no exista
+  el esqueleto, no los ejecutes.
+- El avance vive en `.agents/STATE.md`; no lo dupliques acá.
+
+## 5. Invariantes de arquitectura (según ADR)
+
+- **Tenant = asociación** (no un punto de venta ni un cantón). Toda tabla
+  operativa lleva `tenant_id NOT NULL`; el middleware deriva el tenant del token
+  y el trait `BelongsToTenant` aplica un Global Scope de Eloquent.
 - **Excepción:** `territorios` (provincia/cantón/parroquia) es un catálogo
   compartido de solo lectura, sin `tenant_id`.
 - La fuga entre tenants es el riesgo principal (`RNF-001`). Nunca escribas
@@ -80,22 +89,33 @@ describe en `docs/03-arquitectura/`; aquí no se implementa.
   `Pagado → Procesando|Cancelado`; `Procesando → Enviado|Cancelado`. El stock se
   descuenta al pasar a `Procesando`/`Enviado` y se restaura al cancelar.
 
-## Reglas de negocio críticas
+## 6. Reglas de negocio inquebrantables
 
-1. **Roles:** según `RF-003`, `RF-022` y `PA-08`, solo el rol `Jefe` confirma
-   precios finales y registra pagos/cobros. `RF-003` sigue marcado como
-   "pendiente de actualizar"; no cierres esa decisión por tu cuenta.
-2. **Stock:** se mantiene con movimientos atómicos en `MovimientoInventario`
-   (`entrada`, `salida`, `ajuste`, `reversa`), no mediante edición directa. El
-   modelo no define una entidad `Stock`. Los ajustes exigen motivo (`RF-041`).
-3. **Inmutabilidad y auditoría:** prohibido borrar movimientos financieros; solo
-   se permiten reversas con motivo obligatorio (`RF-064`). Todo cambio de dinero
-   o stock debe registrar usuario, fecha y valor anterior (`RNF-007`).
-4. **Pruebas:** todo endpoint nuevo requiere pruebas de integración (`Pest` /
-   `PHPUnit`) que validen el aislamiento entre `Tenant A` y `Tenant B`
-   (`RNF-001`, `RNF-010`).
+1. **Multitenancy estricto (`RNF-001`, `RNF-012`; alta de tenant `RF-001`):**
+   aislamiento por `tenant_id` a nivel de fila mediante middleware de contexto
+   (extraído del token JWT/Sanctum) + trait `BelongsToTenant`. Prohibido
+   `DB::table()` sin filtro explícito de `tenant_id`.
+2. **Gobernanza financiera (`RF-003`, `RF-022`, `PA-08`):** solo el rol `Jefe`
+   confirma precios finales de recepción y registra pagos/cobros. El `Recolector`
+   solo captura variables físicas (qq, humedad, impurezas, fecha/hora).
+   `RF-003` sigue marcado como "pendiente de actualizar"; no cierres esa decisión
+   por tu cuenta.
+3. **Stock derivado (`RF-040`, `RF-041`):** el inventario nunca es una columna
+   editable a mano; se calcula desde movimientos atómicos en
+   `MovimientoInventario` (`entrada`, `salida`, `ajuste`, `reversa`). El modelo no
+   define una entidad `Stock`. Los ajustes exigen motivo.
+4. **Inmutabilidad financiera (`RF-064`):** prohibido `DELETE` sobre movimientos
+   financieros; solo se permiten reversas con motivo obligatorio.
+5. **Atomicidad (`RNF-012`):** toda operación que modifique más de una entidad
+   (recepciones, despachos, cambios de estado de pedido, inventario, dinero) va
+   dentro de `DB::transaction()`, con rollback completo ante fallo.
+6. **Auditoría (`RNF-007`):** todo cambio de dinero o stock registra usuario,
+   fecha y valor anterior.
+7. **Pruebas (`RNF-001`, `RNF-010`):** todo endpoint nuevo requiere pruebas de
+   integración (`Pest` / `PHPUnit`) que validen el aislamiento entre `Tenant A` y
+   `Tenant B`.
 
-## Inconsistencias abiertas (no "corregir" en silencio)
+## 7. Inconsistencias abiertas (no "corregir" en silencio)
 
 - `CU-01` hace que el **Recolector** confirme el precio final, pero `RF-022` y
   `PA-08` reservan esa confirmación al **Jefe**. `CU-01` documenta el conflicto y
@@ -104,34 +124,57 @@ describe en `docs/03-arquitectura/`; aquí no se implementa.
 - La equivalencia del quintal (se asume 100 lb) y si las bandas de
   $17,45/$19,61 son valores oficiales del MAG siguen sin confirmar.
 
-## Alcance v1 (guardrails)
+## 8. Idioma y convenciones documentales
+
+- Escribí la documentación del repositorio en **español**, con el tono formal
+  existente. No traduzcas términos como *finquero*, *nodo*, *recepción*,
+  *viaje*, *merma*, *cuenta por pagar/cobrar* ni *quintal (qq)*.
+- IDs estables: `N-xx`, `RF-xxx`, `RNF-xxx`, `CU-xx`, `CP-xxx`, `ADR-xxxx`,
+  `PA-xx`, `HU-xx`, `WF-xx`, `BE-xx`, `FE-xx`. **Nunca reutilices un ID**; lo
+  retirado se marca como "retirado".
+- Los requerimientos describen el *qué*, con la forma "El sistema deberá…". El
+  *cómo* técnico vive solo en `docs/03-arquitectura/`.
+- Prioridades MoSCoW (`MUST` / `SHOULD` / `COULD` / `WON'T`).
+- Archivos en minúsculas con guiones; un caso de uso por archivo.
+- Los diagramas se versionan como código (Mermaid `.mmd` en `diagramas/`);
+  mantené sincronizado el `.mmd` con el bloque Mermaid incrustado en el Markdown.
+- "a validar" marca datos del cliente sin confirmar; no los presentes como
+  hechos.
+- Los ADR son inmutables: no reescribas uno aceptado; crea otro que lo reemplace.
+- Los documentos que ya llevan encabezado de versión/fecha deben mantenerlo.
+
+## 9. Alcance v1 (guardrails)
 
 Fuera de alcance: optimización automática de rutas, facturación electrónica ante
-el SRI, pasarelas de pago, apps para finqueros/compradores, contabilidad
-completa, anticipos a finqueros y crédito a compradores. El modo offline/PWA es
-`COULD` (futuro); en v1 se registra la fecha y hora reales de captura.
+el SRI, pasarelas de pago, apps nativas para finqueros/compradores, contabilidad
+completa, anticipos a finqueros, crédito a compradores y configuración de
+infraestructura productiva (Redis, orquestación Docker compleja). El modo
+offline/PWA es `COULD` (futuro); en v1 se registra la fecha y hora reales de
+captura.
 
-## Dónde vive cada cosa
+## 10. Dónde vive cada cosa
 
 - `docs/01-requerimientos/` — SRS, glosario, necesidades, RF/RNF, casos de uso,
   preguntas abiertas.
 - `docs/02-modelos/` — modelo de dominio, DFD y fuentes Mermaid.
 - `docs/03-arquitectura/` — contexto C4, multitenancy, ADR inmutables.
 - `docs/04-pruebas/` — matriz de trazabilidad y casos de prueba (`CP-xxx`).
-- `docs/05-gestion/` — control de cambios, riesgos y supuestos.
-- `docs/06-wireframes/` — wireframes ASCII de baja fidelidad (no son
-  implementación).
+- `docs/05-gestion/` — control de cambios, riesgos, supuestos y backlog MVP.
+- `docs/06-wireframes/` — wireframes ASCII de baja fidelidad (`WF-xx`); no son
+  implementación.
 
-## Mantenimiento de trazabilidad
+## 11. Mantenimiento de trazabilidad
 
-Los totales de RF/RNF en los encabezados se mantienen a mano. Si agregas, quitas
-o repriorizas un ID, actualiza esos totales, el mapeo necesidad→RF de
+Los totales de RF/RNF en los encabezados se mantienen a mano. Si agregás, quitás
+o repriorizás un ID, actualizá esos totales, el mapeo necesidad→RF de
 `docs/01-requerimientos/necesidades.md` y
 `docs/04-pruebas/matriz-de-trazabilidad.md`.
 
-## Hechos del repositorio
+## 12. Hechos del repositorio
 
-- Remoto: `github.com/carlosfernandev/logistica-de-maiz`; una sola rama `main`,
-  sin CI ni hooks de pre-commit, y sin otros archivos de instrucciones
-  (`CLAUDE.md`, `.cursorrules`, `opencode.json`).
+- Remoto: `github.com/carlosfernandev/logistica-de-maiz`; rama `main`, sin CI ni
+  hooks de pre-commit.
+- `.agents/` contiene el handoff (`STATE.md`), la configuración de instrucciones
+  (`opencode.json`), las skills `laravel-api-mvp` y `react-spa-mvp`, y los
+  archivos `GEMINI.md` y `.windsurfrules.md`.
 - `.gitattributes` normaliza los archivos de texto a LF.
