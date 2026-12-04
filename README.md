@@ -2,8 +2,8 @@
 
 Servicio de pedidos y logística **multitenant** para asociaciones que recogen maíz en fincas, lo consolidan en camiones y lo venden a compradores. El primer tenant es una asociación de obreros de Santo Domingo de los Tsáchilas (Ecuador).
 
-**Stack:** Laravel (MVC con la estructura por defecto), ORM Eloquent y la plantilla generada al crear el proyecto.
-**Versión de la documentación:** 0.1 (borrador) · 03/12/2026
+**Stack:** Laravel 13 como API REST stateless (JSON, Sanctum) + React SPA con Vite + PostgreSQL 16, sobre Docker Compose.
+**Versión de la documentación:** 0.2 · 04/12/2026
 
 ## Cómo leer esta documentación
 

@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Inicio de desarrollo — Hito 1 (`BE-01`)
+- **Fase actual:** Hito 1 — `BE-01` completado; siguiente `BE-02`
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -8,8 +8,8 @@
   - Arquitectura y Backlog: `docs/03-arquitectura/multitenancy.md`, `adr/adr-0001`, `adr/adr-0002`, `docs/05-gestion/backlog-mvp.md`.
 
 ## Estado de Issues del MVP
-- [ ] `BE-01`: Esquema inicial PostgreSQL y Multitenancy (`BelongsToTenant`) -> **SIGUIENTE TAREA**
-- [ ] `BE-02`: Autenticación JWT/Sanctum, CORS, Middleware Tenant y Policies
+- [x] `BE-01`: Esquema inicial PostgreSQL y Multitenancy (`BelongsToTenant`) -> **COMPLETADO**
+- [ ] `BE-02`: Autenticación JWT/Sanctum, CORS, Middleware Tenant y Policies -> **SIGUIENTE TAREA**
 - [ ] `BE-03`: CRUD Territorios, Nodos, Finqueros y Compradores
 - [ ] `FE-01`: Base React SPA, Login JWT y Layout por rol
 - [ ] `BE-04`: Órdenes de recolección y Recepciones
@@ -24,4 +24,8 @@
 
 ## Notas de continuidad para el siguiente agente
 - Issues del MVP creados en GitHub (#1 a #13) desde `docs/05-gestion/backlog-mvp.md`, agrupados en los milestones `Hito 1`, `Hito 2` y `Hito 3`.
-- Siguiente tarea: iniciar `BE-01` (issue #1).
+- **Backend creado:** `backend/` es Laravel 13 (API REST, sin Blade) sobre Docker Compose (`docker-compose.yml` en la raíz) con `php:8.4-cli-alpine` + `postgres:16-alpine`.
+- El host **no** tiene `php`, `composer` ni `psql`: todo se ejecuta en contenedores, p. ej. `docker compose exec -T app php artisan ...` y `docker compose exec -T db psql -U maiz -d logistica_maiz ...`.
+- `BE-01` implementado: migraciones `2026_12_04_000001`–`000006` (`tenants`, `territorios`, `users`+`tenant_id`/`rol`, `finqueros`, `nodos`, `compradores`), `App\Support\TenantContext` (singleton), `App\Traits\BelongsToTenant` (Global Scope + `creating`), modelos, factories y `DatabaseSeeder` con `Tenant A`/`Tenant B`.
+- Verificado con `php artisan migrate:fresh --seed`: 9 migraciones OK, seed OK, 0 filtraciones entre tenants (nodos, finqueros, compradores y users), `territorios` compartido (3 filas), FKs con `cascade`/`restrict`/`null` e índices `(tenant_id, id)`.
+- Siguiente tarea: `BE-02` (issue #2) — autenticación Sanctum, CORS, middleware que inyecta `TenantContext` desde el usuario autenticado y roles (`Jefe`, `Recolector`, `Conductor`, `Admin`).

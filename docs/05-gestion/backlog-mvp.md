@@ -11,12 +11,12 @@
 - **Descripción:**
   Construir la base relacional en **PostgreSQL** mediante migraciones versionadas deterministas de Laravel y establecer el mecanismo de aislamiento estricto a nivel de fila mediante columna discriminadora `tenant_id` y *Global Scopes* de Eloquent. El catálogo de territorios será compartido de solo lectura.
 - **Checklist de implementación:**
-  - [ ] Configurar conexión PostgreSQL en `.env` y verificar llaves foráneas estrictas.
-  - [ ] Crear migración para `tenants` (`id`, `nombre`, `ruc`, `contacto`, `precio_base`, `precio_piso`, `precio_techo`, `timestamps`).
-  - [ ] Crear migración para `territorios` (`id`, `provincia`, `canton`, `parroquia`) sin `tenant_id`.
-  - [ ] Crear migraciones operativas con `foreignId('tenant_id')->constrained()->cascadeOnDelete()` e índices compuestos `(tenant_id, id)`: `users` (con `rol`), `nodos`, `finqueros`, `compradores`.
-  - [ ] Implementar el trait `App\Traits\BelongsToTenant` (inyecta `GlobalScope` por `tenant_id` activo y asigna `tenant_id` automáticamente en el evento `creating`).
-  - [ ] Crear `DatabaseSeeder` con 2 tenants de prueba (`Tenant A` y `Tenant B`), usuarios por rol y territorios base de Ecuador (Santo Domingo, La Concordia, La Unión).
+  - [x] Configurar conexión PostgreSQL en `.env` y verificar llaves foráneas estrictas.
+  - [x] Crear migración para `tenants` (`id`, `nombre`, `ruc`, `contacto`, `precio_base`, `precio_piso`, `precio_techo`, `timestamps`).
+  - [x] Crear migración para `territorios` (`id`, `provincia`, `canton`, `parroquia`) sin `tenant_id`.
+  - [x] Crear migraciones operativas con `foreignId('tenant_id')->constrained()->cascadeOnDelete()` e índices compuestos `(tenant_id, id)`: `users` (con `rol`), `nodos`, `finqueros`, `compradores`.
+  - [x] Implementar el trait `App\Traits\BelongsToTenant` (inyecta `GlobalScope` por `tenant_id` activo y asigna `tenant_id` automáticamente en el evento `creating`).
+  - [x] Crear `DatabaseSeeder` con 2 tenants de prueba (`Tenant A` y `Tenant B`), usuarios por rol y territorios base de Ecuador (Santo Domingo, La Concordia, La Unión).
 - **Criterios de verificación:**
   - **Given** una base de datos PostgreSQL limpia, **When** se ejecuta `php artisan migrate --seed`, **Then** todas las tablas, restricciones referenciales e índices se crean sin errores.
   - **Given** dos tenants registrados (`Tenant A` y `Tenant B`) con nodos propios, **When** se ejecuta una consulta Eloquent bajo el contexto de `Tenant A`, **Then** solo se retornan registros pertenecientes a `Tenant A` (0 filtraciones).

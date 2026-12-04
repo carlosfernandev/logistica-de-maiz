@@ -2,10 +2,18 @@
 
 ## 1. Estado actual y alcance del repositorio
 
-Hoy el repositorio contiene **solo documentación** (`docs/` v0.2), el handoff de
-agentes en `.agents/` y este archivo. **No existen todavía** `backend/`,
-`frontend/`, `composer.json`, `package.json`, build, tests ni CI. No inventes ni
-ejecutes comandos de ese tipo hasta que el esqueleto esté creado.
+Hoy el repositorio contiene la documentación (`docs/` v0.2), el handoff de
+agentes en `.agents/`, este archivo y el backend en `backend/`: **Laravel 13
+como API REST** montado sobre Docker Compose con **PostgreSQL 16**. El frontend
+(`frontend/`) todavía **no existe**. El ítem `BE-01` (esquema PostgreSQL y
+multitenancy) está implementado; el resto del backlog sigue pendiente. No
+inventes funcionalidades ni comandos fuera de lo que fija
+`docs/05-gestion/backlog-mvp.md`.
+
+Los comandos de backend se ejecutan **dentro de los contenedores** (el host no
+tiene `php`, `composer` ni `psql`), por ejemplo
+`docker compose exec -T app php artisan ...` y
+`docker compose exec -T db psql -U maiz -d logistica_maiz ...`.
 
 El objetivo del MVP es un SaaS multitenant de acopio y logística de maíz con dos
 aplicaciones desacopladas:
@@ -51,17 +59,14 @@ literal del backlog.
 5. `docs/06-wireframes/WIREFRAMES.md` — `WF-01` a `WF-06` para el frontend.
 6. `docs/05-gestion/backlog-mvp.md` — alcance y criterios de aceptación del MVP.
 
-`README.md` y `docs/index.md` **no** son confiables para arquitectura:
-
-- `README.md` es el mejor índice, pero su línea de "Stack" todavía dice
-  **Laravel MVC + Eloquent**, superado por `ADR-0001`. Su tabla de estado de
-  entrega omite `docs/06-wireframes/`.
-- `docs/index.md` es un andamio anterior: apunta a `docs/README.md` (el índice
-  real es el `README.md` de la raíz), lista nombres/rutas de ADR antiguos
-  (p. ej. `0001-laravel-mvc-con-eloquent.md`), describe el diseño MVC +
-  Eloquent superado, dice que `casos-de-prueba/` es una carpeta aunque
-  `docs/04-pruebas/casos-de-prueba.md` es un archivo, y omite
-  `docs/06-wireframes/`.
+`README.md` es el mejor índice y ya refleja el stack real (Laravel 13 API +
+SPA React + PostgreSQL). `docs/index.md` **no** es confiable para arquitectura:
+es un andamio anterior que apunta a `docs/README.md` (el índice real es el
+`README.md` de la raíz), lista nombres/rutas de ADR antiguos (p. ej.
+`0001-laravel-mvc-con-eloquent.md`), describe el diseño MVC + Eloquent superado,
+dice que `casos-de-prueba/` es una carpeta aunque
+`docs/04-pruebas/casos-de-prueba.md` es un archivo, y omite
+`docs/06-wireframes/`.
 - `ADR-0001` dice que reemplaza a `adr-0001-laravel-mvc-eloquent.md`, que no
   está en el repositorio.
 
@@ -71,8 +76,8 @@ literal del backlog.
   `docs/05-gestion/backlog-mvp.md`; no los renombres ni los reinterpreten.
 - Los únicos comandos de verificación que el backlog fija de forma explícita son
   `php artisan migrate --seed` (`BE-01`), `php artisan queue:work --once`
-  (`BE-09`) y `php artisan test` (`BE-10`). No inventes otros; mientras no exista
-  el esqueleto, no los ejecutes.
+  (`BE-09`) y `php artisan test` (`BE-10`). No inventes otros; ejecutalos dentro
+  del contenedor con `docker compose exec -T app php artisan ...`.
 - El avance vive en `.agents/STATE.md`; no lo dupliques acá.
 
 ## 5. Invariantes de arquitectura (según ADR)
