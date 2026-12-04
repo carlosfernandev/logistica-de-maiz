@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
     'estado',
     'total',
     'cantidad_recibida',
+    'comprobante_path',
 ])]
 class PedidoVenta extends Model
 {
@@ -55,5 +56,10 @@ class PedidoVenta extends Model
     public function cuentaPorCobrar(): MorphOne
     {
         return $this->morphOne(CuentaFinanciera::class, 'origen');
+    }
+
+    public function notificaciones(): HasMany
+    {
+        return $this->hasMany(NotificacionPedido::class);
     }
 }

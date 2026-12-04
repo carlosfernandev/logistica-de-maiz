@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Jobs\GenerarComprobantePedidoJob;
 use App\Models\CuentaFinanciera;
 use App\Models\Comprador;
 use App\Models\ItemPedido;
@@ -118,6 +119,10 @@ class PedidoVentaService
 
             $pedido->estado = $nuevoEstado;
             $pedido->save();
+
+            if ($nuevoEstado === 'Enviado') {
+                GenerarComprobantePedidoJob::dispatch($pedido->id, $user->tenant_id, 'entrega');
+            }
 
             return $this->cargar($pedido);
         });

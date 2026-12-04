@@ -171,10 +171,10 @@
 - **Descripción:**
   Configurar el sistema de colas de Laravel utilizando el driver `database` sobre PostgreSQL (sin requerir Redis) y despachar un trabajo en segundo plano (`GenerarComprobantePedidoJob`) al confirmar entregas o pagos, generando un comprobante PDF descargable y registro de notificación sin bloquear la respuesta HTTP.
 - **Checklist de implementación:**
-  - [ ] Configurar `QUEUE_CONNECTION=database` en `.env` y verificar tabla `jobs` en PostgreSQL.
-  - [ ] Instalar paquete ligero de PDF (`barryvdh/laravel-dompdf`) y crear plantilla HTML limpia de comprobante de pedido/liquidación.
-  - [ ] Crear `GenerarComprobantePedidoJob` que renderiza el PDF en `storage/app/comprobantes/` y actualiza la ruta del archivo en el pedido.
-  - [ ] Despachar el job de forma asíncrona al confirmar entrega (`Enviado`) y exponer `GET /api/pedidos/{id}/comprobante` para su descarga.
+  - [x] Configurar `QUEUE_CONNECTION=database` en `.env` y verificar tabla `jobs` en PostgreSQL.
+  - [x] Instalar paquete ligero de PDF (`barryvdh/laravel-dompdf`) y crear plantilla HTML limpia de comprobante de pedido/liquidación.
+  - [x] Crear `GenerarComprobantePedidoJob` que renderiza el PDF en `storage/app/comprobantes/` y actualiza la ruta del archivo en el pedido.
+  - [x] Despachar el job de forma asíncrona al confirmar entrega (`Enviado`) y exponer `GET /api/pedidos/{id}/comprobante` para su descarga.
 - **Criterios de verificación:**
   - **Given** un pedido confirmado como `Enviado`, **When** finaliza la petición `PUT /api/pedidos/{id}/estado`, **Then** la API responde inmediatamente (`HTTP 200`) y el job queda encolado en PostgreSQL.
   - **Given** el job encolado, **When** se ejecuta `php artisan queue:work --once`, **Then** el archivo PDF se genera en disco y queda disponible para descarga.

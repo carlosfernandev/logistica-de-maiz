@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Jobs\GenerarComprobantePedidoJob;
 use App\Models\Comprador;
 use App\Models\CuentaFinanciera;
 use App\Models\Finquero;
@@ -33,7 +34,7 @@ class FinanzasService
             $cuenta->estado = $saldoPosterior === 0.0 ? 'pagada' : 'parcial';
             $cuenta->save();
 
-            return MovimientoFinanciero::create([
+            $movimiento = MovimientoFinanciero::create([
                 'tenant_id' => $user->tenant_id,
                 'cuenta_id' => $cuenta->id,
                 'tipo' => $tipo,
@@ -44,6 +45,12 @@ class FinanzasService
                 'saldo_anterior' => number_format($saldoAnterior, 2, '.', ''),
                 'saldo_posterior' => number_format($saldoPosterior, 2, '.', ''),
             ]);
+
+            if ($cuenta->tipo === 'por_cobrar' && $cuenta->origen_type === \App\Models\PedidoVenta::class) {
+                GenerarComprobantePedidoJob::dispatch($cuenta->origen_id, $user->tenant_id, 'pago', $movimiento->id);
+            }
+
+            return $movimiento;
         });
     }
 

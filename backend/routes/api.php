@@ -59,6 +59,7 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::get('/pedidos', [PedidoVentaController::class, 'index']);
     Route::post('/pedidos', [PedidoVentaController::class, 'store'])->middleware('role:Jefe');
     Route::get('/pedidos/{pedido}', [PedidoVentaController::class, 'show']);
+    Route::get('/pedidos/{pedido}/comprobante', [PedidoVentaController::class, 'comprobante']);
     Route::put('/pedidos/{pedido}/estado', [PedidoVentaController::class, 'cambiarEstado'])->middleware('role:Jefe');
     Route::patch('/pedidos/{pedido}/factura', [PedidoVentaController::class, 'factura'])->middleware('role:Jefe');
 

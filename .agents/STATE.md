@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Hito 3 — `BE-08` completado; siguiente `BE-09`
+- **Fase actual:** Hito 3 — `BE-09` completado; siguiente `BE-10`
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -18,7 +18,7 @@
 - [ ] `FE-02`: Vistas React de Catálogos, Recepción móvil (360px) y Viajes
 - [x] `BE-07`: Pedidos de venta y Máquina de estados con rollback -> **COMPLETADO**
 - [x] `BE-08`: Cuentas por pagar/cobrar y Movimientos financieros inmutables -> **COMPLETADO**
-- [ ] `BE-09`: Job asíncrono de comprobante PDF / notificación
+- [x] `BE-09`: Job asíncrono de comprobante PDF / notificación -> **COMPLETADO**
 - [ ] `BE-10`: Pruebas de integración y aislamiento multi-tenant
 - [ ] `FE-03`: Vistas React de Pedidos y Control Financiero
 
@@ -57,4 +57,7 @@
 - Endpoints financieros disponibles solo para `Jefe`: `POST /api/finanzas/movimientos`, `POST /api/finanzas/movimientos/{id}/reversar` y `GET /api/finanzas/saldos`. Los saldos agrupan cuentas pendientes por finquero y comprador. No se define ruta DELETE.
 - Pruebas `tests/Feature/BE08FinanzasTest.php` cubren abonos y cobros, límite de saldo, autorización, reversas con motivo, inmutabilidad y aislamiento multi-tenant.
 - Verificación `BE-08`: `php artisan test` → 50 pruebas OK (468 aserciones), incluida `tests/Feature/BE08FinanzasTest.php` (5 pruebas).
-- Siguiente tarea: `BE-09` (issue #9) — job asíncrono de comprobante PDF / notificación.
+- `BE-09` implementado: `QUEUE_CONNECTION=database` ya estaba configurado en `.env`/`.env.example`, y la migración base ya crea `jobs` en PostgreSQL. Se agregó `barryvdh/laravel-dompdf`, plantilla HTML escapada, campos `comprobante_path`, tabla tenant-scoped `notificaciones_pedido` y `GenerarComprobantePedidoJob`. La transición a `Enviado` encola un comprobante de entrega y los cobros de cuentas por cobrar asociadas a pedidos encolan el recibo de pago. El job genera PDF en `storage/app/comprobantes/`, guarda su ruta y registra notificación de forma idempotente; `GET /api/pedidos/{id}/comprobante` descarga el archivo bajo el tenant activo.
+- Pruebas `tests/Feature/BE09ComprobantesTest.php` verifican respuesta HTTP inmediata con trabajo encolado en PostgreSQL, ejecución de `queue:work --once`, PDF descargable, registro de notificación, trabajo por cobro de pedido y aislamiento entre tenants.
+- Verificación `BE-09`: `php artisan test` → 52 pruebas OK (490 aserciones); también se ejecutó `php artisan queue:work --once` dentro del contenedor.
+- Siguiente tarea: `BE-10` (issue #10) — pruebas de integración completas y aislamiento multi-tenant.

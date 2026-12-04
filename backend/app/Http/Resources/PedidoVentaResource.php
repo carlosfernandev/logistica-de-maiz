@@ -24,6 +24,8 @@ class PedidoVentaResource extends JsonResource
             'total' => $this->total,
             'cantidad_solicitada' => number_format((float) $this->items->sum('qq_solicitados'), 2, '.', ''),
             'cantidad_recibida' => $this->cantidad_recibida,
+            'comprobante_path' => $this->comprobante_path,
+            'comprobante_disponible' => $this->comprobante_path !== null,
             'items' => ItemPedidoResource::collection($this->whenLoaded('items')),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
