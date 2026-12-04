@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: ./backend
+    container_name: maiz-backend
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html:z
+    ports:
+      - "8000:8000"
+    environment:
+      PHP_CLI_SERVER_WORKERS: 4
+    depends_on:
+      db:
+        condition: service_healthy
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  db:
+    image: postgres:16-alpine
+    container_name: maiz-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: logistica_maiz
+      POSTGRES_USER: maiz
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maiz -d logistica_maiz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
