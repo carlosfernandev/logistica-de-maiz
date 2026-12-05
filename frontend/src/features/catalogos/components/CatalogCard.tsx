@@ -2,6 +2,9 @@ import { MapPin, Pencil, Phone, Trash2, Truck } from 'lucide-react';
 import { formatQuantity } from '../../../shared/utils/formatters';
 import type { CatalogKey, CatalogRecord } from '../types/catalogos.types';
 
+import styles from '../pages/CatalogosPage.module.css';
+import { cx } from '../../../shared/utils/cx';
+
 interface CatalogCardProps {
   kind: CatalogKey;
   record: CatalogRecord;
@@ -38,10 +41,10 @@ export function CatalogCard({ kind, record, onEdit, onDelete }: CatalogCardProps
   }
 
   return (
-    <article className="catalog-card">
-      <span className={`catalog-pin ${marker}`}>{kind === 'camiones' ? <Truck size={17} /> : <MapPin size={17} />}</span>
-      <div className="catalog-card-main"><div className="catalog-card-title-row"><h3>{title}</h3>{kind === 'nodos' && 'tipo' in record && <span className={`node-type-badge ${marker}`}>{record.tipo.replace('_', ' ')}</span>}</div><p>{detail}</p><span className="catalog-card-meta">{hasPhone ? <Phone size={12} /> : null}{meta}</span></div>
-      <div className="catalog-card-actions"><button className="catalog-action" aria-label={`Editar ${title}`} onClick={onEdit}><Pencil size={15} /></button><button className="catalog-action delete" aria-label={`Eliminar ${title}`} onClick={onDelete}><Trash2 size={15} /></button></div>
+    <article className={styles['catalog-card']}>
+      <span className={cx(styles, (`catalog-pin ${marker}`))}>{kind === 'camiones' ? <Truck size={17} /> : <MapPin size={17} />}</span>
+      <div className={styles['catalog-card-main']}><div className={styles['catalog-card-title-row']}><h3>{title}</h3>{kind === 'nodos' && 'tipo' in record && <span className={cx(styles, (`node-type-badge ${marker}`))}>{record.tipo.replace('_', ' ')}</span>}</div><p>{detail}</p><span className={styles['catalog-card-meta']}>{hasPhone ? <Phone size={12} /> : null}{meta}</span></div>
+      <div className={styles['catalog-card-actions']}><button className={styles['catalog-action']} aria-label={`Editar ${title}`} onClick={onEdit}><Pencil size={15} /></button><button className={[styles['catalog-action'], styles['delete']].filter(Boolean).join(' ')} aria-label={`Eliminar ${title}`} onClick={onDelete}><Trash2 size={15} /></button></div>
     </article>
   );
 }

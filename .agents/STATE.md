@@ -71,3 +71,4 @@
 - `FE-03` implementado: `features/ventas` incluye creación de pedidos con detalle múltiple, indicador de stock, stepper de estado, factura externa y descarga autenticada de comprobantes. `features/finanzas` muestra saldos agrupados al Jefe, registra pagos/cobros parciales o totales y permite reversas con motivo; los movimientos de la sesión se conservan en `sessionStorage`. El backend no ofrece un endpoint para consultar movimientos históricos, por lo que la UI no puede cargar registros anteriores a la sesión.
 - Verificación `FE-03`: `npm run typecheck` y `npm run build` ejecutados desde `frontend/`.
 - Hito frontend terminado. El MVP (`BE-01`–`BE-10`, `FE-01`–`FE-03`) está implementado.
+- Refactorización CSS: `frontend/src/styles.css` se eliminó; los tokens y el reset mínimo viven en `shared/styles/`, y las vistas/componentes visuales consumen CSS Modules co-ubicados.

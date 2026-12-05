@@ -7,6 +7,9 @@ import { MovementHistory } from '../components/MovementHistory';
 import { getBalances, registerMovement, reverseMovement } from '../services/finanzasApi';
 import type { BalanceGroup, FinanceSummary, FinancialAccount, FinancialMovement } from '../types/finanzas.types';
 
+import styles from './FinanzasPage.module.css';
+import { cx } from '../../../shared/utils/cx';
+
 type Tab = 'por_pagar' | 'por_cobrar';
 function readSessionMovements(tenantId: number): FinancialMovement[] {
   try { return JSON.parse(sessionStorage.getItem(`maiz.financial.events.${tenantId}`) || '[]') as FinancialMovement[]; }
@@ -43,12 +46,12 @@ export function FinanzasPage({ user }: { user: User }) {
     await reload();
   }
 
-  return <div className="finance-page page-content">
-    <div className="page-heading-row"><div><div className="eyebrow page-eyebrow">CONTROL FINANCIERO · JEFE</div><h1>Saldos y movimientos</h1><p>Consulta cuentas pendientes y registra pagos, cobros y reversas auditadas.</p></div><button className="secondary-button refresh-button" onClick={() => void reload()}><RefreshCw size={15} />Actualizar</button></div>
-    {error && <div className="dashboard-alert" role="alert">{error}<button className="text-button" onClick={() => void reload()}>Reintentar</button></div>}
-    <div className="finance-total-banner"><div className="finance-total-icon"><Wallet size={20} /></div><div><span>{tab === 'por_pagar' ? 'Total pendiente a finqueros' : 'Total pendiente de compradores'}</span><strong className="tabular-nums">{loading ? '…' : formatCurrency(total)}</strong></div><small>{updated ? `Actualizado ${updated}` : 'Saldos del tenant activo'}</small></div>
-    <div className="finance-tabs" role="tablist" aria-label="Tipo de cuenta"><button role="tab" aria-selected={tab === 'por_pagar'} className={tab === 'por_pagar' ? 'active' : ''} onClick={() => setTab('por_pagar')}><ArrowUpRight size={17} />Cuentas por pagar<span>Finqueros</span></button><button role="tab" aria-selected={tab === 'por_cobrar'} className={tab === 'por_cobrar' ? 'active' : ''} onClick={() => setTab('por_cobrar')}><ArrowDownLeft size={17} />Cuentas por cobrar<span>Compradores</span></button></div>
-    <section className="finance-balance-section"><div className="finance-section-heading"><div><span className="section-kicker">SALDOS AGRUPADOS</span><h2>{tab === 'por_pagar' ? 'Deuda por finquero' : 'Deuda por comprador'}</h2></div><span className="count-chip">{groups.length} {groups.length === 1 ? 'entidad' : 'entidades'}</span></div>{loading ? <div className="catalog-loading"><span className="loader" />Consultando cuentas…</div> : <AccountGroups groups={groups} kind={tab === 'por_pagar' ? 'pago' : 'cobro'} onSave={save} />}</section>
+  return <div className={[styles['finance-page'], styles['page-content']].filter(Boolean).join(' ')}>
+    <div className={styles['page-heading-row']}><div><div className={[styles['eyebrow'], styles['page-eyebrow']].filter(Boolean).join(' ')}>CONTROL FINANCIERO · JEFE</div><h1>Saldos y movimientos</h1><p>Consulta cuentas pendientes y registra pagos, cobros y reversas auditadas.</p></div><button className={[styles['secondary-button'], styles['refresh-button']].filter(Boolean).join(' ')} onClick={() => void reload()}><RefreshCw size={15} />Actualizar</button></div>
+    {error && <div className={styles['dashboard-alert']} role="alert">{error}<button className={styles['text-button']} onClick={() => void reload()}>Reintentar</button></div>}
+    <div className={styles['finance-total-banner']}><div className={styles['finance-total-icon']}><Wallet size={20} /></div><div><span>{tab === 'por_pagar' ? 'Total pendiente a finqueros' : 'Total pendiente de compradores'}</span><strong className={'tabular-nums'}>{loading ? '…' : formatCurrency(total)}</strong></div><small>{updated ? `Actualizado ${updated}` : 'Saldos del tenant activo'}</small></div>
+    <div className={styles['finance-tabs']} role="tablist" aria-label="Tipo de cuenta"><button role="tab" aria-selected={tab === 'por_pagar'} className={cx(styles, (tab === 'por_pagar' ? 'active' : ''))} onClick={() => setTab('por_pagar')}><ArrowUpRight size={17} />Cuentas por pagar<span>Finqueros</span></button><button role="tab" aria-selected={tab === 'por_cobrar'} className={cx(styles, (tab === 'por_cobrar' ? 'active' : ''))} onClick={() => setTab('por_cobrar')}><ArrowDownLeft size={17} />Cuentas por cobrar<span>Compradores</span></button></div>
+    <section className={styles['finance-balance-section']}><div className={styles['finance-section-heading']}><div><span className={styles['section-kicker']}>SALDOS AGRUPADOS</span><h2>{tab === 'por_pagar' ? 'Deuda por finquero' : 'Deuda por comprador'}</h2></div><span className={styles['count-chip']}>{groups.length} {groups.length === 1 ? 'entidad' : 'entidades'}</span></div>{loading ? <div className={styles['catalog-loading']}><span className={styles['loader']} />Consultando cuentas…</div> : <AccountGroups groups={groups} kind={tab === 'por_pagar' ? 'pago' : 'cobro'} onSave={save} />}</section>
     <MovementHistory movements={movements} onReverse={reverse} />
   </div>;
 }

@@ -41,7 +41,8 @@ Antes de proponer o escribir código:
 3. Lee el `SKILL.md` que corresponda a tu capa: `.agents/skills/laravel-api-mvp/`
    para backend o `.agents/skills/react-spa-mvp/` para frontend. No cargues la
    que no usás.
-4. Al cerrar el turno o el issue, actualiza `.agents/STATE.md` (casillas de
+4. Para cualquier tarea que involucre estilos, CSS o componentes visuales (frontend), aplica también `.agents/skills/css-architecture/SKILL.md`.
+5. Al cerrar el turno o el issue, actualiza `.agents/STATE.md` (casillas de
    issues, fase actual y notas de continuidad). Si el cambio es material,
    registralo también en `docs/05-gestion/control-de-cambios.md`.
 

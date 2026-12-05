@@ -8,6 +8,9 @@ import type { DashboardMetrics } from '../types/dashboard.types';
 import { ActivityPanel } from '../components/ActivityPanel';
 import { QuickActions } from '../components/QuickActions';
 
+import styles from './DashboardPage.module.css';
+import { cx } from '../../../shared/utils/cx';
+
 interface DashboardPageProps {
   user: User;
   onNavigate: (page: string) => void;
@@ -36,20 +39,20 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
   const buyers = finances?.por_cobrar.compradores.length ?? 0;
 
   return (
-    <div className="dashboard-content">
-      <div className="page-heading-row"><div><div className="eyebrow page-eyebrow">{formatDate(today)}</div><h1>Buenos días, {user.name.split(' ')[0]} <Sparkles size={17} className="wave" /></h1><p>Este es el pulso operativo de <strong>{user.tenant?.nombre || 'tu asociación'}</strong>.</p></div><button className="outline-button date-button"><span className="date-square">{dayNumber}</span><span>Hoy <small>Resumen diario</small></span><ChevronDown size={15} /></button></div>
-      {dashboardError && <div className="dashboard-alert" role="alert"><ShieldCheck size={17} /><span>{dashboardError}</span><button onClick={() => window.location.reload()} className="text-button">Reintentar</button></div>}
-      <div className="section-title-row"><div><span className="section-kicker">EN UN VISTAZO</span><h2>Resumen operativo</h2></div><span className="updated-label"><span /> Datos de tu asociación</span></div>
+    <div className={styles['dashboard-content']}>
+      <div className={styles['page-heading-row']}><div><div className={[styles['eyebrow'], styles['page-eyebrow']].filter(Boolean).join(' ')}>{formatDate(today)}</div><h1>Buenos días, {user.name.split(' ')[0]} <Sparkles size={17} className={styles['wave']} /></h1><p>Este es el pulso operativo de <strong>{user.tenant?.nombre || 'tu asociación'}</strong>.</p></div><button className={[styles['outline-button'], styles['date-button']].filter(Boolean).join(' ')}><span className={styles['date-square']}>{dayNumber}</span><span>Hoy <small>Resumen diario</small></span><ChevronDown size={15} /></button></div>
+      {dashboardError && <div className={styles['dashboard-alert']} role="alert"><ShieldCheck size={17} /><span>{dashboardError}</span><button onClick={() => window.location.reload()} className={styles['text-button']}>Reintentar</button></div>}
+      <div className={styles['section-title-row']}><div><span className={styles['section-kicker']}>EN UN VISTAZO</span><h2>Resumen operativo</h2></div><span className={styles['updated-label']}><span /> Datos de tu asociación</span></div>
 
-      <section className={`kpi-grid ${isJefe ? '' : 'kpi-grid-single'}`} aria-label="Indicadores principales">
+      <section className={cx(styles, (`kpi-grid ${isJefe ? '' : 'kpi-grid-single'}`))} aria-label="Indicadores principales">
         <KpiCard label="Stock disponible" helper={`${formatQuantity(stock?.total_en_transito)} qq en tránsito`} value={formatQuantity(stock?.stock_total)} unit="qq" icon={Boxes} iconTone="kraft" trend="Inventario derivado" trendIcon={PackageCheck} loading={loading} />
         {isJefe && <KpiCard label="Cuentas por pagar" helper={`${payees} finqueros pendientes`} value={formatCurrency(finances?.por_pagar.saldo_total)} icon={ArrowDownRight} iconTone="amber" trend="Compromisos de compra" trendIcon={ReceiptText} loading={loading} onClick={() => onNavigate('finanzas')} />}
         {isJefe && <KpiCard label="Cuentas por cobrar" helper={`${buyers} compradores pendientes`} value={formatCurrency(finances?.por_cobrar.saldo_total)} icon={ArrowUpRight} iconTone="blue" trend="Ventas por cobrar" trendIcon={Coins} loading={loading} onClick={() => onNavigate('finanzas')} />}
         {!isJefe && <KpiCard label="Grano en tránsito" helper="Recepciones asignadas a viajes abiertos" value={formatQuantity(stock?.total_en_transito)} unit="qq" icon={Truck} iconTone="blue" trend="Operación en ruta" trendIcon={ArrowRight} loading={loading} />}
       </section>
 
-      <div className="dashboard-lower-grid"><ActivityPanel onNavigate={() => onNavigate('acopio')} /><QuickActions role={user.rol} onNavigate={onNavigate} /></div>
-      <footer className="dashboard-footer"><span>LOGÍSTICA DE MAÍZ <b>·</b> OPERACIÓN CONECTADA</span><span>Tenant protegido <ShieldCheck size={14} /></span></footer>
+      <div className={styles['dashboard-lower-grid']}><ActivityPanel onNavigate={() => onNavigate('acopio')} /><QuickActions role={user.rol} onNavigate={onNavigate} /></div>
+      <footer className={styles['dashboard-footer']}><span>LOGÍSTICA DE MAÍZ <b>·</b> OPERACIÓN CONECTADA</span><span>Tenant protegido <ShieldCheck size={14} /></span></footer>
     </div>
   );
 }

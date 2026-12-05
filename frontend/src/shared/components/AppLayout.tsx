@@ -3,6 +3,9 @@ import { ArrowRight, Bell, ChevronDown, CircleHelp, LogOut, Menu, Wheat, X } fro
 import { NAVIGATION } from '../constants/navigation';
 import type { User } from '../types/api.types';
 
+import styles from './AppLayout.module.css';
+import { cx } from '../utils/cx';
+
 interface AppLayoutProps {
   user: User;
   activePage: string;
@@ -19,11 +22,11 @@ function UserMenu({ user, onLogout }: { user: User; onLogout: () => void }) {
   const [open, setOpen] = useState(false);
   const initials = user.name.split(' ').slice(0, 2).map((part) => part[0]).join('').toUpperCase();
   return (
-    <div className="user-menu-wrap">
-      <button className="user-menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
-        <span className="user-avatar">{initials}</span><span className="user-menu-copy"><strong>{user.name}</strong><small className="role-badge">{roleLabel(user.rol)}</small></span><ChevronDown size={15} className="muted-icon" />
+    <div className={styles['user-menu-wrap']}>
+      <button className={styles['user-menu-button']} onClick={() => setOpen((value) => !value)} aria-expanded={open}>
+        <span className={styles['user-avatar']}>{initials}</span><span className={styles['user-menu-copy']}><strong>{user.name}</strong><small className={styles['role-badge']}>{roleLabel(user.rol)}</small></span><ChevronDown size={15} className={styles['muted-icon']} />
       </button>
-      {open && <div className="user-dropdown"><div className="dropdown-identity"><strong>{user.name}</strong><span>{user.email}</span></div><button onClick={onLogout}><LogOut size={16} />Cerrar sesión</button></div>}
+      {open && <div className={styles['user-dropdown']}><div className={styles['dropdown-identity']}><strong>{user.name}</strong><span>{user.email}</span></div><button onClick={onLogout}><LogOut size={16} />Cerrar sesión</button></div>}
     </div>
   );
 }
@@ -35,22 +38,22 @@ export function AppLayout({ user, activePage, onNavigate, onLogout, children }: 
   const activeLabel = visibleItems.find((item) => item.key === activePage)?.label || 'Resumen';
 
   return (
-    <div className="app-shell">
-      {mobileNavOpen && <button aria-label="Cerrar menú" className="mobile-scrim" onClick={() => setMobileNavOpen(false)} />}
-      <aside className={`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`}>
-        <div className="brand-lockup"><div className="brand-mark"><Wheat size={23} strokeWidth={1.75} /></div><div><div className="brand-name">MAÍZ<span>.</span></div><div className="brand-caption">GESTIÓN DE ACOPIO</div></div><button className="icon-button sidebar-close" aria-label="Cerrar menú" onClick={() => setMobileNavOpen(false)}><X size={19} /></button></div>
-        <div className="tenant-switcher"><div className="tenant-avatar"><Wheat size={17} /></div><div className="tenant-copy"><span>ASOCIACIÓN ACTIVA</span><strong title={tenantName}>{tenantName}</strong></div><ChevronDown size={16} className="muted-icon" /></div>
-        <div className="nav-heading">ESPACIO DE TRABAJO</div>
-        <nav className="main-nav" aria-label="Navegación principal">
-          {visibleItems.map(({ label, icon: Icon, key }) => <button key={key} className={`nav-item ${activePage === key ? 'nav-item-active' : ''}`} onClick={() => { onNavigate(key); setMobileNavOpen(false); }}><Icon size={18} strokeWidth={1.75} /><span>{label}</span>{key === 'acopio' && user.rol === 'Jefe' && <span className="nav-count">3</span>}</button>)}
+    <div className={styles['app-shell']}>
+      {mobileNavOpen && <button aria-label="Cerrar menú" className={styles['mobile-scrim']} onClick={() => setMobileNavOpen(false)} />}
+      <aside className={cx(styles, (`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`))}>
+        <div className={styles['brand-lockup']}><div className={styles['brand-mark']}><Wheat size={23} strokeWidth={1.75} /></div><div><div className={styles['brand-name']}>MAÍZ<span>.</span></div><div className={styles['brand-caption']}>GESTIÓN DE ACOPIO</div></div><button className={[styles['icon-button'], styles['sidebar-close']].filter(Boolean).join(' ')} aria-label="Cerrar menú" onClick={() => setMobileNavOpen(false)}><X size={19} /></button></div>
+        <div className={styles['tenant-switcher']}><div className={styles['tenant-avatar']}><Wheat size={17} /></div><div className={styles['tenant-copy']}><span>ASOCIACIÓN ACTIVA</span><strong title={tenantName}>{tenantName}</strong></div><ChevronDown size={16} className={styles['muted-icon']} /></div>
+        <div className={styles['nav-heading']}>ESPACIO DE TRABAJO</div>
+        <nav className={styles['main-nav']} aria-label="Navegación principal">
+          {visibleItems.map(({ label, icon: Icon, key }) => <button key={key} className={cx(styles, (`nav-item ${activePage === key ? 'nav-item-active' : ''}`))} onClick={() => { onNavigate(key); setMobileNavOpen(false); }}><Icon size={18} strokeWidth={1.75} /><span>{label}</span>{key === 'acopio' && user.rol === 'Jefe' && <span className={styles['nav-count']}>3</span>}</button>)}
         </nav>
-        <div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={16} /></div><div><strong>¿Necesitas ayuda?</strong><span>Consulta la guía operativa</span></div><ArrowRight size={15} /></div><div className="sidebar-version">LOGÍSTICA DE MAÍZ <span>·</span> MVP 0.2</div></div>
+        <div className={styles['sidebar-bottom']}><div className={styles['help-card']}><div className={styles['help-icon']}><CircleHelp size={16} /></div><div><strong>¿Necesitas ayuda?</strong><span>Consulta la guía operativa</span></div><ArrowRight size={15} /></div><div className={styles['sidebar-version']}>LOGÍSTICA DE MAÍZ <span>·</span> MVP 0.2</div></div>
       </aside>
 
-      <main className="workspace">
-        <header className="topbar">
-          <div className="topbar-left"><button className="icon-button mobile-menu" aria-label="Abrir menú" onClick={() => setMobileNavOpen(true)}><Menu size={21} /></button><div className="breadcrumb"><span>Espacio de trabajo</span><span className="breadcrumb-slash">/</span><strong>{activeLabel}</strong></div><div className="topbar-tenant"><span />{tenantName}</div></div>
-          <div className="topbar-actions"><div className="live-indicator"><span /> Sistema operativo</div><button className="icon-button notification-button" aria-label="Notificaciones"><Bell size={18} /><i /></button><div className="topbar-divider" /><UserMenu user={user} onLogout={onLogout} /></div>
+      <main className={styles['workspace']}>
+        <header className={styles['topbar']}>
+          <div className={styles['topbar-left']}><button className={[styles['icon-button'], styles['mobile-menu']].filter(Boolean).join(' ')} aria-label="Abrir menú" onClick={() => setMobileNavOpen(true)}><Menu size={21} /></button><div className={styles['breadcrumb']}><span>Espacio de trabajo</span><span className={styles['breadcrumb-slash']}>/</span><strong>{activeLabel}</strong></div><div className={styles['topbar-tenant']}><span />{tenantName}</div></div>
+          <div className={styles['topbar-actions']}><div className={styles['live-indicator']}><span /> Sistema operativo</div><button className={[styles['icon-button'], styles['notification-button']].filter(Boolean).join(' ')} aria-label="Notificaciones"><Bell size={18} /><i /></button><div className={styles['topbar-divider']} /><UserMenu user={user} onLogout={onLogout} /></div>
         </header>
         {children}
       </main>

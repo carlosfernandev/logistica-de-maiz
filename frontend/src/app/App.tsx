@@ -11,6 +11,8 @@ import { FinanzasPage } from '../features/finanzas/pages/FinanzasPage';
 import { AppLayout } from '../shared/components/AppLayout';
 import { allowedPath, NAVIGATION } from '../shared/constants/navigation';
 
+import styles from './App.module.css';
+
 function AppContent() {
   const { user, isAuthenticated, checkingSession, login, logout } = useAuth();
   const { path, navigate } = useRouter();
@@ -33,14 +35,14 @@ function AppContent() {
     if (isAuthenticated && user && !allowedPath(path, user.rol)) navigate('/dashboard');
   }, [checkingSession, isAuthenticated, path, user, navigate]);
 
-  if (checkingSession) return <div className="loading-screen"><span className="loader" />Preparando tu espacio de trabajo…</div>;
+  if (checkingSession) return <div className={styles['loading-screen']}><span className={styles['loader']} />Preparando tu espacio de trabajo…</div>;
   if (!isAuthenticated || !user) return <LoginPage onLogin={login} onSuccess={() => navigate('/dashboard')} />;
 
   const activeItem = NAVIGATION.find((item) => item.path === path);
   const activePage = activeItem?.key || 'dashboard';
   return (
     <>
-      {permissionMessage && <div className="permission-toast" role="alert">{permissionMessage}</div>}
+      {permissionMessage && <div className={styles['permission-toast']} role="alert">{permissionMessage}</div>}
       <AppLayout user={user} activePage={activePage} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} onLogout={logout}>
         {activePage === 'dashboard' && <DashboardPage user={user} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} />}
         {activePage === 'catalogos' && <CatalogosPage />}

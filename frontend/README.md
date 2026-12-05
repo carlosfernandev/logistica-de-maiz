@@ -42,6 +42,7 @@ src/
 │   ├── api/               # Cliente HTTP único, Bearer y manejo 401/403
 │   ├── components/        # AppLayout y componentes visuales reutilizables
 │   ├── constants/         # Navegación y permisos por rol
+│   ├── styles/            # Tokens, reset mínimo y estilos de componentes compartidos
 │   ├── types/             # Contratos JSON compartidos
 │   └── utils/             # Formateo de moneda, quintales y fechas
 ├── main.tsx
@@ -49,6 +50,8 @@ src/
 ```
 
 Cada feature mantiene sus páginas, componentes, servicios y tipos locales según los necesite. Las features pueden importar código desde `shared/`, pero no desde otras features. Los componentes React se mantienen por debajo de 200 líneas y delegan las llamadas API a sus servicios.
+
+Los colores globales viven en `shared/styles/tokens.css`; `base.css` contiene solo el reset mínimo. Cada vista y componente visual importa su CSS Module co-ubicado para mantener aislados sus estilos.
 
 ## Autenticación y permisos
 

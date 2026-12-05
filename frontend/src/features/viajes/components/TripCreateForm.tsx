@@ -4,6 +4,9 @@ import { formatQuantity, localDateInput } from '../../../shared/utils/formatters
 import type { User } from '../../../shared/types/api.types';
 import type { TripOrder, Truck as TruckType } from '../types/viajes.types';
 
+import styles from '../pages/ViajesPage.module.css';
+import { cx } from '../../../shared/utils/cx';
+
 interface TripCreateFormProps {
   user: User;
   orders: TripOrder[];
@@ -45,17 +48,17 @@ export function TripCreateForm({ user, orders, trucks, onCreate }: TripCreateFor
   }
 
   return (
-    <form className="trip-create-form" onSubmit={submit}>
-      {error && <div className="form-alert" role="alert">{error}</div>}
-      <div className="trip-form-fields"><label className="field-label">Camión<select name="camion_id" required value={truckId} onChange={(event) => setTruckId(event.target.value)}><option value="">Selecciona unidad</option>{trucks.map((truck) => <option key={truck.id} value={truck.id}>{truck.placa} · {formatQuantity(truck.capacidad_qq)} qq</option>)}</select></label><label className="field-label">Conductor ID<input name="conductor_id" type="number" min="1" inputMode="numeric" value={conductorId} onChange={(event) => setConductorId(event.target.value)} required readOnly={user.rol === 'Conductor'} placeholder="ID de usuario conductor"/><span className="field-hint">{user.rol === 'Conductor' ? 'El viaje quedará asignado a tu usuario.' : 'Ingresa el ID del usuario registrado con rol Conductor.'}</span></label><label className="field-label">Fecha del viaje<input name="fecha" type="date" defaultValue={localDateInput()} required /></label></div>
-      <div className="reception-pick-heading"><div><span className="section-kicker">RECEPCIONES DISPONIBLES</span><h3>Consolida la carga</h3><p>Selecciona las recepciones sin viaje asignado.</p></div><span className="count-chip">{selected.length} seleccionadas</span></div>
-      {available.length ? <div className="reception-pick-list">{available.map((order) => {
+    <form className={styles['trip-create-form']} onSubmit={submit}>
+      {error && <div className={styles['form-alert']} role="alert">{error}</div>}
+      <div className={styles['trip-form-fields']}><label className={styles['field-label']}>Camión<select name="camion_id" required value={truckId} onChange={(event) => setTruckId(event.target.value)}><option value="">Selecciona unidad</option>{trucks.map((truck) => <option key={truck.id} value={truck.id}>{truck.placa} · {formatQuantity(truck.capacidad_qq)} qq</option>)}</select></label><label className={styles['field-label']}>Conductor ID<input name="conductor_id" type="number" min="1" inputMode="numeric" value={conductorId} onChange={(event) => setConductorId(event.target.value)} required readOnly={user.rol === 'Conductor'} placeholder="ID de usuario conductor"/><span className={styles['field-hint']}>{user.rol === 'Conductor' ? 'El viaje quedará asignado a tu usuario.' : 'Ingresa el ID del usuario registrado con rol Conductor.'}</span></label><label className={styles['field-label']}>Fecha del viaje<input name="fecha" type="date" defaultValue={localDateInput()} required /></label></div>
+      <div className={styles['reception-pick-heading']}><div><span className={styles['section-kicker']}>RECEPCIONES DISPONIBLES</span><h3>Consolida la carga</h3><p>Selecciona las recepciones sin viaje asignado.</p></div><span className={styles['count-chip']}>{selected.length} seleccionadas</span></div>
+      {available.length ? <div className={styles['reception-pick-list']}>{available.map((order) => {
         const receipt = order.recepcion!;
         const checked = selected.includes(receipt.id);
-        return <label className={`reception-pick-row ${checked ? 'selected' : ''}`} key={receipt.id}><input type="checkbox" checked={checked} onChange={() => toggleReception(receipt.id)} /><span className="custom-check"><Check size={13} /></span><span className="reception-pick-copy"><strong>{order.nodo?.nombre || `Orden #${order.id}`}</strong><small>{order.nodo?.territorio?.canton || 'Territorio'} · Recepción #{receipt.id}</small></span><span className="reception-pick-quantity tabular-nums">{formatQuantity(receipt.qq_reales)} qq</span></label>;
-      })}</div> : <div className="empty-state compact"><strong>No hay recepciones disponibles</strong><p>Las recepciones registradas aparecerán aquí mientras no estén asignadas a otro viaje.</p></div>}
-      <div className="trip-form-total"><CalendarDays size={17} /><span>Carga seleccionada</span><strong className="tabular-nums">{formatQuantity(totalLoad)} qq</strong>{selectedTruck && <small>de {formatQuantity(selectedTruck.capacidad_qq)} qq</small>}</div>
-      <button className="primary-button trip-submit" disabled={saving || !available.length || !truckId || !conductorId}>{saving ? 'Creando viaje…' : <><Truck size={17} />Crear viaje</>}</button>
+        return <label className={cx(styles, (`reception-pick-row ${checked ? 'selected' : ''}`))} key={receipt.id}><input type="checkbox" checked={checked} onChange={() => toggleReception(receipt.id)} /><span className={styles['custom-check']}><Check size={13} /></span><span className={styles['reception-pick-copy']}><strong>{order.nodo?.nombre || `Orden #${order.id}`}</strong><small>{order.nodo?.territorio?.canton || 'Territorio'} · Recepción #{receipt.id}</small></span><span className={[styles['reception-pick-quantity'], 'tabular-nums'].filter(Boolean).join(' ')}>{formatQuantity(receipt.qq_reales)} qq</span></label>;
+      })}</div> : <div className={[styles['empty-state'], styles['compact']].filter(Boolean).join(' ')}><strong>No hay recepciones disponibles</strong><p>Las recepciones registradas aparecerán aquí mientras no estén asignadas a otro viaje.</p></div>}
+      <div className={styles['trip-form-total']}><CalendarDays size={17} /><span>Carga seleccionada</span><strong className={'tabular-nums'}>{formatQuantity(totalLoad)} qq</strong>{selectedTruck && <small>de {formatQuantity(selectedTruck.capacidad_qq)} qq</small>}</div>
+      <button className={[styles['primary-button'], styles['trip-submit']].filter(Boolean).join(' ')} disabled={saving || !available.length || !truckId || !conductorId}>{saving ? 'Creando viaje…' : <><Truck size={17} />Crear viaje</>}</button>
     </form>
   );
 }
