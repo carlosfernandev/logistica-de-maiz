@@ -1,0 +1,33 @@
+.illustration {
+  position: absolute;
+  inset: auto 0 29px;
+  height: 255px;
+  overflow: hidden;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.harvest {
+  position: absolute;
+  z-index: 2;
+  bottom: -22px;
+  left: 1%;
+  width: min(86%, 455px);
+  height: auto;
+}
+
+.caption {
+  position: absolute;
+  z-index: 3;
+  right: 32px;
+  bottom: 21px;
+  color: color-mix(in srgb, var(--bg-surface) 74%, transparent);
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}

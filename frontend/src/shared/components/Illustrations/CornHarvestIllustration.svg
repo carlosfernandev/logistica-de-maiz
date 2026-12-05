@@ -1,0 +1,265 @@
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 480 300"
+  fill="none"
+>
+
+  <!-- Líneas de cultivo -->
+  <g stroke="#A7B18A" stroke-width="2" opacity=".65">
+    <path d="M40 270 L95 250"/>
+    <path d="M75 280 L130 257"/>
+    <path d="M350 265 L395 248"/>
+    <path d="M385 276 L435 253"/>
+  </g>
+
+  <!-- CAMIÓN -->
+
+  <!-- Chasis -->
+  <path
+    d="M270 207 H438 L448 222 H270 Z"
+    fill="#536E4C"
+  />
+
+  <!-- Cabina -->
+  <path
+    d="
+      M390 139
+      H429
+      Q436 139 439 147
+      L453 184
+      V207
+      H390 Z
+    "
+    fill="#6F895B"
+    stroke="#425D40"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Ventana -->
+  <path
+    d="M400 149 H425 L435 180 H400 Z"
+    fill="#DCE5D2"
+    stroke="#425D40"
+    stroke-width="2"
+  />
+
+  <!-- Parachoques -->
+  <path
+    d="M439 194 H454 V205 H439"
+    fill="#D5B477"
+    stroke="#425D40"
+    stroke-width="2"
+  />
+
+  <!-- Contenedor del camión -->
+  <path
+    d="
+      M278 111
+      H390
+      V199
+      H278
+      Z
+    "
+    fill="#D8C59F"
+    stroke="#806F50"
+    stroke-width="2.5"
+  />
+
+  <!-- Interior del contenedor -->
+  <path
+    d="M283 119 H385 V192 H283 Z"
+    fill="#C6AE80"
+  />
+
+  <!-- Granos dentro del camión -->
+  <path
+    d="
+      M283 142
+      Q305 130 324 140
+      Q346 126 365 140
+      Q377 135 385 143
+      V151 H283 Z
+    "
+    fill="#E7B64E"
+  />
+
+  <g fill="#F3CF72">
+    <ellipse cx="297" cy="143" rx="4" ry="3"/>
+    <ellipse cx="312" cy="139" rx="4" ry="3"/>
+    <ellipse cx="330" cy="143" rx="4" ry="3"/>
+    <ellipse cx="348" cy="137" rx="4" ry="3"/>
+    <ellipse cx="366" cy="142" rx="4" ry="3"/>
+  </g>
+
+  <!-- Detalles del contenedor -->
+  <g stroke="#A18B62" stroke-width="2">
+    <path d="M301 113 V198"/>
+    <path d="M354 113 V198"/>
+    <path d="M278 174 H390"/>
+  </g>
+
+  <!-- Ruedas del camión -->
+  <g>
+    <circle cx="310" cy="217" r="17" fill="#35443A"/>
+    <circle cx="310" cy="217" r="7" fill="#D6C7A5"/>
+    <circle cx="418" cy="217" r="17" fill="#35443A"/>
+    <circle cx="418" cy="217" r="7" fill="#D6C7A5"/>
+  </g>
+
+  <!-- COSECHADORA -->
+
+  <!-- Cuerpo principal -->
+  <path
+    d="
+      M42 158
+      Q42 145 57 145
+      H157
+      Q170 145 176 158
+      L186 202
+      H45 Z
+    "
+    fill="#83965B"
+    stroke="#52683E"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Parte superior -->
+  <path
+    d="
+      M62 145
+      L76 112
+      Q80 104 90 104
+      H137
+      Q146 104 151 114
+      L163 145 Z
+    "
+    fill="#A4B477"
+    stroke="#52683E"
+    stroke-width="2.5"
+  />
+
+  <!-- Cabina -->
+  <path
+    d="
+      M80 112
+      L91 85
+      H130
+      L143 112 Z
+    "
+    fill="#DCE5D2"
+    stroke="#52683E"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Marco de cabina -->
+  <path
+    d="M109 86 V112"
+    stroke="#52683E"
+    stroke-width="2"
+  />
+
+  <!-- Techo -->
+  <path
+    d="M84 82 H138"
+    stroke="#52683E"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+
+  <!-- Detalles del motor -->
+  <path
+    d="M53 163 H164"
+    stroke="#D2DCA9"
+    stroke-width="3"
+  />
+  <path
+    d="M57 177 H110"
+    stroke="#52683E"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- Tubo de descarga -->
+  <path
+    d="
+      M147 116
+      Q175 103 196 87
+      L248 87
+    "
+    stroke="#52683E"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M244 87 L256 87"
+    stroke="#52683E"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+
+  <!-- Flujo de maíz -->
+  <path
+    d="M253 91 Q260 110 275 134"
+    stroke="#DDAA37"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-dasharray="3 6"
+  />
+
+  <g fill="#E9B84F">
+    <ellipse cx="256" cy="101" rx="3.5" ry="5" transform="rotate(-25 256 101)"/>
+    <ellipse cx="263" cy="112" rx="3.5" ry="5" transform="rotate(25 263 112)"/>
+    <ellipse cx="269" cy="123" rx="3.5" ry="5" transform="rotate(-15 269 123)"/>
+    <ellipse cx="276" cy="134" rx="3.5" ry="5" transform="rotate(20 276 134)"/>
+  </g>
+
+  <!-- Plataforma de corte -->
+  <path
+    d="
+      M43 185
+      H17
+      L10 199
+      H191
+      L181 185
+      H163
+    "
+    fill="#D6B75F"
+    stroke="#52683E"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Dientes de la plataforma -->
+  <g stroke="#52683E" stroke-width="2" stroke-linecap="round">
+    <path d="M25 199 L25 207"/>
+    <path d="M48 199 L48 207"/>
+    <path d="M71 199 L71 207"/>
+    <path d="M94 199 L94 207"/>
+    <path d="M117 199 L117 207"/>
+    <path d="M140 199 L140 207"/>
+    <path d="M163 199 L163 207"/>
+    <path d="M183 199 L183 207"/>
+  </g>
+
+  <!-- Ruedas de cosechadora -->
+  <g>
+    <circle cx="77" cy="211" r="19" fill="#35443A"/>
+    <circle cx="77" cy="211" r="8" fill="#D6C7A5"/>
+    <circle cx="158" cy="211" r="14" fill="#35443A"/>
+    <circle cx="158" cy="211" r="6" fill="#D6C7A5"/>
+  </g>
+
+  <!-- Pequeños detalles de maquinaria -->
+  <g stroke="#52683E" stroke-width="2" stroke-linecap="round">
+    <path d="M122 158 V174"/>
+    <path d="M130 158 V174"/>
+    <path d="M138 158 V174"/>
+  </g>
+</svg>
+

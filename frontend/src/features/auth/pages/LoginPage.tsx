@@ -1,5 +1,6 @@
 import { Wheat } from 'lucide-react';
 import { LoginForm } from '../components/LoginForm';
+import { FieldIllustration } from '../components/FieldIllustration';
 
 import styles from './LoginPage.module.css';
 
@@ -34,70 +35,7 @@ export function LoginPage({ onLogin, onSuccess }: LoginPageProps) {
             </h1>
             <p>Todo el movimiento de tu asociación, en un solo lugar.</p>
           </div>
-          <div
-            className={styles['field-illustration']}
-            aria-hidden="true"
-          >
-            <div className={styles['sun-disc']} />
-            <div
-              className={[styles['hill'], styles['hill-back']]
-                .filter(Boolean)
-                .join(' ')}
-            />
-            <div
-              className={[styles['hill'], styles['hill-front']]
-                .filter(Boolean)
-                .join(' ')}
-            />
-            <div
-              className={[styles['field-row'], styles['row-one']]
-                .filter(Boolean)
-                .join(' ')}
-            />
-            <div
-              className={[styles['field-row'], styles['row-two']]
-                .filter(Boolean)
-                .join(' ')}
-            />
-            <div
-              className={[styles['field-row'], styles['row-three']]
-                .filter(Boolean)
-                .join(' ')}
-            />
-            <div
-              className={[styles['grain-stalk'], styles['stalk-one']]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div
-              className={[styles['grain-stalk'], styles['stalk-two']]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div
-              className={[styles['grain-stalk'], styles['stalk-three']]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className={styles['illustration-label']}>
-              Hecho para quienes mueven el campo.
-            </div>
-          </div>
+          <FieldIllustration />
         </div>
         <div className={styles['login-form-panel']}>
           <div className={styles['login-form-heading']}>
