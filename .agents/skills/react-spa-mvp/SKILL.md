@@ -18,3 +18,13 @@ description: Convenciones de arquitectura, consumo de API y sistema de diseño U
    - Centralizar las peticiones HTTP (Axios o Fetch wrapper) inyectando `Authorization: Bearer <token>` y `Accept: application/json`.
    - Interceptar errores `401` (redirigir a Login) y `403` (mostrar alerta de permiso denegado).
    - Ocultar acciones de aprobación de precio final y movimientos financieros cuando el usuario autenticado tenga rol `Recolector` o `Conductor`.
+
+## Arquitectura de Carpetas (Feature-Based · Obligatorio)
+- **Prohibido** crear componentes gigantes (> 200 líneas) o meter lógica HTTP dentro de archivos `.tsx`.
+- Respetar estrictamente la estructura en `frontend/src/`:
+  - `app/`: `router.tsx`, `AuthProvider.tsx` (manejo de token Bearer, `tenant_id` y `rol`).
+  - `shared/api/httpClient.ts`: Única instancia de cliente HTTP con interceptores `401` y `403`.
+  - `shared/components/`: Componentes transversales del sistema de diseño (`AppLayout`, `KpiCard`, `StatusStepper`, `CapacityBar`).
+  - `shared/utils/formatters.ts`: Funciones puras para formatear moneda (`$`), peso (`qq`) y fechas.
+  - `features/<modulo>/`: Organizar cada dominio (`auth`, `dashboard`, `catalogos`, `recoleccion`, `viajes`, `ventas`, `finanzas`) con sus subcarpetas `pages/`, `components/`, `services/` y `types/`.
+- **Regla de importación:** Las features pueden importar desde `shared/`, pero **nunca** entre sí.

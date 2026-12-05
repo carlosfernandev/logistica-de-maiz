@@ -5,6 +5,13 @@ Servicio de pedidos y logística **multitenant** para asociaciones que recogen m
 **Stack:** Laravel 13 como API REST stateless (JSON, Sanctum) + React SPA con Vite + PostgreSQL 16, sobre Docker Compose.
 **Versión de la documentación:** 0.2 · 04/12/2026
 
+## Ejecución local
+
+- Inicia la API y PostgreSQL desde la raíz con `docker compose up -d --build`.
+- En `frontend/`, instala dependencias con `npm install` y copia `.env.example` a `.env.local`.
+- Inicia Vite con `npm run dev` desde `frontend/` y abre `http://localhost:5173`.
+- El origen `http://localhost:5173` ya está configurado como `FRONTEND_URL` predeterminado del backend para CORS.
+
 ## Cómo leer esta documentación
 
 Lee en orden: primero el qué (requerimientos), luego el modelo, después el cómo (arquitectura) y al final las pruebas.

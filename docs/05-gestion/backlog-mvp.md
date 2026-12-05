@@ -60,10 +60,10 @@
 - **Descripción:**
   Inicializar la aplicación SPA en React + Vite aplicando la paleta e identidad visual definida en `docs/07-ui/ui-design.md` (fondo `#F8F4EC`, tarjetas `#FFFFFF`, primario `#1D70B8`, acento `#F2B705`, iconos `lucide-react`), configurar el cliente HTTP con interceptor Bearer y construir las vistas de Login y Dashboard principal adaptado al rol.
 - **Checklist de implementación:**
-  - [ ] Configurar cliente HTTP (`axios` o `fetch`) con `baseURL` desde `.env`, header `Accept: application/json`, inyección de token Bearer e interceptores para `401` (logout) y `403` (alerta de permisos).
-  - [ ] Implementar vista `WF-01` (Login) con manejo de errores de validación y almacenamiento seguro de sesión/rol/tenant.
-  - [ ] Implementar layout responsivo con barra superior mostrando nombre del Tenant activo, badge de Rol y navegación filtrada por permisos (`Jefe` vs `Recolector`).
-  - [ ] Construir vista `WF-02` (Dashboard del Jefe) con tarjetas KPI (`tabular-nums`) para Stock Disponible, Cuentas por Pagar y Cuentas por Cobrar, más accesos rápidos.
+  - [x] Configurar cliente HTTP (`axios` o `fetch`) con `baseURL` desde `.env`, header `Accept: application/json`, inyección de token Bearer e interceptores para `401` (logout) y `403` (alerta de permisos).
+  - [x] Implementar vista `WF-01` (Login) con manejo de errores de validación y almacenamiento seguro de sesión/rol/tenant.
+  - [x] Implementar layout responsivo con barra superior mostrando nombre del Tenant activo, badge de Rol y navegación filtrada por permisos (`Jefe` vs `Recolector`).
+  - [x] Construir vista `WF-02` (Dashboard del Jefe) con tarjetas KPI (`tabular-nums`) para Stock Disponible, Cuentas por Pagar y Cuentas por Cobrar, más accesos rápidos.
 - **Criterios de verificación:**
   - **Given** credenciales válidas de `Jefe`, **When** inicia sesión en `WF-01`, **Then** accede al Dashboard `WF-02` viendo el nombre de su asociación y el menú completo.
   - **Given** credenciales válidas de `Recolector`, **When** inicia sesión, **Then** los módulos financieros y de aprobación de precios permanecen ocultos en la navegación.

@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Hito 3 — `BE-10` completado; siguiente `FE-01`
+- **Fase actual:** Hito 2 — `FE-01` completado; siguiente `FE-02`
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -13,7 +13,7 @@
 - [x] `BE-03`: CRUD Territorios, Nodos, Finqueros y Compradores -> **COMPLETADO**
 - [x] `BE-04`: Órdenes de recolección y Recepciones -> **COMPLETADO**
 - [x] `BE-05`: Camiones y Viajes (con cálculo de merma) -> **COMPLETADO**
-- [ ] `FE-01`: Base React SPA, Login JWT y Layout por rol
+- [x] `FE-01`: Base React SPA, Login JWT y Layout por rol -> **COMPLETADO**
 - [x] `BE-06`: Motor de Stock derivado (`movimientos_inventario`) -> **COMPLETADO**
 - [ ] `FE-02`: Vistas React de Catálogos, Recepción móvil (360px) y Viajes
 - [x] `BE-07`: Pedidos de venta y Máquina de estados con rollback -> **COMPLETADO**
@@ -63,4 +63,7 @@
 - `BE-10` implementado: `TenantIsolationTest` comprueba lecturas y mutaciones cruzadas en órdenes, recepciones, viajes, pedidos, comprobantes y finanzas; los IDs de cuentas ajenas se rechazan por validación y los movimientos ajenos no se pueden reversar. `RoleAuthorizationTest` verifica que `Recolector` recibe `403` para confirmar precios y registrar pagos. `AcopioVentaFlowTest` recorre orden, recepción, precio final, viaje con merma, pedido cancelado con reversa de stock, pedido enviado, cobro parcial y reversa.
 - Se configura `QUEUE_CONNECTION=database` en `backend/phpunit.xml`, alineando los tests con la cola asíncrona de PostgreSQL.
 - Verificación `BE-10`: `docker compose exec -T app php artisan test` → 55 pruebas OK (553 aserciones).
-- Siguiente tarea: `FE-01` (issue #11) — Base React SPA, Login JWT y Layout por rol.
+- `FE-01` implementado en `frontend/` como SPA React + Vite desacoplada de Laravel, organizada por features y escrita en TSX. `WF-01` autentica contra `/api/login`, conserva token/usuario/tenant en `sessionStorage`, revalida la sesión en `/api/user` y envía Bearer con `Accept: application/json`; `401` cierra la sesión y `403` muestra alerta. El layout filtra navegación por rol y el dashboard del Jefe consulta inventario y saldos; finanzas queda disponible solo para el rol `Jefe`.
+- `frontend/README.md` documenta inicio local, arquitectura Feature-Based, dependencias entre módulos y reglas de sesión/API.
+- Verificación `FE-01`: `npm run typecheck` y `npm run build` ejecutados desde `frontend/`.
+- Siguiente tarea: `FE-02` (issue #12) — vistas React de catálogos, recepción móvil y viajes.
