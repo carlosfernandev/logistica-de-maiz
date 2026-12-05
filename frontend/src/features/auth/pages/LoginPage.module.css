@@ -24,7 +24,7 @@
   color: var(--text-primary);
   text-decoration: none;
   font:
-    800 19px Manrope,
+    800 calc(19px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.055em;
 }
@@ -44,7 +44,7 @@
 .login-top-note,
 .login-bottomline {
   color: color-mix(in srgb, var(--border-subtle) 58%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -83,7 +83,7 @@
   align-items: center;
   gap: 8px;
   color: color-mix(in srgb, var(--bg-surface) 76%, transparent);
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.16em;
 }
@@ -104,7 +104,7 @@
 .visual-copy h1 {
   margin: 0;
   font:
-    700 clamp(40px, 4.8vw, 59px)/1.03 Manrope,
+    700 clamp(calc(40px + var(--desktop-text-increment, 0px)), 4.8vw, 59px)/1.03 Manrope,
     sans-serif;
   letter-spacing: -0.065em;
 }
@@ -116,7 +116,7 @@
   max-width: 270px;
   margin: 18px 0 0;
   color: color-mix(in srgb, var(--bg-surface) 72%, transparent);
-  font-size: 14px;
+  font-size: calc(14px + var(--desktop-text-increment, 0px));
   line-height: 1.65;
 }
 .field-illustration {
@@ -262,7 +262,7 @@
   align-items: center;
   gap: 8px;
   color: color-mix(in srgb, var(--bg-surface) 74%, transparent);
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.16em;
 }
@@ -281,7 +281,7 @@
   display: flex;
   justify-content: space-between;
   color: color-mix(in srgb, var(--bg-surface) 52%, transparent);
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   letter-spacing: 0.08em;
 }
 .login-form-panel {
@@ -296,21 +296,21 @@
 .eyebrow,
 .section-kicker {
   color: color-mix(in srgb, var(--bg-canvas) 58%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.15em;
 }
 .login-form-heading h2 {
   margin: 12px 0 8px;
   font:
-    700 31px Manrope,
+    700 calc(31px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.045em;
 }
 .login-form-heading p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: calc(13px + var(--desktop-text-increment, 0px));
 }
 .login-form {
   display: flex;
@@ -319,7 +319,7 @@
 .login-form label {
   margin: 0 0 8px;
   color: color-mix(in srgb, var(--text-secondary) 58%, var(--text-primary));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .label-row {
@@ -355,14 +355,14 @@
   outline: 0;
   color: var(--text-primary);
   background: transparent;
-  font-size: 13px;
+  font-size: calc(13px + var(--desktop-text-increment, 0px));
 }
 .input-wrap input::placeholder {
   color: color-mix(in srgb, var(--bg-canvas) 68%, var(--text-primary));
 }
 .input-leading {
   color: color-mix(in srgb, var(--text-secondary) 86%, var(--bg-surface));
-  font-size: 15px;
+  font-size: calc(15px + var(--desktop-text-increment, 0px));
   font-weight: 600;
 }
 .password-dot {
@@ -373,29 +373,7 @@
   border-radius: 50%;
 }
 .primary-button {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1px solid var(--brand-primary);
-  border-radius: 7px;
-  color: var(--bg-surface);
-  background: var(--brand-primary);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.16s,
-    transform 0.16s;
-}
-.primary-button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--brand-primary) 84%, var(--text-primary));
-  transform: translateY(-1px);
-}
-.primary-button:disabled {
-  cursor: wait;
-  opacity: 0.78;
+  composes: primaryButton from '../../../shared/styles/controls.module.css';
 }
 .login-submit {
   margin-top: 27px;
@@ -415,7 +393,7 @@
   gap: 9px;
   margin-top: 20px;
   color: color-mix(in srgb, var(--text-primary) 62%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   line-height: 1.55;
 }
 .tenant-note svg {
@@ -429,7 +407,7 @@
   margin-top: auto;
   padding-top: 45px;
   color: color-mix(in srgb, var(--bg-canvas) 62%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .login-footnote span:last-child {
   display: flex;
@@ -445,26 +423,14 @@
 .login-bottomline {
   margin-top: 17px;
 }
-.form-alert,
+.form-alert {
+  composes: formAlert from '../../../shared/styles/controls.module.css';
+}
 .dashboard-alert {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--status-danger) 34%, var(--bg-surface));
-  border-radius: 7px;
-  color: color-mix(in srgb, var(--status-danger) 72%, var(--text-primary));
-  background: color-mix(in srgb, var(--status-danger) 6%, var(--bg-surface));
-  font-size: 12px;
-  line-height: 1.4;
+  composes: formAlert from '../../../shared/styles/controls.module.css';
 }
 .form-alert {
   margin-bottom: 17px;
-}
-.form-alert svg,
-.dashboard-alert svg {
-  flex: 0 0 auto;
 }
 @media (max-width: 820px) {
   .login-card {
@@ -478,7 +444,7 @@
     margin-top: 45px;
   }
   .visual-copy h1 {
-    font-size: 47px;
+    font-size: calc(47px + var(--desktop-text-increment, 0px));
   }
   .login-form-panel {
     padding: 45px 34px 28px;
@@ -498,7 +464,7 @@
     margin-bottom: 14px;
   }
   .login-top-note {
-    font-size: 7px;
+    font-size: calc(7px + var(--desktop-text-increment, 0px));
   }
   .login-card {
     display: block;
@@ -520,7 +486,7 @@
   }
   .login-bottomline {
     margin-top: 13px;
-    font-size: 7px;
+    font-size: calc(7px + var(--desktop-text-increment, 0px));
   }
 }
 .sales-page > .order-create-form > .primary-button {
@@ -530,7 +496,7 @@
 .movement-entry-fields .primary-button {
   min-height: 40px;
   padding: 0 11px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 @media (max-width: 640px) {
   .sales-page > .order-create-form > .primary-button {
@@ -550,16 +516,16 @@
 .compact-order-form > .primary-button {
   min-height: 44px;
   padding: 0 14px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .price-card .form-alert {
   margin: 9px 0 0;
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-close-form .primary-button {
   min-height: 44px;
   padding: 0 10px;
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .trip-close-form .form-alert {
   grid-column: 1/-1;
@@ -573,7 +539,7 @@
   }
   .trip-close-form .primary-button {
     min-height: 48px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .trip-close-form .primary-button {
     grid-column: 1;

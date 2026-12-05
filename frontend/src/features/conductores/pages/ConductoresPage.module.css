@@ -7,20 +7,20 @@
 }
 .page-heading > span {
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.14em;
 }
 .page-heading h1 {
   margin: 7px 0;
   font:
-    700 26px Manrope,
+    700 calc(26px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .page-heading p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: calc(13px + var(--desktop-text-increment, 0px));
 }
 .content-grid {
   display: grid;
@@ -47,13 +47,13 @@
 .panel-heading h2 {
   margin: 0 0 5px;
   font:
-    700 14px Manrope,
+    700 calc(14px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .panel-heading p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .form {
   display: flex;
@@ -66,7 +66,7 @@
   flex-direction: column;
   gap: 6px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .form input {
@@ -76,25 +76,11 @@
   border-radius: 6px;
   color: var(--text-primary);
   background: var(--bg-surface);
-  font-size: 13px;
+  font-size: calc(13px + var(--desktop-text-increment, 0px));
 }
 .form small {
   color: var(--text-secondary);
   font-weight: 400;
-}
-.form button {
-  min-height: 46px;
-  border: 0;
-  border-radius: 6px;
-  color: var(--bg-surface);
-  background: var(--brand-primary);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.form button:disabled {
-  opacity: 0.65;
-  cursor: wait;
 }
 .list {
   margin: 0;
@@ -120,7 +106,7 @@
   border-radius: 50%;
   color: var(--brand-primary);
   background: color-mix(in srgb, var(--brand-primary) 12%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .list li > span:last-child {
@@ -130,12 +116,12 @@
   min-width: 0;
 }
 .list strong {
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .list small,
 .empty {
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .empty {
   padding: 18px;
@@ -149,7 +135,7 @@
   border-radius: 7px;
   color: var(--status-danger);
   background: color-mix(in srgb, var(--status-danger) 7%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .success {
   border-color: color-mix(

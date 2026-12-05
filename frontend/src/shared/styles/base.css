@@ -16,7 +16,9 @@ body {
   background: var(--bg-canvas);
 }
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 .tabular-nums {

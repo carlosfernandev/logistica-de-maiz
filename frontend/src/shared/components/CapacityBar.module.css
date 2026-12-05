@@ -39,17 +39,17 @@
   justify-content: space-between;
   gap: 7px;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .capacity-values strong {
   color: color-mix(in srgb, var(--text-primary) 88%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .capacity-warning,
 .capacity-caution {
   margin: 0;
   color: var(--status-danger);
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 600;
 }
 .capacity-caution {

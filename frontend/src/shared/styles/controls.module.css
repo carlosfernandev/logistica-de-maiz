@@ -1,0 +1,63 @@
+.primaryButton {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--brand-primary);
+  border-radius: 7px;
+  color: var(--bg-surface);
+  background: var(--brand-primary);
+  font-size: calc(13px + var(--desktop-text-increment, 0px));
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s, transform 0.16s;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand-primary) 84%, var(--text-primary));
+  transform: translateY(-1px);
+}
+
+.primaryButton:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.secondaryButton {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 98%, var(--text-primary));
+  border-radius: 6px;
+  color: color-mix(in srgb, var(--text-primary) 74%, var(--bg-surface));
+  background: var(--bg-surface);
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondaryButton:hover {
+  border-color: color-mix(in srgb, var(--text-secondary) 36%, var(--bg-surface));
+  background: color-mix(in srgb, var(--bg-surface) 98%, var(--text-primary));
+}
+
+.formAlert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid color-mix(in srgb, var(--status-danger) 34%, var(--bg-surface));
+  border-radius: 7px;
+  color: color-mix(in srgb, var(--status-danger) 72%, var(--text-primary));
+  background: color-mix(in srgb, var(--status-danger) 6%, var(--bg-surface));
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
+  line-height: 1.4;
+}
+
+.formAlert svg {
+  flex: 0 0 auto;
+}

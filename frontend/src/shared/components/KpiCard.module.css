@@ -40,7 +40,7 @@
 }
 .metric-top > span {
   color: color-mix(in srgb, var(--text-secondary) 92%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 600;
 }
 .metric-icon {
@@ -73,7 +73,7 @@
   overflow: hidden;
   color: color-mix(in srgb, var(--text-secondary) 40%, var(--text-primary));
   font:
-    700 clamp(21px, 2.1vw, 27px) Manrope,
+    700 clamp(calc(21px + var(--desktop-text-increment, 0px)), 2.1vw, 27px) Manrope,
     sans-serif;
   letter-spacing: -0.05em;
   text-overflow: ellipsis;
@@ -81,7 +81,7 @@
 }
 .metric-unit {
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
   font-weight: 600;
 }
 .metric-bottom {
@@ -90,7 +90,7 @@
   border-top: 1px solid
     color-mix(in srgb, var(--border-subtle) 48%, var(--bg-surface));
   color: color-mix(in srgb, var(--text-primary) 52%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .metric-bottom > span:first-child {
   overflow: hidden;
@@ -102,7 +102,7 @@
   align-items: center;
   gap: 4px;
   color: color-mix(in srgb, var(--bg-surface) 44%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   white-space: nowrap;
 }
 .metric-skeleton {
@@ -132,10 +132,10 @@
     padding: 13px 12px;
   }
   .metric-value-row strong {
-    font-size: 21px;
+    font-size: calc(21px + var(--desktop-text-increment, 0px));
   }
   .metric-trend {
-    font-size: 7px;
+    font-size: calc(7px + var(--desktop-text-increment, 0px));
   }
 }
 @media (max-width: 640px) {
@@ -144,13 +144,13 @@
     padding: 13px 14px 11px;
   }
   .metric-top > span {
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .metric-value-row {
     min-height: 42px;
   }
   .metric-value-row strong {
-    font-size: 25px;
+    font-size: calc(25px + var(--desktop-text-increment, 0px));
   }
   .metric-bottom {
     min-height: 22px;
@@ -159,7 +159,7 @@
     gap: 8px;
   }
   .metric-trend {
-    font-size: 8px;
+    font-size: calc(8px + var(--desktop-text-increment, 0px));
   }
 }
 @keyframes pulse {

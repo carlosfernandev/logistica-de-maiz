@@ -204,9 +204,6 @@ export function AppLayout({
             </div>
           </div>
           <div className={styles['topbar-actions']}>
-            <div className={styles['live-indicator']}>
-              <span /> Sistema operativo
-            </div>
             <button
               className={[styles['icon-button'], styles['notification-button']]
                 .filter(Boolean)

@@ -19,17 +19,12 @@ export function LoginPage({ onLogin, onSuccess }: LoginPageProps) {
           <span className={styles['login-brand-mark']}>
             <Wheat size={21} />
           </span>
-          MAÍZ<span className={styles['brand-period']}>.</span>
+          Sistema de Logística de transporte de Maíz
+          <span className={styles['brand-period']}>.</span>
         </a>
-        <span className={styles['login-top-note']}>
-          PLATAFORMA DE GESTIÓN · ECUADOR
-        </span>
       </div>
       <section className={styles['login-card']}>
         <div className={styles['login-visual']}>
-          <div className={styles['visual-overline']}>
-            <span /> COSECHA CONECTADA
-          </div>
           <div className={styles['visual-copy']}>
             <h1>
               Del campo
@@ -100,13 +95,8 @@ export function LoginPage({ onLogin, onSuccess }: LoginPageProps) {
               <i />
             </div>
             <div className={styles['illustration-label']}>
-              <span className={styles['illustration-dot']} /> ACOPIO · LOGÍSTICA
-              · VENTA
+              Hecho para quienes mueven el campo.
             </div>
-          </div>
-          <div className={styles['visual-footer']}>
-            <span>01 — 03</span>
-            <span>Una cadena, mejor coordinada</span>
           </div>
         </div>
         <div className={styles['login-form-panel']}>
@@ -121,16 +111,9 @@ export function LoginPage({ onLogin, onSuccess }: LoginPageProps) {
           />
           <div className={styles['login-footnote']}>
             <span>© 2026 Logística de Maíz</span>
-            <span>
-              Conexión segura <i />
-            </span>
           </div>
         </div>
       </section>
-      <div className={styles['login-bottomline']}>
-        <span>HECHO PARA QUIENES MUEVEN EL CAMPO</span>
-        <span>STO. DOMINGO · ECUADOR</span>
-      </div>
     </main>
   );
 }

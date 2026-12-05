@@ -6,6 +6,7 @@ import {
   type Conductor,
 } from '../services/conductoresApi';
 
+import controls from '../../../shared/styles/controls.module.css';
 import styles from './ConductoresPage.module.css';
 
 export function ConductoresPage() {
@@ -139,7 +140,7 @@ export function ConductoresPage() {
               />
               <small>Mínimo 8 caracteres.</small>
             </label>
-            <button disabled={saving}>
+            <button className={controls.primaryButton} disabled={saving}>
               {saving ? 'Registrando…' : 'Registrar conductor'}
             </button>
           </form>

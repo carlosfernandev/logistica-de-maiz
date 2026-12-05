@@ -16,27 +16,15 @@
 .eyebrow,
 .section-kicker {
   color: color-mix(in srgb, var(--bg-canvas) 58%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.15em;
 }
-.form-alert,
-.dashboard-alert {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--status-danger) 34%, var(--bg-surface));
-  border-radius: 7px;
-  color: color-mix(in srgb, var(--status-danger) 72%, var(--text-primary));
-  background: color-mix(in srgb, var(--status-danger) 6%, var(--bg-surface));
-  font-size: 12px;
-  line-height: 1.4;
+.form-alert {
+  composes: formAlert from '../../../shared/styles/controls.module.css';
 }
-.form-alert svg,
-.dashboard-alert svg {
-  flex: 0 0 auto;
+.dashboard-alert {
+  composes: formAlert from '../../../shared/styles/controls.module.css';
 }
 .icon-button {
   width: 34px;
@@ -69,24 +57,24 @@
 .page-eyebrow {
   text-transform: capitalize;
   letter-spacing: 0.025em;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .page-heading-row h1 {
   margin: 7px 0 7px;
   font:
-    700 26px Manrope,
+    700 calc(26px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.05em;
 }
 .wave {
   color: color-mix(in srgb, var(--brand-accent) 90%, var(--text-primary));
-  font-size: 18px;
+  font-size: calc(18px + var(--desktop-text-increment, 0px));
 }
 .page-heading-row p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .page-heading-row p strong {
   color: color-mix(in srgb, var(--text-primary) 80%, var(--bg-surface));
@@ -102,7 +90,7 @@
   border-radius: 7px;
   color: color-mix(in srgb, var(--text-secondary) 92%, var(--text-primary));
   background: var(--bg-surface);
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -116,7 +104,7 @@
   border-radius: 5px;
   color: color-mix(in srgb, var(--text-primary) 74%, var(--bg-surface));
   background: color-mix(in srgb, var(--bg-canvas) 42%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .date-button > span:nth-child(2) {
   display: flex;
@@ -126,7 +114,7 @@
 }
 .date-button small {
   color: color-mix(in srgb, var(--bg-surface) 60%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .date-button svg {
@@ -143,7 +131,7 @@
 .panel-heading h2 {
   margin: 5px 0 0;
   font:
-    700 15px Manrope,
+    700 calc(15px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.025em;
 }
@@ -152,7 +140,7 @@
   align-items: center;
   gap: 8px;
   color: color-mix(in srgb, var(--bg-surface) 56%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .updated-label span {
   width: 5px;
@@ -202,7 +190,7 @@
     color-mix(in srgb, var(--bg-canvas) 96%, var(--text-primary));
 }
 .panel-heading h2 {
-  font-size: 13px;
+  font-size: calc(13px + var(--desktop-text-increment, 0px));
 }
 .panel-more {
   color: color-mix(in srgb, var(--text-primary) 52%, var(--bg-surface));
@@ -253,14 +241,14 @@
 }
 .activity-empty > strong {
   font:
-    700 11px Manrope,
+    700 calc(11px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .activity-empty p {
   max-width: 270px;
   margin: 6px 0 11px;
   color: color-mix(in srgb, var(--text-primary) 52%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   line-height: 1.55;
 }
 .inline-link {
@@ -271,7 +259,7 @@
   border: 0;
   color: var(--brand-primary);
   background: none;
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -331,13 +319,13 @@
 .shortcut-copy strong {
   overflow: hidden;
   color: color-mix(in srgb, var(--text-primary) 92%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .shortcut-copy small {
   color: color-mix(in srgb, var(--bg-surface) 58%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .shortcut-arrow {
   color: color-mix(in srgb, var(--bg-surface) 62%, var(--text-primary));
@@ -351,7 +339,7 @@
   border-top: 1px solid
     color-mix(in srgb, var(--border-subtle) 48%, var(--bg-surface));
   color: color-mix(in srgb, var(--bg-surface) 58%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .shortcut-footer svg {
   color: color-mix(in srgb, var(--text-primary) 50%, var(--bg-surface));
@@ -362,7 +350,7 @@
   justify-content: space-between;
   padding: 24px 2px 4px;
   color: color-mix(in srgb, var(--border-subtle) 72%, var(--text-primary));
-  font-size: 7px;
+  font-size: calc(7px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -390,7 +378,7 @@
   border: 0;
   color: color-mix(in srgb, var(--earth-kraft) 70%, var(--text-primary));
   background: transparent;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -430,11 +418,11 @@
     margin-bottom: 27px;
   }
   .page-heading-row h1 {
-    font-size: 22px;
+    font-size: calc(22px + var(--desktop-text-increment, 0px));
   }
   .page-heading-row p {
     max-width: 245px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
     line-height: 1.55;
   }
   .date-button {
@@ -447,7 +435,7 @@
     height: 26px;
   }
   .date-button > span:nth-child(2) {
-    font-size: 9px;
+    font-size: calc(9px + var(--desktop-text-increment, 0px));
   }
   .date-button small {
     display: none;
@@ -459,10 +447,10 @@
     align-items: center;
   }
   .section-title-row h2 {
-    font-size: 14px;
+    font-size: calc(14px + var(--desktop-text-increment, 0px));
   }
   .updated-label {
-    font-size: 8px;
+    font-size: calc(8px + var(--desktop-text-increment, 0px));
   }
   .kpi-grid,
   .kpi-grid-single {
@@ -493,7 +481,7 @@
   }
   .dashboard-footer {
     padding-top: 20px;
-    font-size: 6px;
+    font-size: calc(6px + var(--desktop-text-increment, 0px));
   }
 }
 .sales-filter-tabs button.active {
@@ -518,7 +506,7 @@
 .trips-page .page-heading-row p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .catalog-tab.active,
 .acopio-tabs button.active {
@@ -554,7 +542,7 @@
   .acopio-page .page-heading-row p,
   .trips-page .page-heading-row p {
     max-width: 245px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
     line-height: 1.5;
   }
 }

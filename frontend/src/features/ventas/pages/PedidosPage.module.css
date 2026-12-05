@@ -7,34 +7,12 @@
 .eyebrow,
 .section-kicker {
   color: color-mix(in srgb, var(--bg-canvas) 58%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.15em;
 }
 .primary-button {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1px solid var(--brand-primary);
-  border-radius: 7px;
-  color: var(--bg-surface);
-  background: var(--brand-primary);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.16s,
-    transform 0.16s;
-}
-.primary-button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--brand-primary) 84%, var(--text-primary));
-  transform: translateY(-1px);
-}
-.primary-button:disabled {
-  cursor: wait;
-  opacity: 0.78;
+  composes: primaryButton from '../../../shared/styles/controls.module.css';
 }
 .button-spinner,
 .loader {
@@ -45,26 +23,14 @@
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
-.form-alert,
+.form-alert {
+  composes: formAlert from '../../../shared/styles/controls.module.css';
+}
 .dashboard-alert {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--status-danger) 34%, var(--bg-surface));
-  border-radius: 7px;
-  color: color-mix(in srgb, var(--status-danger) 72%, var(--text-primary));
-  background: color-mix(in srgb, var(--status-danger) 6%, var(--bg-surface));
-  font-size: 12px;
-  line-height: 1.4;
+  composes: formAlert from '../../../shared/styles/controls.module.css';
 }
 .form-alert {
   margin-bottom: 17px;
-}
-.form-alert svg,
-.dashboard-alert svg {
-  flex: 0 0 auto;
 }
 .icon-button {
   width: 34px;
@@ -92,20 +58,20 @@
 .page-eyebrow {
   text-transform: capitalize;
   letter-spacing: 0.025em;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .page-heading-row h1 {
   margin: 7px 0 7px;
   font:
-    700 26px Manrope,
+    700 calc(26px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.05em;
 }
 .page-heading-row p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .page-heading-row p strong {
   color: color-mix(in srgb, var(--text-primary) 80%, var(--bg-surface));
@@ -120,7 +86,7 @@
   border: 0;
   color: color-mix(in srgb, var(--earth-kraft) 70%, var(--text-primary));
   background: transparent;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -140,11 +106,11 @@
     margin-bottom: 27px;
   }
   .page-heading-row h1 {
-    font-size: 22px;
+    font-size: calc(22px + var(--desktop-text-increment, 0px));
   }
   .page-heading-row p {
     max-width: 245px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
     line-height: 1.55;
   }
 }
@@ -164,13 +130,13 @@
   border-radius: 7px;
   color: color-mix(in srgb, var(--status-success) 68%, var(--text-primary));
   background: color-mix(in srgb, var(--status-success) 8%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .sales-notice button {
   border: 0;
   color: inherit;
   background: transparent;
-  font-size: 20px;
+  font-size: calc(20px + var(--desktop-text-increment, 0px));
   cursor: pointer;
 }
 .sales-summary-row {
@@ -190,12 +156,12 @@
 }
 .sales-summary-card span {
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .sales-summary-card strong {
   color: var(--text-primary);
   font:
-    700 20px Manrope,
+    700 calc(20px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .order-create-form {
@@ -224,13 +190,13 @@
   margin: 4px 0 0;
   color: var(--text-primary);
   font:
-    700 18px Manrope,
+    700 calc(18px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.025em;
 }
 .order-form-heading > span {
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .order-header-fields {
   display: grid;
@@ -244,7 +210,7 @@
   flex-direction: column;
   gap: 5px;
   color: color-mix(in srgb, var(--text-primary) 84%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .order-header-fields input,
@@ -266,7 +232,7 @@
   color: color-mix(in srgb, var(--text-secondary) 56%, var(--text-primary));
   background: var(--bg-surface);
   font:
-    500 12px Inter,
+    500 calc(12px + var(--desktop-text-increment, 0px)) Inter,
     sans-serif;
 }
 .order-header-fields input:focus,
@@ -288,7 +254,7 @@
   border-radius: 6px;
   color: color-mix(in srgb, var(--text-secondary) 94%, var(--text-primary));
   background: color-mix(in srgb, var(--text-secondary) 6%, var(--bg-surface));
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .stock-inline strong {
   color: color-mix(in srgb, var(--text-secondary) 50%, var(--text-primary));
@@ -303,12 +269,12 @@
 .order-items-heading {
   padding-top: 3px;
   color: color-mix(in srgb, var(--text-secondary) 54%, var(--text-primary));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .order-items-heading .secondary-button {
   min-height: 36px;
   padding: 0 10px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .order-item-editor {
   display: grid;
@@ -328,7 +294,7 @@
   padding-bottom: 13px;
   color: color-mix(in srgb, var(--text-secondary) 62%, var(--text-primary));
   text-align: right;
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .remove-item {
   width: 34px;
@@ -345,12 +311,12 @@
   gap: 15px;
   padding-top: 6px;
   color: color-mix(in srgb, var(--text-primary) 66%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .order-form-total strong {
   color: color-mix(in srgb, var(--text-secondary) 46%, var(--text-primary));
   font:
-    700 18px Manrope,
+    700 calc(18px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .sales-page > .order-create-form > .primary-button {
@@ -387,7 +353,7 @@
   border-radius: 5px;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
   background: transparent;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -417,18 +383,18 @@
   margin: 4px 0;
   color: color-mix(in srgb, var(--text-secondary) 48%, var(--text-primary));
   font:
-    700 16px Manrope,
+    700 calc(16px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .sales-order-header p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .order-total {
   color: color-mix(in srgb, var(--text-secondary) 54%, var(--text-primary));
   font:
-    700 17px Manrope,
+    700 calc(17px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   white-space: nowrap;
 }
@@ -444,7 +410,7 @@
   align-items: center;
   gap: 6px;
   color: color-mix(in srgb, var(--text-primary) 48%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .stepper-node {
@@ -458,7 +424,7 @@
   border-radius: 50%;
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
   background: var(--bg-surface);
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-variant-numeric: tabular-nums;
 }
 .stepper-step.current {
@@ -504,7 +470,7 @@
   gap: 4px;
   margin-left: 5px;
   color: var(--status-danger);
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 800;
   white-space: nowrap;
 }
@@ -523,12 +489,12 @@
     ) minmax(95px, 0.8fr);
   gap: 8px;
   padding: 9px 11px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .sales-items-head {
   color: color-mix(in srgb, var(--text-primary) 58%, var(--bg-surface));
   background: color-mix(in srgb, var(--border-subtle) 28%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .sales-item-row {
@@ -549,7 +515,7 @@
   gap: 6px;
   margin-top: 10px;
   color: color-mix(in srgb, var(--status-success) 76%, var(--text-primary));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .received-summary strong {
   color: color-mix(in srgb, var(--status-success) 60%, var(--text-primary));
@@ -576,7 +542,7 @@
   border-radius: 6px;
   color: color-mix(in srgb, var(--text-secondary) 98%, var(--text-primary));
   background: var(--bg-surface);
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -590,7 +556,7 @@
   border-radius: 5px;
   color: color-mix(in srgb, var(--status-success) 72%, var(--text-primary));
   background: color-mix(in srgb, var(--status-success) 10%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .cancelled-chip {
@@ -600,7 +566,7 @@
 .small-action {
   min-height: 36px;
   padding: 0 11px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .cancel-order-button {
   display: inline-flex;
@@ -613,7 +579,7 @@
   border-radius: 6px;
   color: color-mix(in srgb, var(--status-danger) 84%, var(--text-primary));
   background: color-mix(in srgb, var(--status-danger) 4%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -641,7 +607,7 @@
   flex-direction: column;
   gap: 4px;
   color: color-mix(in srgb, var(--text-primary) 78%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .invoice-form input {
@@ -659,7 +625,7 @@
 .movement-entry-fields .primary-button {
   min-height: 40px;
   padding: 0 11px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .reverse-form .cancel-order-button {
   min-height: 37px;
@@ -697,7 +663,7 @@
     grid-column: 1/-1;
   }
   .sales-summary-card strong {
-    font-size: 17px;
+    font-size: calc(17px + var(--desktop-text-increment, 0px));
   }
   .order-create-form,
   .sales-list-section,
@@ -719,7 +685,7 @@
   .movement-entry-fields select,
   .reverse-form input {
     min-height: 46px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .order-item-editor {
     grid-template-columns: minmax(0, 1fr) 38px;
@@ -744,10 +710,10 @@
     padding: 12px;
   }
   .sales-order-header h3 {
-    font-size: 14px;
+    font-size: calc(14px + var(--desktop-text-increment, 0px));
   }
   .order-total {
-    font-size: 14px;
+    font-size: calc(14px + var(--desktop-text-increment, 0px));
   }
   .order-stepper {
     margin: 15px 0 12px;
@@ -756,7 +722,7 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    font-size: 8px;
+    font-size: calc(8px + var(--desktop-text-increment, 0px));
   }
   .stepper-connector {
     width: 100%;
@@ -768,7 +734,7 @@
     height: 25px;
   }
   .cancelled-status {
-    font-size: 8px;
+    font-size: calc(8px + var(--desktop-text-increment, 0px));
   }
   .sales-items-head,
   .sales-item-row {
@@ -778,10 +744,10 @@
       ) minmax(68px, 0.8fr);
     gap: 4px;
     padding: 8px 6px;
-    font-size: 8px;
+    font-size: calc(8px + var(--desktop-text-increment, 0px));
   }
   .sales-items-head {
-    font-size: 7px;
+    font-size: calc(7px + var(--desktop-text-increment, 0px));
   }
   .sales-item-row > strong,
   .sales-item-row > span {
@@ -800,7 +766,7 @@
   }
   .received-input input {
     min-height: 42px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .invoice-form {
     align-items: stretch;
@@ -829,7 +795,7 @@
 .trips-page .page-heading-row p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .catalog-tab.active,
 .acopio-tabs button.active {
@@ -862,13 +828,13 @@
   border-radius: 50%;
   color: color-mix(in srgb, var(--earth-kraft) 78%, var(--text-primary));
   background: color-mix(in srgb, var(--earth-kraft) 14%, var(--bg-surface));
-  font-size: 22px;
+  font-size: calc(22px + var(--desktop-text-increment, 0px));
 }
 .catalog-empty strong,
 .empty-state strong {
   color: color-mix(in srgb, var(--text-primary) 92%, var(--bg-surface));
   font:
-    700 12px Manrope,
+    700 calc(12px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .catalog-empty p,
@@ -876,7 +842,7 @@
   max-width: 330px;
   margin: 7px 0 13px;
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   line-height: 1.55;
 }
 .catalog-loading {
@@ -886,7 +852,7 @@
   justify-content: center;
   gap: 10px;
   color: color-mix(in srgb, var(--text-primary) 58%, var(--bg-surface));
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .catalog-loading .loader {
   width: 15px;
@@ -903,31 +869,10 @@
 .compact-order-form > .primary-button {
   min-height: 44px;
   padding: 0 14px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .secondary-button {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--border-subtle) 98%, var(--text-primary));
-  border-radius: 6px;
-  color: color-mix(in srgb, var(--text-primary) 74%, var(--bg-surface));
-  background: var(--bg-surface);
-  font-size: 10px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.secondary-button:hover {
-  border-color: color-mix(
-    in srgb,
-    var(--text-secondary) 36%,
-    var(--bg-surface)
-  );
-  background: color-mix(in srgb, var(--bg-surface) 98%, var(--text-primary));
+  composes: secondaryButton from '../../../shared/styles/controls.module.css';
 }
 .acopio-page .page-heading-row,
 .trips-page .page-heading-row {
@@ -943,7 +888,7 @@
 }
 .price-card .form-alert {
   margin: 9px 0 0;
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-guide-card > .section-kicker {
   position: relative;
@@ -954,7 +899,7 @@
 .trip-close-form .primary-button {
   min-height: 44px;
   padding: 0 10px;
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .trip-close-form .form-alert {
   grid-column: 1/-1;
@@ -981,7 +926,7 @@
   .acopio-page .page-heading-row p,
   .trips-page .page-heading-row p {
     max-width: 245px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
     line-height: 1.5;
   }
   .form-actions .primary-button,
@@ -994,7 +939,7 @@
   }
   .trip-close-form .primary-button {
     min-height: 48px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .trip-close-form .primary-button {
     grid-column: 1;

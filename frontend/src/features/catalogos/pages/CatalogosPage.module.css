@@ -1,34 +1,12 @@
 .eyebrow,
 .section-kicker {
   color: color-mix(in srgb, var(--bg-canvas) 58%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.15em;
 }
 .primary-button {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1px solid var(--brand-primary);
-  border-radius: 7px;
-  color: var(--bg-surface);
-  background: var(--brand-primary);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.16s,
-    transform 0.16s;
-}
-.primary-button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--brand-primary) 84%, var(--text-primary));
-  transform: translateY(-1px);
-}
-.primary-button:disabled {
-  cursor: wait;
-  opacity: 0.78;
+  composes: primaryButton from '../../../shared/styles/controls.module.css';
 }
 .button-spinner,
 .loader {
@@ -39,26 +17,14 @@
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
-.form-alert,
+.form-alert {
+  composes: formAlert from '../../../shared/styles/controls.module.css';
+}
 .dashboard-alert {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--status-danger) 34%, var(--bg-surface));
-  border-radius: 7px;
-  color: color-mix(in srgb, var(--status-danger) 72%, var(--text-primary));
-  background: color-mix(in srgb, var(--status-danger) 6%, var(--bg-surface));
-  font-size: 12px;
-  line-height: 1.4;
+  composes: formAlert from '../../../shared/styles/controls.module.css';
 }
 .form-alert {
   margin-bottom: 17px;
-}
-.form-alert svg,
-.dashboard-alert svg {
-  flex: 0 0 auto;
 }
 .page-heading-row {
   display: flex;
@@ -70,20 +36,20 @@
 .page-eyebrow {
   text-transform: capitalize;
   letter-spacing: 0.025em;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .page-heading-row h1 {
   margin: 7px 0 7px;
   font:
-    700 26px Manrope,
+    700 calc(26px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.05em;
 }
 .page-heading-row p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .page-heading-row p strong {
   color: color-mix(in srgb, var(--text-primary) 80%, var(--bg-surface));
@@ -98,7 +64,7 @@
   border: 0;
   color: color-mix(in srgb, var(--earth-kraft) 70%, var(--text-primary));
   background: transparent;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -118,18 +84,18 @@
     margin-bottom: 27px;
   }
   .page-heading-row h1 {
-    font-size: 22px;
+    font-size: calc(22px + var(--desktop-text-increment, 0px));
   }
   .page-heading-row p {
     max-width: 245px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
     line-height: 1.55;
   }
 }
 .order-items-heading .secondary-button {
   min-height: 36px;
   padding: 0 10px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .sales-page > .order-create-form > .primary-button {
   align-self: flex-end;
@@ -148,7 +114,7 @@
 .movement-entry-fields .primary-button {
   min-height: 40px;
   padding: 0 11px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 @media (max-width: 640px) {
   .sales-page > .order-create-form > .primary-button {
@@ -177,7 +143,7 @@
 .trips-page h1 {
   margin: 7px 0 7px;
   font:
-    700 26px Manrope,
+    700 calc(26px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.05em;
 }
@@ -186,7 +152,7 @@
 .trips-page .page-heading-row p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .add-record-button {
   min-height: 43px;
@@ -218,7 +184,7 @@
   border-radius: 6px;
   color: color-mix(in srgb, var(--text-primary) 64%, var(--bg-surface));
   background: transparent;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -238,7 +204,7 @@
   border-radius: 10px;
   color: color-mix(in srgb, var(--text-primary) 62%, var(--bg-surface));
   background: color-mix(in srgb, var(--border-subtle) 58%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-variant-numeric: tabular-nums;
 }
 .catalog-workspace {
@@ -259,7 +225,7 @@
 .catalog-toolbar h2 {
   margin: 5px 0 0;
   font:
-    700 14px Manrope,
+    700 calc(14px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .catalog-filters {
@@ -288,7 +254,7 @@
   outline: 0;
   color: var(--text-primary);
   background: transparent;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .catalog-search input::placeholder,
 .trip-search-input input::placeholder {
@@ -371,7 +337,7 @@
   margin: 1px 0 5px;
   color: color-mix(in srgb, var(--text-secondary) 50%, var(--text-primary));
   font:
-    700 11px Manrope,
+    700 calc(11px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -380,7 +346,7 @@
   flex: 0 0 auto;
   padding: 3px 6px;
   border-radius: 9px;
-  font-size: 7px;
+  font-size: calc(7px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   text-transform: capitalize;
 }
@@ -388,7 +354,7 @@
   overflow: hidden;
   margin: 0 0 6px;
   color: color-mix(in srgb, var(--text-secondary) 92%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -397,7 +363,7 @@
   align-items: center;
   gap: 4px;
   color: color-mix(in srgb, var(--bg-surface) 60%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .catalog-card-actions {
   display: flex;
@@ -441,13 +407,13 @@
   border-radius: 50%;
   color: color-mix(in srgb, var(--earth-kraft) 78%, var(--text-primary));
   background: color-mix(in srgb, var(--earth-kraft) 14%, var(--bg-surface));
-  font-size: 22px;
+  font-size: calc(22px + var(--desktop-text-increment, 0px));
 }
 .catalog-empty strong,
 .empty-state strong {
   color: color-mix(in srgb, var(--text-primary) 92%, var(--bg-surface));
   font:
-    700 12px Manrope,
+    700 calc(12px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .catalog-empty p,
@@ -455,7 +421,7 @@
   max-width: 330px;
   margin: 7px 0 13px;
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   line-height: 1.55;
 }
 .catalog-loading {
@@ -465,7 +431,7 @@
   justify-content: center;
   gap: 10px;
   color: color-mix(in srgb, var(--text-primary) 58%, var(--bg-surface));
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .catalog-loading .loader {
   width: 15px;
@@ -499,7 +465,7 @@
 .catalog-form-heading h3 {
   margin: 5px 0 0;
   font:
-    700 18px Manrope,
+    700 calc(18px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.03em;
 }
@@ -513,7 +479,7 @@
   border-radius: 7px;
   color: color-mix(in srgb, var(--text-primary) 64%, var(--bg-surface));
   background: var(--bg-surface);
-  font-size: 22px;
+  font-size: calc(22px + var(--desktop-text-increment, 0px));
   cursor: pointer;
 }
 .catalog-form,
@@ -529,7 +495,7 @@
   flex-direction: column;
   gap: 6px;
   color: color-mix(in srgb, var(--text-secondary) 66%, var(--text-primary));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .catalog-form input,
@@ -551,7 +517,7 @@
   outline: 0;
   color: color-mix(in srgb, var(--text-secondary) 54%, var(--text-primary));
   background: var(--bg-surface);
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .catalog-form textarea,
@@ -579,7 +545,7 @@
 .field-unit {
   margin-left: 4px;
   color: color-mix(in srgb, var(--bg-surface) 58%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .field-unit {
@@ -604,31 +570,10 @@
 .compact-order-form > .primary-button {
   min-height: 44px;
   padding: 0 14px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .secondary-button {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--border-subtle) 98%, var(--text-primary));
-  border-radius: 6px;
-  color: color-mix(in srgb, var(--text-primary) 74%, var(--bg-surface));
-  background: var(--bg-surface);
-  font-size: 10px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.secondary-button:hover {
-  border-color: color-mix(
-    in srgb,
-    var(--text-secondary) 36%,
-    var(--bg-surface)
-  );
-  background: color-mix(in srgb, var(--bg-surface) 98%, var(--text-primary));
+  composes: secondaryButton from '../../../shared/styles/controls.module.css';
 }
 .modal-scrim {
   position: fixed;
@@ -647,7 +592,7 @@
 }
 .price-card .form-alert {
   margin: 9px 0 0;
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-guide-card > .section-kicker {
   position: relative;
@@ -655,7 +600,7 @@
 .trip-close-form .primary-button {
   min-height: 44px;
   padding: 0 10px;
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .trip-close-form .form-alert {
   grid-column: 1/-1;
@@ -693,19 +638,19 @@
   .catalog-page-heading h1,
   .acopio-page h1,
   .trips-page h1 {
-    font-size: 22px;
+    font-size: calc(22px + var(--desktop-text-increment, 0px));
   }
   .catalog-page-heading p,
   .acopio-page .page-heading-row p,
   .trips-page .page-heading-row p {
     max-width: 245px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
     line-height: 1.5;
   }
   .add-record-button {
     min-height: 40px;
     padding: 0 9px;
-    font-size: 9px;
+    font-size: calc(9px + var(--desktop-text-increment, 0px));
   }
   .catalog-tabs {
     width: calc(100vw - 30px);
@@ -715,7 +660,7 @@
   .catalog-tab {
     min-height: 42px;
     padding: 0 10px;
-    font-size: 9px;
+    font-size: calc(9px + var(--desktop-text-increment, 0px));
   }
   .catalog-workspace {
     min-height: 360px;
@@ -735,7 +680,7 @@
   }
   .catalog-search input {
     min-height: 42px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .catalog-filter-button {
     width: 44px;
@@ -756,7 +701,7 @@
     height: 38px;
   }
   .catalog-card h3 {
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .catalog-modal {
     width: 100%;
@@ -775,7 +720,7 @@
   .catalog-form > label,
   .compact-order-form > label,
   .form-grid-two > label {
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .catalog-form input,
   .catalog-form select,
@@ -783,11 +728,11 @@
   .compact-order-form input,
   .compact-order-form select {
     min-height: 48px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .catalog-form textarea {
     min-height: 84px;
-    font-size: 14px;
+    font-size: calc(14px + var(--desktop-text-increment, 0px));
   }
   .form-grid-two {
     gap: 8px;
@@ -808,7 +753,7 @@
   }
   .trip-close-form .primary-button {
     min-height: 48px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .trip-close-form .primary-button {
     grid-column: 1;

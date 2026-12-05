@@ -1,0 +1,9 @@
+:root {
+  --desktop-text-increment: 0px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --desktop-text-increment: 4px;
+  }
+}

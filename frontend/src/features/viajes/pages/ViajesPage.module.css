@@ -4,37 +4,16 @@
 .date-square {
   font-variant-numeric: tabular-nums;
 }
+
 .eyebrow,
 .section-kicker {
   color: color-mix(in srgb, var(--bg-canvas) 58%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.15em;
 }
 .primary-button {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1px solid var(--brand-primary);
-  border-radius: 7px;
-  color: var(--bg-surface);
-  background: var(--brand-primary);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.16s,
-    transform 0.16s;
-}
-.primary-button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--brand-primary) 84%, var(--text-primary));
-  transform: translateY(-1px);
-}
-.primary-button:disabled {
-  cursor: wait;
-  opacity: 0.78;
+  composes: primaryButton from '../../../shared/styles/controls.module.css';
 }
 .button-spinner,
 .loader {
@@ -45,26 +24,14 @@
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
-.form-alert,
+.form-alert {
+  composes: formAlert from '../../../shared/styles/controls.module.css';
+}
 .dashboard-alert {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--status-danger) 34%, var(--bg-surface));
-  border-radius: 7px;
-  color: color-mix(in srgb, var(--status-danger) 72%, var(--text-primary));
-  background: color-mix(in srgb, var(--status-danger) 6%, var(--bg-surface));
-  font-size: 12px;
-  line-height: 1.4;
+  composes: formAlert from '../../../shared/styles/controls.module.css';
 }
 .form-alert {
   margin-bottom: 17px;
-}
-.form-alert svg,
-.dashboard-alert svg {
-  flex: 0 0 auto;
 }
 .page-heading-row {
   display: flex;
@@ -76,20 +43,20 @@
 .page-eyebrow {
   text-transform: capitalize;
   letter-spacing: 0.025em;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .page-heading-row h1 {
   margin: 7px 0 7px;
   font:
-    700 26px Manrope,
+    700 calc(26px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.05em;
 }
 .page-heading-row p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .page-heading-row p strong {
   color: color-mix(in srgb, var(--text-primary) 80%, var(--bg-surface));
@@ -99,7 +66,7 @@
 .panel-heading h2 {
   margin: 5px 0 0;
   font:
-    700 15px Manrope,
+    700 calc(15px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.025em;
 }
@@ -119,7 +86,7 @@
     color-mix(in srgb, var(--bg-canvas) 96%, var(--text-primary));
 }
 .panel-heading h2 {
-  font-size: 13px;
+  font-size: calc(13px + var(--desktop-text-increment, 0px));
 }
 .inline-link {
   display: inline-flex;
@@ -129,7 +96,7 @@
   border: 0;
   color: var(--brand-primary);
   background: none;
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -142,7 +109,7 @@
   border: 0;
   color: color-mix(in srgb, var(--earth-kraft) 70%, var(--text-primary));
   background: transparent;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -167,11 +134,11 @@
     margin-bottom: 27px;
   }
   .page-heading-row h1 {
-    font-size: 22px;
+    font-size: calc(22px + var(--desktop-text-increment, 0px));
   }
   .page-heading-row p {
     max-width: 245px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
     line-height: 1.55;
   }
   .panel {
@@ -184,7 +151,7 @@
 .order-items-heading .secondary-button {
   min-height: 36px;
   padding: 0 10px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .sales-page > .order-create-form > .primary-button {
   align-self: flex-end;
@@ -229,7 +196,7 @@
 .movement-entry-fields .primary-button {
   min-height: 40px;
   padding: 0 11px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 @media (max-width: 640px) {
   .sales-page > .order-create-form > .primary-button {
@@ -255,7 +222,7 @@
 .trips-page h1 {
   margin: 7px 0 7px;
   font:
-    700 26px Manrope,
+    700 calc(26px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.05em;
 }
@@ -264,7 +231,7 @@
 .trips-page .page-heading-row p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .catalog-tab.active,
 .acopio-tabs button.active {
@@ -294,7 +261,7 @@
   outline: 0;
   color: var(--text-primary);
   background: transparent;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .catalog-search input::placeholder,
 .trip-search-input input::placeholder {
@@ -318,7 +285,7 @@
 .empty-state strong {
   color: color-mix(in srgb, var(--text-primary) 92%, var(--bg-surface));
   font:
-    700 12px Manrope,
+    700 calc(12px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .catalog-empty p,
@@ -326,7 +293,7 @@
   max-width: 330px;
   margin: 7px 0 13px;
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   line-height: 1.55;
 }
 .catalog-loading {
@@ -336,7 +303,7 @@
   justify-content: center;
   gap: 10px;
   color: color-mix(in srgb, var(--text-primary) 58%, var(--bg-surface));
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .catalog-loading .loader {
   width: 15px;
@@ -367,7 +334,7 @@
   outline: 0;
   color: color-mix(in srgb, var(--text-secondary) 54%, var(--text-primary));
   background: var(--bg-surface);
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .catalog-form textarea,
@@ -390,7 +357,7 @@
 .field-unit {
   margin-left: 4px;
   color: color-mix(in srgb, var(--bg-surface) 58%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 500;
 }
 .field-unit {
@@ -402,31 +369,10 @@
 .compact-order-form > .primary-button {
   min-height: 44px;
   padding: 0 14px;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .secondary-button {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--border-subtle) 98%, var(--text-primary));
-  border-radius: 6px;
-  color: color-mix(in srgb, var(--text-primary) 74%, var(--bg-surface));
-  background: var(--bg-surface);
-  font-size: 10px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.secondary-button:hover {
-  border-color: color-mix(
-    in srgb,
-    var(--text-secondary) 36%,
-    var(--bg-surface)
-  );
-  background: color-mix(in srgb, var(--bg-surface) 98%, var(--text-primary));
+  composes: secondaryButton from '../../../shared/styles/controls.module.css';
 }
 .acopio-page .page-heading-row,
 .trips-page .page-heading-row {
@@ -437,25 +383,25 @@
   flex-direction: column;
   gap: 6px;
   color: color-mix(in srgb, var(--text-secondary) 62%, var(--text-primary));
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .field-label input,
 .field-label select,
 .field-label textarea {
   min-height: 50px;
-  font-size: 16px;
+  font-size: calc(16px + var(--desktop-text-increment, 0px));
 }
 .field-label textarea {
   min-height: 82px;
-  font-size: 14px;
+  font-size: calc(14px + var(--desktop-text-increment, 0px));
 }
 .field-hint {
   display: flex;
   align-items: flex-start;
   gap: 5px;
   color: color-mix(in srgb, var(--text-primary) 52%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 400;
   line-height: 1.45;
 }
@@ -470,7 +416,7 @@
   color: color-mix(in srgb, var(--text-primary) 68%, var(--bg-surface));
   background: color-mix(in srgb, var(--border-subtle) 46%, var(--bg-surface));
   text-align: center;
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -480,7 +426,7 @@
 }
 .price-card .form-alert {
   margin: 9px 0 0;
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-availability {
   display: inline-flex;
@@ -492,7 +438,7 @@
   border-radius: 7px;
   color: color-mix(in srgb, var(--text-primary) 64%, var(--bg-surface));
   background: var(--bg-surface);
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-availability svg {
   color: var(--brand-primary);
@@ -519,7 +465,7 @@
 }
 .trip-search-row > div strong {
   color: color-mix(in srgb, var(--text-primary) 84%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .trip-search-row form {
   display: flex;
@@ -556,7 +502,7 @@
 .trip-form-fields .field-label input,
 .trip-form-fields .field-label select {
   min-height: 46px;
-  font-size: 14px;
+  font-size: calc(14px + var(--desktop-text-increment, 0px));
 }
 .reception-pick-heading {
   display: flex;
@@ -568,13 +514,13 @@
 .reception-pick-heading h3 {
   margin: 4px 0;
   font:
-    700 13px Manrope,
+    700 calc(13px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .reception-pick-heading p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .reception-pick-list {
   max-height: 270px;
@@ -642,21 +588,21 @@
 }
 .reception-pick-copy strong {
   overflow: hidden;
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .reception-pick-copy small {
   overflow: hidden;
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .reception-pick-quantity {
   flex: 0 0 auto;
   color: color-mix(in srgb, var(--text-secondary) 62%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .trip-form-total {
@@ -670,7 +616,7 @@
   border-radius: 6px;
   color: color-mix(in srgb, var(--text-primary) 66%, var(--bg-surface));
   background: color-mix(in srgb, var(--bg-canvas) 62%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-form-total svg {
   color: color-mix(in srgb, var(--earth-kraft) 78%, var(--text-primary));
@@ -678,11 +624,11 @@
 .trip-form-total strong {
   margin-left: auto;
   color: color-mix(in srgb, var(--text-secondary) 54%, var(--text-primary));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .trip-form-total small {
   color: color-mix(in srgb, var(--text-primary) 54%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .trip-submit {
   min-height: 48px;
@@ -702,7 +648,7 @@
   right: 10px;
   color: color-mix(in srgb, var(--text-secondary) 9%, transparent);
   font:
-    800 120px Manrope,
+    800 calc(120px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.1em;
 }
@@ -714,7 +660,7 @@
   max-width: 230px;
   margin: 7px 0 23px;
   font:
-    700 19px/1.2 Manrope,
+    700 calc(19px + var(--desktop-text-increment, 0px))/1.2 Manrope,
     sans-serif;
   letter-spacing: -0.04em;
 }
@@ -735,16 +681,16 @@
   border-radius: 50%;
   color: color-mix(in srgb, var(--status-success) 80%, var(--text-primary));
   background: var(--bg-surface);
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .guide-step strong {
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .guide-step p {
   margin: 4px 0 0;
   color: color-mix(in srgb, var(--bg-surface) 48%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   line-height: 1.5;
 }
 .trip-detail-column {
@@ -770,19 +716,19 @@
 .trip-detail-header h2 {
   margin: 5px 0 4px;
   font:
-    700 17px Manrope,
+    700 calc(17px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
 }
 .trip-detail-header p {
   margin: 0;
   color: color-mix(in srgb, var(--text-primary) 56%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-status {
   flex: 0 0 auto;
   padding: 5px 8px;
   border-radius: 12px;
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .trip-status.open {
@@ -808,7 +754,7 @@
   align-items: center;
   gap: 6px;
   color: color-mix(in srgb, var(--text-primary) 76%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .trip-capacity-heading svg {
@@ -819,7 +765,7 @@
   align-items: center;
   gap: 4px;
   color: var(--status-danger);
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .overload-badge svg {
@@ -835,11 +781,11 @@
   justify-content: space-between;
   margin-bottom: 6px;
   color: color-mix(in srgb, var(--text-primary) 82%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-receptions-head span {
   color: color-mix(in srgb, var(--text-primary) 52%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .trip-reception-row {
   min-height: 44px;
@@ -859,13 +805,13 @@
 .trip-reception-row strong {
   overflow: hidden;
   color: color-mix(in srgb, var(--text-primary) 88%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .trip-reception-row span {
   color: color-mix(in srgb, var(--text-primary) 50%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .trip-closed-summary {
   display: flex;
@@ -887,11 +833,11 @@
 }
 .trip-closed-summary strong {
   color: color-mix(in srgb, var(--status-success) 64%, var(--text-primary));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .trip-closed-summary span {
   color: color-mix(in srgb, var(--bg-surface) 48%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .merma-value {
   display: flex;
@@ -927,18 +873,18 @@
   color: color-mix(in srgb, var(--earth-kraft) 80%, var(--text-primary));
 }
 .close-form-heading strong {
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .close-form-heading > span {
   color: color-mix(in srgb, var(--text-primary) 52%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .trip-close-form label {
   display: flex;
   flex-direction: column;
   gap: 5px;
   color: color-mix(in srgb, var(--text-primary) 84%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .trip-close-form input {
@@ -947,7 +893,7 @@
 .trip-close-form .primary-button {
   min-height: 44px;
   padding: 0 10px;
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .trip-close-form .form-alert {
   grid-column: 1/-1;
@@ -997,13 +943,13 @@
   .catalog-page-heading h1,
   .acopio-page h1,
   .trips-page h1 {
-    font-size: 22px;
+    font-size: calc(22px + var(--desktop-text-increment, 0px));
   }
   .catalog-page-heading p,
   .acopio-page .page-heading-row p,
   .trips-page .page-heading-row p {
     max-width: 245px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
     line-height: 1.5;
   }
   .form-actions .primary-button,
@@ -1013,20 +959,20 @@
   }
   .field-label {
     gap: 6px;
-    font-size: 11px;
+    font-size: calc(11px + var(--desktop-text-increment, 0px));
   }
   .field-label input,
   .field-label select {
     min-height: 50px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .field-label textarea {
     min-height: 78px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .trip-availability {
     padding: 8px;
-    font-size: 8px;
+    font-size: calc(8px + var(--desktop-text-increment, 0px));
   }
   .trip-search-row {
     align-items: stretch;
@@ -1044,7 +990,7 @@
   }
   .trip-search-input input {
     min-height: 42px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .trip-search-row .secondary-button {
     min-height: 44px;
@@ -1061,7 +1007,7 @@
   .trip-form-fields .field-label input,
   .trip-form-fields .field-label select {
     min-height: 50px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .reception-pick-row {
     min-height: 60px;
@@ -1091,14 +1037,14 @@
   }
   .trip-close-form .primary-button {
     min-height: 48px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .trip-close-form label {
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .trip-close-form input {
     min-height: 49px;
-    font-size: 16px;
+    font-size: calc(16px + var(--desktop-text-increment, 0px));
   }
   .trip-close-form .primary-button {
     grid-column: 1;

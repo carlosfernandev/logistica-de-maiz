@@ -24,7 +24,7 @@
   background: color-mix(in srgb, var(--status-danger) 4%, var(--bg-surface));
   box-shadow: 0 7px 25px
     color-mix(in srgb, var(--text-primary) 12%, transparent);
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .permission-toast svg {
   flex: 0 0 auto;
@@ -37,7 +37,7 @@
   gap: 12px;
   color: color-mix(in srgb, var(--text-primary) 64%, var(--bg-surface));
   background: var(--bg-canvas);
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
 }
 .loading-screen .loader {
   width: 17px;

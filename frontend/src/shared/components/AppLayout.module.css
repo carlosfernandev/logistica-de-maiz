@@ -40,7 +40,7 @@
 }
 .brand-name {
   font:
-    800 16px Manrope,
+    800 calc(16px + var(--desktop-text-increment, 0px)) Manrope,
     sans-serif;
   letter-spacing: -0.05em;
 }
@@ -50,7 +50,7 @@
 .brand-caption {
   margin-top: 2px;
   color: color-mix(in srgb, var(--border-subtle) 64%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -83,14 +83,14 @@
 }
 .tenant-copy span {
   color: color-mix(in srgb, var(--border-subtle) 68%, var(--text-primary));
-  font-size: 7px;
+  font-size: calc(7px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.12em;
 }
 .tenant-copy strong {
   overflow: hidden;
   color: color-mix(in srgb, var(--text-secondary) 54%, var(--text-primary));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -102,7 +102,7 @@
 .nav-heading {
   padding: 0 11px;
   color: color-mix(in srgb, var(--border-subtle) 68%, var(--text-primary));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -123,7 +123,7 @@
   color: color-mix(in srgb, var(--text-secondary) 92%, var(--bg-surface));
   background: transparent;
   text-align: left;
-  font-size: 12px;
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: 0.15s;
@@ -153,7 +153,7 @@
   border-radius: 50%;
   color: color-mix(in srgb, var(--brand-accent) 50%, var(--text-primary));
   background: color-mix(in srgb, var(--brand-accent) 34%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-variant-numeric: tabular-nums;
 }
 .sidebar-bottom {
@@ -186,11 +186,11 @@
   gap: 3px;
 }
 .help-card strong {
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .help-card span {
   color: color-mix(in srgb, var(--text-primary) 52%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
 }
 .help-card > svg {
   color: color-mix(in srgb, var(--bg-surface) 64%, var(--text-primary));
@@ -198,7 +198,7 @@
 .sidebar-version {
   padding: 18px 8px 0;
   color: color-mix(in srgb, var(--border-subtle) 72%, var(--text-primary));
-  font-size: 7px;
+  font-size: calc(7px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -230,7 +230,7 @@
   align-items: center;
   gap: 10px;
   color: color-mix(in srgb, var(--bg-surface) 56%, var(--text-primary));
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .breadcrumb strong {
   color: color-mix(in srgb, var(--text-primary) 94%, var(--bg-surface));
@@ -247,7 +247,7 @@
   align-items: center;
   gap: 8px;
   color: color-mix(in srgb, var(--text-primary) 62%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   font-weight: 600;
 }
 .live-indicator span {
@@ -311,7 +311,7 @@
   border-radius: 50%;
   color: color-mix(in srgb, var(--status-info) 56%, var(--text-primary));
   background: color-mix(in srgb, var(--status-success) 14%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 700;
 }
 .user-menu-copy {
@@ -323,13 +323,13 @@
   max-width: 150px;
   overflow: hidden;
   color: color-mix(in srgb, var(--text-primary) 94%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .user-menu-copy small {
   color: color-mix(in srgb, var(--text-secondary) 74%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
 }
 .user-dropdown {
   position: absolute;
@@ -353,12 +353,12 @@
     color-mix(in srgb, var(--border-subtle) 60%, var(--bg-surface));
 }
 .dropdown-identity strong {
-  font-size: 11px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
 }
 .dropdown-identity span {
   overflow: hidden;
   color: color-mix(in srgb, var(--text-primary) 56%, var(--bg-surface));
-  font-size: 9px;
+  font-size: calc(9px + var(--desktop-text-increment, 0px));
   text-overflow: ellipsis;
 }
 .user-dropdown button {
@@ -372,7 +372,7 @@
   color: color-mix(in srgb, var(--status-danger) 78%, var(--text-primary));
   background: var(--bg-surface);
   text-align: left;
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
   font-weight: 600;
   cursor: pointer;
 }
@@ -458,7 +458,7 @@
   }
   .breadcrumb {
     gap: 7px;
-    font-size: 10px;
+    font-size: calc(10px + var(--desktop-text-increment, 0px));
   }
   .topbar-actions {
     gap: 9px;
@@ -478,10 +478,10 @@
   }
   .user-menu-copy strong {
     max-width: 110px;
-    font-size: 9px;
+    font-size: calc(9px + var(--desktop-text-increment, 0px));
   }
   .user-menu-copy small {
-    font-size: 8px;
+    font-size: calc(8px + var(--desktop-text-increment, 0px));
   }
 }
 .movement-entry-title .icon-button {
@@ -497,7 +497,7 @@
   padding-left: 20px;
   border-left: 1px solid var(--border-subtle);
   color: color-mix(in srgb, var(--text-primary) 60%, var(--bg-surface));
-  font-size: 10px;
+  font-size: calc(10px + var(--desktop-text-increment, 0px));
 }
 .topbar-tenant span {
   width: 6px;
@@ -517,7 +517,7 @@
   border-radius: 10px;
   color: color-mix(in srgb, var(--brand-primary) 80%, var(--text-primary));
   background: color-mix(in srgb, var(--brand-primary) 10%, var(--bg-surface));
-  font-size: 8px;
+  font-size: calc(8px + var(--desktop-text-increment, 0px));
   font-weight: 700;
   line-height: 1.25;
 }
