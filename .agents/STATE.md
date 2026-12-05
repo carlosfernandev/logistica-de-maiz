@@ -1,6 +1,6 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Hito 2 — `FE-02` completado; siguiente `FE-03`
+- **Fase actual:** Hito 3 — `FE-03` completado; MVP implementado
 - **Última actualización:** 04/12/2026
 - **Documentación lista (`docs/` v0.2):**
   - Requerimientos: `docs/01-requerimientos/srs.md`, `requerimientos-funcionales.md` (39 RF), `requerimientos-no-funcionales.md` (13 RNF).
@@ -20,7 +20,7 @@
 - [x] `BE-08`: Cuentas por pagar/cobrar y Movimientos financieros inmutables -> **COMPLETADO**
 - [x] `BE-09`: Job asíncrono de comprobante PDF / notificación -> **COMPLETADO**
 - [x] `BE-10`: Pruebas de integración y aislamiento multi-tenant -> **COMPLETADO**
-- [ ] `FE-03`: Vistas React de Pedidos y Control Financiero
+- [x] `FE-03`: Vistas React de Pedidos y Control Financiero -> **COMPLETADO**
 
 ## Notas de continuidad para el siguiente agente
 - Issues del MVP creados en GitHub (#1 a #13) desde `docs/05-gestion/backlog-mvp.md`, agrupados en los milestones `Hito 1`, `Hito 2` y `Hito 3`.
@@ -68,4 +68,6 @@
 - Verificación `FE-01`: `npm run typecheck` y `npm run build` ejecutados desde `frontend/`.
 - `FE-02` implementado: `features/catalogos` ofrece CRUD de nodos, finqueros, compradores y camiones; `features/recoleccion` ofrece creación de órdenes, captura física de recepción y cola de confirmación de precio para Jefe; `features/viajes` ofrece creación, consulta por ID, barra de capacidad y cierre con merma. La captura de recepción omite campos financieros, usa controles táctiles y el CSS es mobile-first con adaptación a escritorio. No se agregaron endpoints backend; el detalle de viaje se consulta por ID porque la API no expone listado de viajes, y el ID del conductor se ingresa porque no existe endpoint de usuarios.
 - Verificación `FE-02`: `npm run typecheck` y `npm run build` ejecutados desde `frontend/`.
-- Siguiente tarea: `FE-03` (issue #13) — vistas React de pedidos y control financiero.
+- `FE-03` implementado: `features/ventas` incluye creación de pedidos con detalle múltiple, indicador de stock, stepper de estado, factura externa y descarga autenticada de comprobantes. `features/finanzas` muestra saldos agrupados al Jefe, registra pagos/cobros parciales o totales y permite reversas con motivo; los movimientos de la sesión se conservan en `sessionStorage`. El backend no ofrece un endpoint para consultar movimientos históricos, por lo que la UI no puede cargar registros anteriores a la sesión.
+- Verificación `FE-03`: `npm run typecheck` y `npm run build` ejecutados desde `frontend/`.
+- Hito frontend terminado. El MVP (`BE-01`–`BE-10`, `FE-01`–`FE-03`) está implementado.

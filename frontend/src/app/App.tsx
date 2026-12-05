@@ -6,9 +6,10 @@ import { DashboardPage } from '../features/dashboard/pages/DashboardPage';
 import { CatalogosPage } from '../features/catalogos/pages/CatalogosPage';
 import { AcopioPage } from '../features/recoleccion/pages/AcopioPage';
 import { ViajesPage } from '../features/viajes/pages/ViajesPage';
+import { PedidosPage } from '../features/ventas/pages/PedidosPage';
+import { FinanzasPage } from '../features/finanzas/pages/FinanzasPage';
 import { AppLayout } from '../shared/components/AppLayout';
 import { allowedPath, NAVIGATION } from '../shared/constants/navigation';
-import { PlaceholderPage } from './PlaceholderPage';
 
 function AppContent() {
   const { user, isAuthenticated, checkingSession, login, logout } = useAuth();
@@ -45,7 +46,8 @@ function AppContent() {
         {activePage === 'catalogos' && <CatalogosPage />}
         {activePage === 'acopio' && <AcopioPage user={user} />}
         {activePage === 'viajes' && <ViajesPage user={user} />}
-        {['pedidos', 'finanzas'].includes(activePage) && <PlaceholderPage page={activeItem?.label || 'Módulo'} />}
+        {activePage === 'pedidos' && <PedidosPage user={user} />}
+        {activePage === 'finanzas' && <FinanzasPage user={user} />}
       </AppLayout>
     </>
   );

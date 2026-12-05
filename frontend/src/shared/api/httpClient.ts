@@ -69,6 +69,36 @@ export function put<T>(path: string, body: unknown): Promise<T> {
   return request<T>(path, { method: 'PUT', body: JSON.stringify(body) });
 }
 
+export function patch<T>(path: string, body: unknown): Promise<T> {
+  return request<T>(path, { method: 'PATCH', body: JSON.stringify(body) });
+}
+
 export function remove<T = null>(path: string): Promise<T> {
   return request<T>(path, { method: 'DELETE' });
+}
+
+export async function downloadFile(path: string, fallbackName: string): Promise<void> {
+  const headers = new Headers({ Accept: 'application/pdf, application/json' });
+  const token = sessionToken();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`, { headers });
+  } catch {
+    throw new HttpError('No fue posible conectar con el servidor. Verifica tu conexión e inténtalo de nuevo.', 0);
+  }
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null) as ApiErrorPayload | null;
+    if (response.status === 401) window.dispatchEvent(new CustomEvent('maiz:unauthorized'));
+    if (response.status === 403) window.dispatchEvent(new CustomEvent('maiz:forbidden', { detail: payload?.message }));
+    throw new HttpError(payload?.message || 'El comprobante todavía no está disponible.', response.status, payload?.errors || {});
+  }
+  const disposition = response.headers.get('Content-Disposition') || '';
+  const filename = disposition.match(/filename="?([^";]+)"?/i)?.[1] || fallbackName;
+  const objectUrl = URL.createObjectURL(await response.blob());
+  const anchor = document.createElement('a');
+  anchor.href = objectUrl;
+  anchor.download = filename;
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 }

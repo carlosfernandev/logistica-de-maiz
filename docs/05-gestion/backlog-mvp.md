@@ -199,9 +199,9 @@
 - **Descripción:**
   Completar el Frontend SPA en React con la gestión de pedidos de venta (cabecera-detalle, stepper visual numerado de estados `01` a `04`, registro de factura y descarga de comprobante PDF) y el módulo financiero exclusivo del Jefe (`WF-06`) para saldos, abonos y reversas auditadas.
 - **Checklist de implementación:**
-  - [ ] Implementar `WF-05` (Pedidos de venta) con formulario maestro-detalle (`PedidoVenta` + múltiples `ItemPedido`), advertencia de stock insuficiente y stepper horizontal numerado (`01 Pendiente` $\rightarrow$ `02 Pagado` $\rightarrow$ `03 Procesando` $\rightarrow$ `04 Enviado`) más botón `Cancelar` en `#D9534F`.
-  - [ ] Añadir en `WF-05` formulario rápido para guardar N° de factura externa y botón de descarga del comprobante PDF generado por el worker.
-  - [ ] Implementar `WF-06` (Control financiero del Jefe) con pestañas de `Cuentas por Pagar (Finqueros)` y `Cuentas por Cobrar (Compradores)`, saldos agrupados en `tabular-nums`, modal/formulario de pago (`Efectivo` / `Transferencia`) y acción de reversa con campo de motivo obligatorio.
+  - [x] Implementar `WF-05` (Pedidos de venta) con formulario maestro-detalle (`PedidoVenta` + múltiples `ItemPedido`), advertencia de stock insuficiente y stepper horizontal numerado (`01 Pendiente` $\rightarrow$ `02 Pagado` $\rightarrow$ `03 Procesando` $\rightarrow$ `04 Enviado`) más botón `Cancelar` en `#D9534F`.
+  - [x] Añadir en `WF-05` formulario rápido para guardar N° de factura externa y botón de descarga del comprobante PDF generado por el worker.
+  - [x] Implementar `WF-06` (Control financiero del Jefe) con pestañas de `Cuentas por Pagar (Finqueros)` y `Cuentas por Cobrar (Compradores)`, saldos agrupados en `tabular-nums`, modal/formulario de pago (`Efectivo` / `Transferencia`) y acción de reversa con campo de motivo obligatorio.
 - **Criterios de verificación:**
   - **Given** un pedido en estado `Pendiente` en `WF-05`, **When** el usuario avanza los estados desde la UI y descarga el comprobante tras ejecutar el worker, **Then** el stepper refleja cada cambio y abre el PDF generado.
   - **Given** una cuenta por pagar activa en `WF-06`, **When** el Jefe registra un abono parcial y posteriormente reversa un movimiento con motivo, **Then** los saldos y el historial inmutable se actualizan correctamente.
