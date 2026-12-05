@@ -12,7 +12,7 @@ export interface NavigationItem {
 
 export const NAVIGATION: NavigationItem[] = [
   { label: 'Resumen', key: 'dashboard', path: '/dashboard', icon: LayoutDashboard, roles: ['Jefe', 'Admin', 'Recolector', 'Conductor'] },
-  { label: 'Acopio', key: 'acopio', path: '/acopio', icon: Wheat, roles: ['Jefe', 'Admin', 'Recolector'] },
+  { label: 'Acopio', key: 'acopio', path: '/acopio', icon: Wheat, roles: ['Jefe', 'Recolector'] },
   { label: 'Viajes', key: 'viajes', path: '/viajes', icon: Truck, roles: ['Jefe', 'Admin', 'Conductor'] },
   { label: 'Catálogos', key: 'catalogos', path: '/catalogos', icon: MapPinned, roles: ['Jefe', 'Admin'] },
   { label: 'Pedidos', key: 'pedidos', path: '/pedidos', icon: ClipboardList, roles: ['Jefe', 'Admin'] },

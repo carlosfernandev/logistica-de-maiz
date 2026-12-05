@@ -123,10 +123,10 @@
 - **Descripción:**
   Construir en React las vistas operativas de catálogos (nodos, finqueros, compradores, camiones), la pantalla móvil de captura rápida en finca (`WF-03`) optimizada para `360px`, la aprobación de precios del Jefe y la gestión de viajes con barra de carga y cálculo de merma (`WF-04`).
 - **Checklist de implementación:**
-  - [ ] Crear pantallas CRUD limpias para Fincas/Nodos (con pins de color por tipo), Finqueros, Compradores y Camiones.
-  - [ ] Implementar `WF-03` (Registro de recepción en finca) con diseño *mobile-first* funcional desde `360px` de ancho, inputs táctiles `>= 44px`, sin campos financieros visibles para el Recolector.
-  - [ ] Añadir en el panel del Jefe la cola de recepciones pendientes de precio para confirmar `precio_final` mostrando alerta visual si supera piso/techo.
-  - [ ] Implementar `WF-04` (Viajes) con barra de progreso de capacidad del camión (`#1D70B8` normal, `#F2B705` >90%, `#D9534F` exceso) y formulario de cierre con merma.
+  - [x] Crear pantallas CRUD limpias para Fincas/Nodos (con pins de color por tipo), Finqueros, Compradores y Camiones.
+  - [x] Implementar `WF-03` (Registro de recepción en finca) con diseño *mobile-first* funcional desde `360px` de ancho, inputs táctiles `>= 44px`, sin campos financieros visibles para el Recolector.
+  - [x] Añadir en el panel del Jefe la cola de recepciones pendientes de precio para confirmar `precio_final` mostrando alerta visual si supera piso/techo.
+  - [x] Implementar `WF-04` (Viajes) con barra de progreso de capacidad del camión (`#1D70B8` normal, `#F2B705` >90%, `#D9534F` exceso) y formulario de cierre con merma.
 - **Criterios de verificación:**
   - **Given** un viewport móvil de `360px` de ancho, **When** un Recolector completa `WF-03`, **Then** no existe scroll horizontal y el registro se completa en un único formulario fluido.
   - **Given** un viaje con carga superior a la capacidad del camión en `WF-04`, **When** se visualiza el detalle del viaje, **Then** la barra cambia a rojo `#D9534F` mostrando el mensaje de advertencia.

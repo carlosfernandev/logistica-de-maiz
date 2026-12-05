@@ -3,6 +3,9 @@ import { AuthProvider, useAuth } from './AuthProvider';
 import { RouterProvider, useRouter } from './router';
 import { LoginPage } from '../features/auth/pages/LoginPage';
 import { DashboardPage } from '../features/dashboard/pages/DashboardPage';
+import { CatalogosPage } from '../features/catalogos/pages/CatalogosPage';
+import { AcopioPage } from '../features/recoleccion/pages/AcopioPage';
+import { ViajesPage } from '../features/viajes/pages/ViajesPage';
 import { AppLayout } from '../shared/components/AppLayout';
 import { allowedPath, NAVIGATION } from '../shared/constants/navigation';
 import { PlaceholderPage } from './PlaceholderPage';
@@ -38,7 +41,11 @@ function AppContent() {
     <>
       {permissionMessage && <div className="permission-toast" role="alert">{permissionMessage}</div>}
       <AppLayout user={user} activePage={activePage} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} onLogout={logout}>
-        {activePage === 'dashboard' ? <DashboardPage user={user} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} /> : <PlaceholderPage page={activeItem?.label || 'Módulo'} />}
+        {activePage === 'dashboard' && <DashboardPage user={user} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} />}
+        {activePage === 'catalogos' && <CatalogosPage />}
+        {activePage === 'acopio' && <AcopioPage user={user} />}
+        {activePage === 'viajes' && <ViajesPage user={user} />}
+        {['pedidos', 'finanzas'].includes(activePage) && <PlaceholderPage page={activeItem?.label || 'Módulo'} />}
       </AppLayout>
     </>
   );

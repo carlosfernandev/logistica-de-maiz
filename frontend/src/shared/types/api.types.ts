@@ -5,6 +5,9 @@ export interface Tenant {
   nombre: string;
   ruc?: string | null;
   contacto?: string | null;
+  precio_base?: string | null;
+  precio_piso?: string | null;
+  precio_techo?: string | null;
 }
 
 export interface User {

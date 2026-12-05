@@ -32,7 +32,10 @@ src/
 ├── app/                  # Router, composición de la aplicación y sesión
 ├── features/
 │   ├── auth/              # WF-01: login y servicios de autenticación
-│   └── dashboard/         # WF-02: métricas y acciones rápidas
+│   ├── dashboard/         # WF-02: métricas y acciones rápidas
+│   ├── catalogos/         # FE-02: nodos, finqueros, compradores y camiones
+│   ├── recoleccion/       # FE-02: órdenes, recepción física y precios
+│   └── viajes/            # FE-02: carga, consulta y cierre con merma
 ├── shared/
 │   ├── api/               # Cliente HTTP único, Bearer y manejo 401/403
 │   ├── components/        # AppLayout y componentes visuales reutilizables
@@ -55,4 +58,6 @@ Cada feature mantiene sus páginas, componentes, servicios y tipos locales segú
 
 ## Interfaz
 
-La paleta y los patrones siguen [`docs/07-ui/ui-design.md`](../docs/07-ui/ui-design.md), y las pantallas implementadas corresponden a `WF-01` y `WF-02` de [`docs/06-wireframes/WIREFRAMES.md`](../docs/06-wireframes/WIREFRAMES.md). Los siguientes issues incorporarán sus features a la estructura sin acoplarlas entre sí.
+La paleta y los patrones siguen [`docs/07-ui/ui-design.md`](../docs/07-ui/ui-design.md). `WF-01` a `WF-04` están implementados conforme a [`docs/06-wireframes/WIREFRAMES.md`](../docs/06-wireframes/WIREFRAMES.md). La interfaz prioriza móvil desde 360px, con controles táctiles amplios y disposición adaptable a escritorio. La captura de recepción contiene solo variables físicas; la aprobación de precio es una acción separada del Jefe.
+
+La API actual no incluye listado de viajes ni de usuarios: el detalle se consulta por ID y el conductor se identifica con su ID numérico al crear un viaje.
