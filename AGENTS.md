@@ -42,8 +42,9 @@ Antes de proponer o escribir código:
    para backend o `.agents/skills/react-spa-mvp/` para frontend. No cargues la
    que no usás.
 4. Para cualquier tarea que involucre estilos, CSS o componentes visuales (frontend), aplica también `.agents/skills/css-architecture/SKILL.md`.
-5. - Al crear o modificar formularios en Frontend o endpoints de escritura (`POST`, `PUT`, `PATCH`) en Backend, aplica obligatoriamente `.agents/skills/data-validation/SKILL.md` tomando como fuente de verdad `docs/02-modelos/modelo-de-dominio.md`.
-6. Al cerrar el turno o el issue, actualiza `.agents/STATE.md` (casillas de
+5. Al crear o modificar formularios en Frontend o endpoints de escritura (`POST`, `PUT`, `PATCH`) en Backend, aplica obligatoriamente `.agents/skills/data-validation/SKILL.md` tomando como fuente de verdad `docs/02-modelos/modelo-de-dominio.md`.
+6. Al modificar archivos en frontend/, ejecuta npm run format && npm run lint antes de finalizar
+7. Al cerrar el turno o el issue, actualiza `.agents/STATE.md` (casillas de
    issues, fase actual y notas de continuidad). Si el cambio es material,
    registralo también en `docs/05-gestion/control-de-cambios.md`.
 
