@@ -32,10 +32,11 @@
   - [x] Implementar `AuthController` con `POST /api/login` (retorna token, datos del usuario, rol y tenant) y `POST /api/logout`.
   - [x] Implementar `ResolveTenantMiddleware` que valida el usuario autenticado, verifica su `tenant_id` y lo vincula en el contenedor de servicios de Laravel.
   - [x] Crear `Policies` o middleware de rol para garantizar que solo `Jefe` pueda confirmar precios finales (`RF-022`) y ejecutar operaciones financieras (`RF-062`, `RF-064`).
-  - [x] Implementar endpoint `POST /api/tenants` y `POST /api/users` para alta de tenants y usuarios por rol.
+  - [x] Implementar endpoint `POST /api/tenants` y `POST /api/users` para alta de tenants y usuarios por rol; restringir el registro de usuarios al rol `Admin` y exponer `GET /api/conductores` para selección tenant-scoped en viajes.
 - **Criterios de verificación:**
   - **Given** una petición a una ruta protegida sin cabecera `Authorization: Bearer`, **When** llega a la API, **Then** responde `HTTP 401 Unauthenticated`.
   - **Given** un usuario autenticado con rol `Recolector`, **When** intenta acceder a endpoints de aprobación de precio o movimientos financieros, **Then** el sistema rechaza la petición con `HTTP 403 Forbidden`.
+  - **Given** un usuario con rol `Jefe`, **When** intenta registrar usuarios, **Then** recibe `HTTP 403`; un usuario `Admin` puede registrar conductores.
 
 ---
 
@@ -94,13 +95,14 @@
 - **Descripción:**
   Permitir el registro de camiones con su capacidad máxima en quintales, la creación de viajes consolidando múltiples recepciones y el cierre de viaje con cálculo automático de merma física entre lo cargado en fincas y lo entregado en destino.
 - **Checklist de implementación:**
-  - [x] Crear migraciones y modelos para `camiones` (`placa`, `capacidad_qq`) y `viajes` (`camion_id`, `conductor_id`, `fecha`, `estado`, `peso_entregado`, `merma`, `gastos_total`), vinculando `recepciones.viaje_id`.
+  - [x] Crear migraciones y modelos para `camiones` (`placa`, `capacidad_qq`) y `viajes` (`camion_id`, `conductor_id` opcional, `fecha`, `estado`, `peso_entregado`, `merma`, `gastos_total`), vinculando `recepciones.viaje_id`.
   - [x] Implementar `CamionController` (`/api/camiones`).
   - [x] Implementar `ViajeController` (`POST /api/viajes`, `GET /api/viajes/{id}`) calculando la carga acumulada y devolviendo alerta booleana si `carga_total > camion.capacidad_qq` (`RF-032`).
   - [x] Implementar endpoint `PUT /api/viajes/{id}/cerrar` que recibe `peso_entregado`, calcula `merma = suma_qq_recepciones - peso_entregado` y actualiza el estado del viaje a `Cerrado`.
 - **Criterios de verificación:**
   - **Given** un camión con capacidad de `100 qq` y un viaje con recepciones que suman `115 qq`, **When** se consulta el viaje, **Then** la respuesta indica exceso de carga de `15 qq`.
   - **Given** un viaje abierto con `100 qq` cargados, **When** se ejecuta `PUT /api/viajes/{id}/cerrar` con `98 qq` entregados, **Then** el sistema registra una merma exacta de `2.00 qq`.
+  - **Given** recepciones disponibles, **When** se crea un viaje sin seleccionar conductor, **Then** se crea con `conductor_id` nulo y se muestra “Sin especificar”. Solo el `Admin` puede registrar conductores.
 
 ---
 

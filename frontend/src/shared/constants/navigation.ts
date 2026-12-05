@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { ClipboardList, Coins, LayoutDashboard, MapPinned, Truck, Wheat } from 'lucide-react';
+import { ClipboardList, Coins, LayoutDashboard, MapPinned, Truck, UserRoundCog, Wheat } from 'lucide-react';
 import type { UserRole } from '../types/api.types';
 
 export interface NavigationItem {
@@ -15,6 +15,7 @@ export const NAVIGATION: NavigationItem[] = [
   { label: 'Acopio', key: 'acopio', path: '/acopio', icon: Wheat, roles: ['Jefe', 'Recolector'] },
   { label: 'Viajes', key: 'viajes', path: '/viajes', icon: Truck, roles: ['Jefe', 'Admin', 'Conductor'] },
   { label: 'Catálogos', key: 'catalogos', path: '/catalogos', icon: MapPinned, roles: ['Jefe', 'Admin'] },
+  { label: 'Conductores', key: 'conductores', path: '/conductores', icon: UserRoundCog, roles: ['Admin'] },
   { label: 'Pedidos', key: 'pedidos', path: '/pedidos', icon: ClipboardList, roles: ['Jefe', 'Admin'] },
   { label: 'Finanzas', key: 'finanzas', path: '/finanzas', icon: Coins, roles: ['Jefe'] },
 ];

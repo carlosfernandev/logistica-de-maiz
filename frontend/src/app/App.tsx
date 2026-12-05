@@ -8,6 +8,7 @@ import { AcopioPage } from '../features/recoleccion/pages/AcopioPage';
 import { ViajesPage } from '../features/viajes/pages/ViajesPage';
 import { PedidosPage } from '../features/ventas/pages/PedidosPage';
 import { FinanzasPage } from '../features/finanzas/pages/FinanzasPage';
+import { ConductoresPage } from '../features/conductores/pages/ConductoresPage';
 import { AppLayout } from '../shared/components/AppLayout';
 import { allowedPath, NAVIGATION } from '../shared/constants/navigation';
 
@@ -46,6 +47,7 @@ function AppContent() {
       <AppLayout user={user} activePage={activePage} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} onLogout={logout}>
         {activePage === 'dashboard' && <DashboardPage user={user} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} />}
         {activePage === 'catalogos' && <CatalogosPage />}
+        {activePage === 'conductores' && <ConductoresPage />}
         {activePage === 'acopio' && <AcopioPage user={user} />}
         {activePage === 'viajes' && <ViajesPage user={user} />}
         {activePage === 'pedidos' && <PedidosPage user={user} />}

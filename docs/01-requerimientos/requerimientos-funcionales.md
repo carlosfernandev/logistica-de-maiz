@@ -53,7 +53,7 @@
 | ID | Descripción | Prioridad | Fuente | Criterio de verificación |
 |---|---|---|---|---|
 | RF-030 | El sistema deberá permitir registrar camiones con placa y capacidad en qq. | MUST | N-03 | Crear camión y verlo en el listado. |
-| RF-031 | El sistema deberá permitir crear un viaje asignando camión, conductor y una o más recepciones. | MUST | N-03 | Crear viaje con 3 recepciones y consultar su detalle. |
+| RF-031 | El sistema deberá permitir crear un viaje asignando camión y una o más recepciones, con conductor opcional seleccionado entre los conductores registrados del tenant. | MUST | N-03 | Crear viaje con 3 recepciones y conductor seleccionado; crear otro sin conductor y consultar “Sin especificar”. |
 | RF-032 | El sistema deberá mostrar la carga acumulada del viaje frente a la capacidad del camión y advertir si la excede. | SHOULD | N-03 | Cargar más qq que la capacidad y ver la advertencia. |
 | RF-033 | El sistema deberá permitir cerrar un viaje registrando el peso entregado y calcular la merma frente a la suma de recepciones. | SHOULD | N-03 | Recibido 98 de 100 qq: merma de 2 qq. |
 | RF-034 | El sistema deberá permitir registrar gastos del viaje (combustible, peones) con monto y concepto. | SHOULD | N-05 | Registrar gasto y verlo en el viaje. |

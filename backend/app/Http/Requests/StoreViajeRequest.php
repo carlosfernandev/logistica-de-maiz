@@ -27,7 +27,7 @@ class StoreViajeRequest extends FormRequest
                     ->where(fn ($query) => $query->where('tenant_id', $tenantId)),
             ],
             'conductor_id' => [
-                'required',
+                'nullable',
                 'integer',
                 Rule::exists('users', 'id')
                     ->where(fn ($query) => $query

@@ -43,6 +43,7 @@ class ViajeResource extends JsonResource
                     'rol' => $this->conductor->rol,
                 ],
             ),
+            'conductor_display' => $this->conductor?->name ?? 'Sin especificar',
             'fecha' => $this->fecha?->format('Y-m-d'),
             'estado' => $this->estado,
             'peso_entregado' => $this->peso_entregado,

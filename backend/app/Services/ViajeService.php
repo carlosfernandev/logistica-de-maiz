@@ -21,7 +21,7 @@ class ViajeService
             $viaje = Viaje::create([
                 'tenant_id' => $user->tenant_id,
                 'camion_id' => $data['camion_id'],
-                'conductor_id' => $data['conductor_id'],
+                'conductor_id' => $data['conductor_id'] ?? null,
                 'fecha' => $data['fecha'],
                 'estado' => 'Abierto',
                 'gastos_total' => 0,

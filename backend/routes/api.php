@@ -26,6 +26,8 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::post('/users', [UserController::class, 'store'])
+        ->middleware('role:Admin');
+    Route::get('/conductores', [UserController::class, 'conductores'])
         ->middleware('role:Jefe,Admin');
 
     Route::get('/territorios', [TerritorioController::class, 'index']);

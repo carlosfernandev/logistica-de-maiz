@@ -20,6 +20,13 @@ export interface Truck {
   capacidad_qq: string;
 }
 
+export interface Conductor {
+  id: number;
+  name: string;
+  email: string;
+  rol: 'Conductor';
+}
+
 export interface TripReception extends AvailableReception {
   nodo?: { nombre: string; territorio?: { canton: string } };
 }
@@ -28,8 +35,9 @@ export interface Trip {
   id: number;
   camion_id: number;
   camion?: Truck;
-  conductor_id: number;
-  conductor?: { id: number; name: string; rol: string };
+  conductor_id: number | null;
+  conductor?: { id: number; name: string; rol: string } | null;
+  conductor_display: string;
   fecha: string;
   estado: 'Abierto' | 'Cerrado';
   peso_entregado: string | null;

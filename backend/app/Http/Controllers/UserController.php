@@ -11,6 +11,17 @@ use Symfony\Component\HttpFoundation\Response;
 
 class UserController extends Controller
 {
+    /** List tenant conductors for the trip assignment selector. */
+    public function conductores(): JsonResponse
+    {
+        $conductores = User::query()
+            ->where('rol', 'Conductor')
+            ->orderBy('name')
+            ->get(['id', 'name', 'rol']);
+
+        return response()->json($conductores);
+    }
+
     /**
      * Create a user inside the caller's tenant.
      */

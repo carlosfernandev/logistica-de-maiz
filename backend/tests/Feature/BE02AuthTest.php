@@ -93,24 +93,32 @@ class BE02AuthTest extends TestCase
             ->assertStatus(403);
     }
 
-    public function test_jefe_creates_user_inside_own_tenant_even_if_body_claims_another(): void
+    public function test_only_admin_creates_users_inside_own_tenant_even_if_body_claims_another(): void
     {
         $tenantA = Tenant::factory()->create();
         $tenantB = Tenant::factory()->create();
         $jefe = $this->makeUser($tenantA, 'Jefe');
-        $token = $this->login($jefe);
+        $admin = $this->makeUser($tenantA, 'Admin');
+        $jefeToken = $this->login($jefe);
+        $adminToken = $this->login($admin);
 
-        $this->withToken($token)
-            ->postJson('/api/users', [
-                'name' => 'Recolector A',
-                'email' => 'recolector.a@maiz.test',
-                'password' => 'password123',
-                'rol' => 'Recolector',
-                // Attempt to smuggle another tenant; it must be ignored.
-                'tenant_id' => $tenantB->id,
-            ])
+        $payload = [
+            'name' => 'Recolector A',
+            'email' => 'recolector.a@maiz.test',
+            'password' => 'password123',
+            'rol' => 'Conductor',
+            // Attempt to smuggle another tenant; it must be ignored.
+            'tenant_id' => $tenantB->id,
+        ];
+
+        $this->withToken($jefeToken)
+            ->postJson('/api/users', $payload)
+            ->assertStatus(403);
+
+        $this->withToken($adminToken)
+            ->postJson('/api/users', $payload)
             ->assertCreated()
-            ->assertJsonPath('user.rol', 'Recolector')
+            ->assertJsonPath('user.rol', 'Conductor')
             ->assertJsonPath('user.tenant_id', $tenantA->id);
 
         $created = User::where('email', 'recolector.a@maiz.test')->firstOrFail();

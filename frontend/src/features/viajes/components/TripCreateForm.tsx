@@ -1,22 +1,21 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { CalendarDays, Check, Truck } from 'lucide-react';
 import { formatQuantity, localDateInput } from '../../../shared/utils/formatters';
-import type { User } from '../../../shared/types/api.types';
-import type { TripOrder, Truck as TruckType } from '../types/viajes.types';
+import type { Conductor, TripOrder, Truck as TruckType } from '../types/viajes.types';
 
 import styles from '../pages/ViajesPage.module.css';
 import { cx } from '../../../shared/utils/cx';
 
 interface TripCreateFormProps {
-  user: User;
   orders: TripOrder[];
   trucks: TruckType[];
-  onCreate: (payload: { camion_id: number; conductor_id: number; fecha: string; recepcion_ids: number[] }) => Promise<void>;
+  conductors: Conductor[];
+  onCreate: (payload: { camion_id: number; conductor_id: number | null; fecha: string; recepcion_ids: number[] }) => Promise<void>;
 }
 
-export function TripCreateForm({ user, orders, trucks, onCreate }: TripCreateFormProps) {
+export function TripCreateForm({ orders, trucks, conductors, onCreate }: TripCreateFormProps) {
   const [truckId, setTruckId] = useState('');
-  const [conductorId, setConductorId] = useState(user.rol === 'Conductor' ? String(user.id) : '');
+  const [conductorId, setConductorId] = useState('');
   const [selected, setSelected] = useState<number[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -36,10 +35,10 @@ export function TripCreateForm({ user, orders, trucks, onCreate }: TripCreateFor
     setError('');
     const form = new FormData(event.currentTarget);
     try {
-      await onCreate({ camion_id: Number(truckId), conductor_id: Number(conductorId), fecha: String(form.get('fecha')), recepcion_ids: selected });
+      await onCreate({ camion_id: Number(truckId), conductor_id: conductorId ? Number(conductorId) : null, fecha: String(form.get('fecha')), recepcion_ids: selected });
       setSelected([]);
       setTruckId('');
-      if (user.rol !== 'Conductor') setConductorId('');
+      setConductorId('');
     } catch (exception) {
       setError(exception instanceof Error ? exception.message : 'No se pudo crear el viaje.');
     } finally {
@@ -50,7 +49,7 @@ export function TripCreateForm({ user, orders, trucks, onCreate }: TripCreateFor
   return (
     <form className={styles['trip-create-form']} onSubmit={submit}>
       {error && <div className={styles['form-alert']} role="alert">{error}</div>}
-      <div className={styles['trip-form-fields']}><label className={styles['field-label']}>Camión<select name="camion_id" required value={truckId} onChange={(event) => setTruckId(event.target.value)}><option value="">Selecciona unidad</option>{trucks.map((truck) => <option key={truck.id} value={truck.id}>{truck.placa} · {formatQuantity(truck.capacidad_qq)} qq</option>)}</select></label><label className={styles['field-label']}>Conductor ID<input name="conductor_id" type="number" min="1" inputMode="numeric" value={conductorId} onChange={(event) => setConductorId(event.target.value)} required readOnly={user.rol === 'Conductor'} placeholder="ID de usuario conductor"/><span className={styles['field-hint']}>{user.rol === 'Conductor' ? 'El viaje quedará asignado a tu usuario.' : 'Ingresa el ID del usuario registrado con rol Conductor.'}</span></label><label className={styles['field-label']}>Fecha del viaje<input name="fecha" type="date" defaultValue={localDateInput()} required /></label></div>
+      <div className={styles['trip-form-fields']}><label className={styles['field-label']}>Camión<select name="camion_id" required value={truckId} onChange={(event) => setTruckId(event.target.value)}><option value="">Selecciona unidad</option>{trucks.map((truck) => <option key={truck.id} value={truck.id}>{truck.placa} · {formatQuantity(truck.capacidad_qq)} qq</option>)}</select></label><label className={styles['field-label']}>Conductor <span className={styles['field-unit']}>Opcional</span><select name="conductor_id" value={conductorId} onChange={(event) => setConductorId(event.target.value)}><option value="">Sin especificar</option>{conductors.map((conductor) => <option key={conductor.id} value={conductor.id}>{conductor.name}</option>)}</select><span className={styles['field-hint']}>Elige un conductor registrado o deja “Sin especificar”.</span></label><label className={styles['field-label']}>Fecha del viaje<input name="fecha" type="date" defaultValue={localDateInput()} required /></label></div>
       <div className={styles['reception-pick-heading']}><div><span className={styles['section-kicker']}>RECEPCIONES DISPONIBLES</span><h3>Consolida la carga</h3><p>Selecciona las recepciones sin viaje asignado.</p></div><span className={styles['count-chip']}>{selected.length} seleccionadas</span></div>
       {available.length ? <div className={styles['reception-pick-list']}>{available.map((order) => {
         const receipt = order.recepcion!;
@@ -58,7 +57,7 @@ export function TripCreateForm({ user, orders, trucks, onCreate }: TripCreateFor
         return <label className={cx(styles, (`reception-pick-row ${checked ? 'selected' : ''}`))} key={receipt.id}><input type="checkbox" checked={checked} onChange={() => toggleReception(receipt.id)} /><span className={styles['custom-check']}><Check size={13} /></span><span className={styles['reception-pick-copy']}><strong>{order.nodo?.nombre || `Orden #${order.id}`}</strong><small>{order.nodo?.territorio?.canton || 'Territorio'} · Recepción #{receipt.id}</small></span><span className={[styles['reception-pick-quantity'], 'tabular-nums'].filter(Boolean).join(' ')}>{formatQuantity(receipt.qq_reales)} qq</span></label>;
       })}</div> : <div className={[styles['empty-state'], styles['compact']].filter(Boolean).join(' ')}><strong>No hay recepciones disponibles</strong><p>Las recepciones registradas aparecerán aquí mientras no estén asignadas a otro viaje.</p></div>}
       <div className={styles['trip-form-total']}><CalendarDays size={17} /><span>Carga seleccionada</span><strong className={'tabular-nums'}>{formatQuantity(totalLoad)} qq</strong>{selectedTruck && <small>de {formatQuantity(selectedTruck.capacidad_qq)} qq</small>}</div>
-      <button className={[styles['primary-button'], styles['trip-submit']].filter(Boolean).join(' ')} disabled={saving || !available.length || !truckId || !conductorId}>{saving ? 'Creando viaje…' : <><Truck size={17} />Crear viaje</>}</button>
+      <button className={[styles['primary-button'], styles['trip-submit']].filter(Boolean).join(' ')} disabled={saving || !available.length || !truckId}>{saving ? 'Creando viaje…' : <><Truck size={17} />Crear viaje</>}</button>
     </form>
   );
 }

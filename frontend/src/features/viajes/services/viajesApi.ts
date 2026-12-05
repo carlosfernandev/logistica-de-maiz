@@ -1,5 +1,5 @@
 import { get, post, put } from '../../../shared/api/httpClient';
-import type { Trip, TripOrder, Truck } from '../types/viajes.types';
+import type { Conductor, Trip, TripOrder, Truck } from '../types/viajes.types';
 
 export function listTripOrders(): Promise<TripOrder[]> {
   return get<TripOrder[]>('/ordenes');
@@ -9,7 +9,11 @@ export function listTrucks(): Promise<Truck[]> {
   return get<Truck[]>('/camiones');
 }
 
-export function createTrip(payload: { camion_id: number; conductor_id: number; fecha: string; recepcion_ids: number[] }): Promise<Trip> {
+export function listConductors(): Promise<Conductor[]> {
+  return get<Conductor[]>('/conductores');
+}
+
+export function createTrip(payload: { camion_id: number; conductor_id: number | null; fecha: string; recepcion_ids: number[] }): Promise<Trip> {
   return post<Trip>('/viajes', payload);
 }
 
