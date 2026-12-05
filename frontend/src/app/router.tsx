@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 interface RouterValue {
   path: string;
@@ -17,12 +24,15 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const navigate = (nextPath: string) => {
-    if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
+    if (window.location.pathname !== nextPath)
+      window.history.pushState({}, '', nextPath);
     setPath(nextPath);
   };
   const value = useMemo(() => ({ path, navigate }), [path]);
 
-  return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
+  return (
+    <RouterContext.Provider value={value}>{children}</RouterContext.Provider>
+  );
 }
 
 export function useRouter(): RouterValue {

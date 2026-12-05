@@ -17,6 +17,8 @@ export function listConductores(): Promise<Conductor[]> {
   return get<Conductor[]>('/conductores');
 }
 
-export function createConductor(payload: NewConductor): Promise<{ user: Conductor }> {
+export function createConductor(
+  payload: NewConductor,
+): Promise<{ user: Conductor }> {
   return post<{ user: Conductor }>('/users', payload);
 }

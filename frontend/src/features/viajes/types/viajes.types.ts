@@ -11,7 +11,11 @@ export interface TripOrder {
   id: number;
   estado: string;
   recepcion?: AvailableReception | null;
-  nodo?: { id: number; nombre: string; territorio?: { canton: string; parroquia: string } };
+  nodo?: {
+    id: number;
+    nombre: string;
+    territorio?: { canton: string; parroquia: string };
+  };
 }
 
 export interface Truck {

@@ -23,21 +23,82 @@ export function LoginForm({ onLogin, onSuccess }: LoginFormProps) {
       await onLogin(email.trim(), password);
       onSuccess();
     } catch (exception) {
-      setError(exception instanceof HttpError ? exception.message : 'No se pudo iniciar sesión. Inténtalo nuevamente.');
+      setError(
+        exception instanceof HttpError
+          ? exception.message
+          : 'No se pudo iniciar sesión. Inténtalo nuevamente.',
+      );
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className={styles['login-form']}>
-      {error && <div className={styles['form-alert']} role="alert"><ShieldCheck size={17} /><span>{error}</span></div>}
+    <form
+      onSubmit={handleSubmit}
+      className={styles['login-form']}
+    >
+      {error && (
+        <div
+          className={styles['form-alert']}
+          role="alert"
+        >
+          <ShieldCheck size={17} />
+          <span>{error}</span>
+        </div>
+      )}
       <label htmlFor="email">Correo electrónico</label>
-      <div className={styles['input-wrap']}><span className={styles['input-leading']}>@</span><input id="email" type="email" autoComplete="username" placeholder="nombre@asociacion.ec" value={email} onChange={(event) => setEmail(event.target.value)} required /></div>
-      <div className={styles['label-row']}><label htmlFor="password">Contraseña</label></div>
-      <div className={styles['input-wrap']}><span className={styles['password-dot']} /><input id="password" type="password" autoComplete="current-password" placeholder="Ingresa tu contraseña" value={password} onChange={(event) => setPassword(event.target.value)} required /></div>
-      <button className={[styles['primary-button'], styles['login-submit']].filter(Boolean).join(' ')} disabled={submitting}>{submitting ? <><span className={styles['button-spinner']} />Verificando acceso…</> : <>Entrar a mi espacio <ArrowRight size={17} /></>}</button>
-      <div className={styles['tenant-note']}><ShieldCheck size={15} /><span>Tu asociación y permisos se identifican automáticamente al iniciar sesión.</span></div>
+      <div className={styles['input-wrap']}>
+        <span className={styles['input-leading']}>@</span>
+        <input
+          id="email"
+          type="email"
+          autoComplete="username"
+          placeholder="nombre@asociacion.ec"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+        />
+      </div>
+      <div className={styles['label-row']}>
+        <label htmlFor="password">Contraseña</label>
+      </div>
+      <div className={styles['input-wrap']}>
+        <span className={styles['password-dot']} />
+        <input
+          id="password"
+          type="password"
+          autoComplete="current-password"
+          placeholder="Ingresa tu contraseña"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          required
+        />
+      </div>
+      <button
+        className={[styles['primary-button'], styles['login-submit']]
+          .filter(Boolean)
+          .join(' ')}
+        disabled={submitting}
+      >
+        {submitting ? (
+          <>
+            <span className={styles['button-spinner']} />
+            Verificando acceso…
+          </>
+        ) : (
+          <>
+            Entrar a mi espacio <ArrowRight size={17} />
+          </>
+        )}
+      </button>
+      <div className={styles['tenant-note']}>
+        <ShieldCheck size={15} />
+        <span>
+          Tu asociación y permisos se identifican automáticamente al iniciar
+          sesión.
+        </span>
+      </div>
     </form>
   );
 }

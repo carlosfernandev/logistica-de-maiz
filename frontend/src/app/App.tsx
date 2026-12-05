@@ -22,7 +22,9 @@ function AppContent() {
   useEffect(() => {
     const show = (event: Event) => {
       const detail = (event as CustomEvent<string>).detail;
-      setPermissionMessage(detail || 'No tienes permiso para realizar esta acción.');
+      setPermissionMessage(
+        detail || 'No tienes permiso para realizar esta acción.',
+      );
       window.setTimeout(() => setPermissionMessage(''), 4500);
     };
     window.addEventListener('maiz:forbidden', show);
@@ -33,19 +35,58 @@ function AppContent() {
     if (checkingSession) return;
     if (!isAuthenticated && path !== '/login') navigate('/login');
     if (isAuthenticated && path === '/login') navigate('/dashboard');
-    if (isAuthenticated && user && !allowedPath(path, user.rol)) navigate('/dashboard');
+    if (isAuthenticated && user && !allowedPath(path, user.rol))
+      navigate('/dashboard');
   }, [checkingSession, isAuthenticated, path, user, navigate]);
 
-  if (checkingSession) return <div className={styles['loading-screen']}><span className={styles['loader']} />Preparando tu espacio de trabajo…</div>;
-  if (!isAuthenticated || !user) return <LoginPage onLogin={login} onSuccess={() => navigate('/dashboard')} />;
+  if (checkingSession)
+    return (
+      <div className={styles['loading-screen']}>
+        <span className={styles['loader']} />
+        Preparando tu espacio de trabajo…
+      </div>
+    );
+  if (!isAuthenticated || !user)
+    return (
+      <LoginPage
+        onLogin={login}
+        onSuccess={() => navigate('/dashboard')}
+      />
+    );
 
   const activeItem = NAVIGATION.find((item) => item.path === path);
   const activePage = activeItem?.key || 'dashboard';
   return (
     <>
-      {permissionMessage && <div className={styles['permission-toast']} role="alert">{permissionMessage}</div>}
-      <AppLayout user={user} activePage={activePage} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} onLogout={logout}>
-        {activePage === 'dashboard' && <DashboardPage user={user} onNavigate={(page) => navigate(NAVIGATION.find((item) => item.key === page)?.path || '/dashboard')} />}
+      {permissionMessage && (
+        <div
+          className={styles['permission-toast']}
+          role="alert"
+        >
+          {permissionMessage}
+        </div>
+      )}
+      <AppLayout
+        user={user}
+        activePage={activePage}
+        onNavigate={(page) =>
+          navigate(
+            NAVIGATION.find((item) => item.key === page)?.path || '/dashboard',
+          )
+        }
+        onLogout={logout}
+      >
+        {activePage === 'dashboard' && (
+          <DashboardPage
+            user={user}
+            onNavigate={(page) =>
+              navigate(
+                NAVIGATION.find((item) => item.key === page)?.path ||
+                  '/dashboard',
+              )
+            }
+          />
+        )}
         {activePage === 'catalogos' && <CatalogosPage />}
         {activePage === 'conductores' && <ConductoresPage />}
         {activePage === 'acopio' && <AcopioPage user={user} />}
@@ -58,5 +99,11 @@ function AppContent() {
 }
 
 export function App() {
-  return <RouterProvider><AuthProvider><AppContent /></AuthProvider></RouterProvider>;
+  return (
+    <RouterProvider>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </RouterProvider>
+  );
 }

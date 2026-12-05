@@ -13,7 +13,12 @@ export function listConductors(): Promise<Conductor[]> {
   return get<Conductor[]>('/conductores');
 }
 
-export function createTrip(payload: { camion_id: number; conductor_id: number | null; fecha: string; recepcion_ids: number[] }): Promise<Trip> {
+export function createTrip(payload: {
+  camion_id: number;
+  conductor_id: number | null;
+  fecha: string;
+  recepcion_ids: number[];
+}): Promise<Trip> {
   return post<Trip>('/viajes', payload);
 }
 

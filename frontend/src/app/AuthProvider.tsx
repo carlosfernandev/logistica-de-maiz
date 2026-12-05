@@ -1,7 +1,19 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import { SESSION_KEY } from '../shared/api/httpClient';
 import type { PersistedSession, User } from '../shared/types/api.types';
-import { currentUserRequest, loginRequest, logoutRequest } from '../features/auth/services/authApi';
+import {
+  currentUserRequest,
+  loginRequest,
+  logoutRequest,
+} from '../features/auth/services/authApi';
 
 interface AuthContextValue {
   user: User | null;
@@ -16,7 +28,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 function readSession(): PersistedSession | null {
   try {
     const saved = sessionStorage.getItem(SESSION_KEY);
-    return saved ? JSON.parse(saved) as PersistedSession : null;
+    return saved ? (JSON.parse(saved) as PersistedSession) : null;
   } catch {
     sessionStorage.removeItem(SESSION_KEY);
     return null;
@@ -30,7 +42,9 @@ function persist(session: PersistedSession | null): void {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<PersistedSession | null>(readSession);
-  const [checkingSession, setCheckingSession] = useState(() => Boolean(readSession()?.token));
+  const [checkingSession, setCheckingSession] = useState(() =>
+    Boolean(readSession()?.token),
+  );
 
   const endSession = useCallback(() => {
     persist(null);
@@ -41,7 +55,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onUnauthorized = () => endSession();
     window.addEventListener('maiz:unauthorized', onUnauthorized);
-    return () => window.removeEventListener('maiz:unauthorized', onUnauthorized);
+    return () =>
+      window.removeEventListener('maiz:unauthorized', onUnauthorized);
   }, [endSession]);
 
   useEffect(() => {
@@ -53,13 +68,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     currentUserRequest()
       .then((user) => {
         if (!active) return;
-        const refreshed = { ...session, user: { ...user, tenant: user.tenant || session.user.tenant } };
+        const refreshed = {
+          ...session,
+          user: { ...user, tenant: user.tenant || session.user.tenant },
+        };
         persist(refreshed);
         setSession(refreshed);
       })
       .catch(() => active && endSession())
       .finally(() => active && setCheckingSession(false));
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
@@ -78,13 +98,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [endSession, session?.token]);
 
-  const value = useMemo(() => ({
-    user: session?.user || null,
-    isAuthenticated: Boolean(session?.token && session?.user),
-    checkingSession,
-    login,
-    logout,
-  }), [session, checkingSession, login, logout]);
+  const value = useMemo(
+    () => ({
+      user: session?.user || null,
+      isAuthenticated: Boolean(session?.token && session?.user),
+      checkingSession,
+      login,
+      logout,
+    }),
+    [session, checkingSession, login, logout],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

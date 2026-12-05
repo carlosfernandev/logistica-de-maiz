@@ -1,7 +1,23 @@
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, ChevronDown, Coins, PackageCheck, ReceiptText, ShieldCheck, Sparkles, Truck } from 'lucide-react';
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Boxes,
+  ChevronDown,
+  Coins,
+  PackageCheck,
+  ReceiptText,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+} from 'lucide-react';
 import { KpiCard } from '../../../shared/components/KpiCard';
-import { formatCurrency, formatDate, formatQuantity } from '../../../shared/utils/formatters';
+import {
+  formatCurrency,
+  formatDate,
+  formatQuantity,
+} from '../../../shared/utils/formatters';
 import type { User } from '../../../shared/types/api.types';
 import { getDashboardMetrics } from '../services/dashboardApi';
 import type { DashboardMetrics } from '../types/dashboard.types';
@@ -22,15 +38,26 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
   const [loading, setLoading] = useState(true);
   const [dashboardError, setDashboardError] = useState('');
   const today = new Date();
-  const dayNumber = new Intl.DateTimeFormat('es-EC', { day: '2-digit', timeZone: 'America/Guayaquil' }).format(today);
+  const dayNumber = new Intl.DateTimeFormat('es-EC', {
+    day: '2-digit',
+    timeZone: 'America/Guayaquil',
+  }).format(today);
 
   useEffect(() => {
     let active = true;
     getDashboardMetrics(isJefe)
       .then((result) => active && setMetrics(result))
-      .catch((error: Error) => active && setDashboardError(error.message || 'No se pudieron cargar los indicadores.'))
+      .catch(
+        (error: Error) =>
+          active &&
+          setDashboardError(
+            error.message || 'No se pudieron cargar los indicadores.',
+          ),
+      )
       .finally(() => active && setLoading(false));
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [isJefe]);
 
   const stock = metrics?.stock;
@@ -40,19 +67,135 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
 
   return (
     <div className={styles['dashboard-content']}>
-      <div className={styles['page-heading-row']}><div><div className={[styles['eyebrow'], styles['page-eyebrow']].filter(Boolean).join(' ')}>{formatDate(today)}</div><h1>Buenos días, {user.name.split(' ')[0]} <Sparkles size={17} className={styles['wave']} /></h1><p>Este es el pulso operativo de <strong>{user.tenant?.nombre || 'tu asociación'}</strong>.</p></div><button className={[styles['outline-button'], styles['date-button']].filter(Boolean).join(' ')}><span className={styles['date-square']}>{dayNumber}</span><span>Hoy <small>Resumen diario</small></span><ChevronDown size={15} /></button></div>
-      {dashboardError && <div className={styles['dashboard-alert']} role="alert"><ShieldCheck size={17} /><span>{dashboardError}</span><button onClick={() => window.location.reload()} className={styles['text-button']}>Reintentar</button></div>}
-      <div className={styles['section-title-row']}><div><span className={styles['section-kicker']}>EN UN VISTAZO</span><h2>Resumen operativo</h2></div><span className={styles['updated-label']}><span /> Datos de tu asociación</span></div>
+      <div className={styles['page-heading-row']}>
+        <div>
+          <div
+            className={[styles['eyebrow'], styles['page-eyebrow']]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            {formatDate(today)}
+          </div>
+          <h1>
+            Buenos días, {user.name.split(' ')[0]}{' '}
+            <Sparkles
+              size={17}
+              className={styles['wave']}
+            />
+          </h1>
+          <p>
+            Este es el pulso operativo de{' '}
+            <strong>{user.tenant?.nombre || 'tu asociación'}</strong>.
+          </p>
+        </div>
+        <button
+          className={[styles['outline-button'], styles['date-button']]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <span className={styles['date-square']}>{dayNumber}</span>
+          <span>
+            Hoy <small>Resumen diario</small>
+          </span>
+          <ChevronDown size={15} />
+        </button>
+      </div>
+      {dashboardError && (
+        <div
+          className={styles['dashboard-alert']}
+          role="alert"
+        >
+          <ShieldCheck size={17} />
+          <span>{dashboardError}</span>
+          <button
+            onClick={() => window.location.reload()}
+            className={styles['text-button']}
+          >
+            Reintentar
+          </button>
+        </div>
+      )}
+      <div className={styles['section-title-row']}>
+        <div>
+          <span className={styles['section-kicker']}>EN UN VISTAZO</span>
+          <h2>Resumen operativo</h2>
+        </div>
+        <span className={styles['updated-label']}>
+          <span /> Datos de tu asociación
+        </span>
+      </div>
 
-      <section className={cx(styles, (`kpi-grid ${isJefe ? '' : 'kpi-grid-single'}`))} aria-label="Indicadores principales">
-        <KpiCard label="Stock disponible" helper={`${formatQuantity(stock?.total_en_transito)} qq en tránsito`} value={formatQuantity(stock?.stock_total)} unit="qq" icon={Boxes} iconTone="kraft" trend="Inventario derivado" trendIcon={PackageCheck} loading={loading} />
-        {isJefe && <KpiCard label="Cuentas por pagar" helper={`${payees} finqueros pendientes`} value={formatCurrency(finances?.por_pagar.saldo_total)} icon={ArrowDownRight} iconTone="amber" trend="Compromisos de compra" trendIcon={ReceiptText} loading={loading} onClick={() => onNavigate('finanzas')} />}
-        {isJefe && <KpiCard label="Cuentas por cobrar" helper={`${buyers} compradores pendientes`} value={formatCurrency(finances?.por_cobrar.saldo_total)} icon={ArrowUpRight} iconTone="blue" trend="Ventas por cobrar" trendIcon={Coins} loading={loading} onClick={() => onNavigate('finanzas')} />}
-        {!isJefe && <KpiCard label="Grano en tránsito" helper="Recepciones asignadas a viajes abiertos" value={formatQuantity(stock?.total_en_transito)} unit="qq" icon={Truck} iconTone="blue" trend="Operación en ruta" trendIcon={ArrowRight} loading={loading} />}
+      <section
+        className={cx(styles, `kpi-grid ${isJefe ? '' : 'kpi-grid-single'}`)}
+        aria-label="Indicadores principales"
+      >
+        <KpiCard
+          label="Stock disponible"
+          helper={`${formatQuantity(stock?.total_en_transito)} qq en tránsito`}
+          value={formatQuantity(stock?.stock_total)}
+          unit="qq"
+          icon={Boxes}
+          iconTone="kraft"
+          trend="Inventario derivado"
+          trendIcon={PackageCheck}
+          loading={loading}
+        />
+        {isJefe && (
+          <KpiCard
+            label="Cuentas por pagar"
+            helper={`${payees} finqueros pendientes`}
+            value={formatCurrency(finances?.por_pagar.saldo_total)}
+            icon={ArrowDownRight}
+            iconTone="amber"
+            trend="Compromisos de compra"
+            trendIcon={ReceiptText}
+            loading={loading}
+            onClick={() => onNavigate('finanzas')}
+          />
+        )}
+        {isJefe && (
+          <KpiCard
+            label="Cuentas por cobrar"
+            helper={`${buyers} compradores pendientes`}
+            value={formatCurrency(finances?.por_cobrar.saldo_total)}
+            icon={ArrowUpRight}
+            iconTone="blue"
+            trend="Ventas por cobrar"
+            trendIcon={Coins}
+            loading={loading}
+            onClick={() => onNavigate('finanzas')}
+          />
+        )}
+        {!isJefe && (
+          <KpiCard
+            label="Grano en tránsito"
+            helper="Recepciones asignadas a viajes abiertos"
+            value={formatQuantity(stock?.total_en_transito)}
+            unit="qq"
+            icon={Truck}
+            iconTone="blue"
+            trend="Operación en ruta"
+            trendIcon={ArrowRight}
+            loading={loading}
+          />
+        )}
       </section>
 
-      <div className={styles['dashboard-lower-grid']}><ActivityPanel onNavigate={() => onNavigate('acopio')} /><QuickActions role={user.rol} onNavigate={onNavigate} /></div>
-      <footer className={styles['dashboard-footer']}><span>LOGÍSTICA DE MAÍZ <b>·</b> OPERACIÓN CONECTADA</span><span>Tenant protegido <ShieldCheck size={14} /></span></footer>
+      <div className={styles['dashboard-lower-grid']}>
+        <ActivityPanel onNavigate={() => onNavigate('acopio')} />
+        <QuickActions
+          role={user.rol}
+          onNavigate={onNavigate}
+        />
+      </div>
+      <footer className={styles['dashboard-footer']}>
+        <span>
+          LOGÍSTICA DE MAÍZ <b>·</b> OPERACIÓN CONECTADA
+        </span>
+        <span>
+          Tenant protegido <ShieldCheck size={14} />
+        </span>
+      </footer>
     </div>
   );
 }

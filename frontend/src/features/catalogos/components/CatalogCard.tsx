@@ -12,7 +12,12 @@ interface CatalogCardProps {
   onDelete: () => void;
 }
 
-export function CatalogCard({ kind, record, onEdit, onDelete }: CatalogCardProps) {
+export function CatalogCard({
+  kind,
+  record,
+  onEdit,
+  onDelete,
+}: CatalogCardProps) {
   let title = '';
   let detail = '';
   let meta = '';
@@ -21,9 +26,19 @@ export function CatalogCard({ kind, record, onEdit, onDelete }: CatalogCardProps
 
   if (kind === 'nodos' && 'tipo' in record) {
     title = record.nombre;
-    detail = record.territorio ? `${record.territorio.parroquia} · ${record.territorio.canton}` : 'Territorio registrado';
-    meta = record.finquero?.nombre || record.coordenadas || 'Sin finquero asignado';
-    marker = record.tipo === 'finca' ? 'farm' : record.tipo === 'acopio' ? 'acopio' : record.tipo === 'punto_venta' ? 'sale' : 'warehouse';
+    detail = record.territorio
+      ? `${record.territorio.parroquia} · ${record.territorio.canton}`
+      : 'Territorio registrado';
+    meta =
+      record.finquero?.nombre || record.coordenadas || 'Sin finquero asignado';
+    marker =
+      record.tipo === 'finca'
+        ? 'farm'
+        : record.tipo === 'acopio'
+          ? 'acopio'
+          : record.tipo === 'punto_venta'
+            ? 'sale'
+            : 'warehouse';
   } else if (kind === 'finqueros' && 'nodos' in record) {
     title = record.nombre;
     detail = record.telefono || `${record.nodos?.length || 0} fincas asociadas`;
@@ -42,9 +57,42 @@ export function CatalogCard({ kind, record, onEdit, onDelete }: CatalogCardProps
 
   return (
     <article className={styles['catalog-card']}>
-      <span className={cx(styles, (`catalog-pin ${marker}`))}>{kind === 'camiones' ? <Truck size={17} /> : <MapPin size={17} />}</span>
-      <div className={styles['catalog-card-main']}><div className={styles['catalog-card-title-row']}><h3>{title}</h3>{kind === 'nodos' && 'tipo' in record && <span className={cx(styles, (`node-type-badge ${marker}`))}>{record.tipo.replace('_', ' ')}</span>}</div><p>{detail}</p><span className={styles['catalog-card-meta']}>{hasPhone ? <Phone size={12} /> : null}{meta}</span></div>
-      <div className={styles['catalog-card-actions']}><button className={styles['catalog-action']} aria-label={`Editar ${title}`} onClick={onEdit}><Pencil size={15} /></button><button className={[styles['catalog-action'], styles['delete']].filter(Boolean).join(' ')} aria-label={`Eliminar ${title}`} onClick={onDelete}><Trash2 size={15} /></button></div>
+      <span className={cx(styles, `catalog-pin ${marker}`)}>
+        {kind === 'camiones' ? <Truck size={17} /> : <MapPin size={17} />}
+      </span>
+      <div className={styles['catalog-card-main']}>
+        <div className={styles['catalog-card-title-row']}>
+          <h3>{title}</h3>
+          {kind === 'nodos' && 'tipo' in record && (
+            <span className={cx(styles, `node-type-badge ${marker}`)}>
+              {record.tipo.replace('_', ' ')}
+            </span>
+          )}
+        </div>
+        <p>{detail}</p>
+        <span className={styles['catalog-card-meta']}>
+          {hasPhone ? <Phone size={12} /> : null}
+          {meta}
+        </span>
+      </div>
+      <div className={styles['catalog-card-actions']}>
+        <button
+          className={styles['catalog-action']}
+          aria-label={`Editar ${title}`}
+          onClick={onEdit}
+        >
+          <Pencil size={15} />
+        </button>
+        <button
+          className={[styles['catalog-action'], styles['delete']]
+            .filter(Boolean)
+            .join(' ')}
+          aria-label={`Eliminar ${title}`}
+          onClick={onDelete}
+        >
+          <Trash2 size={15} />
+        </button>
+      </div>
     </article>
   );
 }

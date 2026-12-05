@@ -6,5 +6,7 @@ import './shared/styles/base.css';
 import './shared/styles/focus.module.css';
 
 createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><App /></React.StrictMode>,
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
 );

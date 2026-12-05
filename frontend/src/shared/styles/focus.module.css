@@ -1,1 +1,6 @@
-:global(button:focus-visible), :global(a:focus-visible), :global(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--brand-primary) 30%, transparent); outline-offset: 2px; }
+:global(button:focus-visible),
+:global(a:focus-visible),
+:global(input:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  outline-offset: 2px;
+}

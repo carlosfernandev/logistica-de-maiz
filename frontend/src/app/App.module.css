@@ -1,6 +1,80 @@
-.button-spinner, .loader { width: 15px; height: 15px; border: 2px solid color-mix(in srgb, var(--bg-surface) 45%, transparent); border-top-color: var(--bg-surface); border-radius: 50%; animation: spin .7s linear infinite; }.permission-toast { position: fixed; z-index: 60; top: 18px; right: 22px; display: flex; align-items: center; gap: 9px; max-width: 360px; padding: 12px 15px; border: 1px solid color-mix(in srgb, var(--status-danger) 36%, var(--bg-surface)); border-radius: 8px; color: color-mix(in srgb, var(--status-danger) 64%, var(--text-primary)); background: color-mix(in srgb, var(--status-danger) 4%, var(--bg-surface)); box-shadow: 0 7px 25px color-mix(in srgb, var(--text-primary) 12%, transparent); font-size: 11px; }.permission-toast svg { flex: 0 0 auto; }
-.loading-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 12px; color: color-mix(in srgb, var(--text-primary) 64%, var(--bg-surface)); background: var(--bg-canvas); font-size: 12px; }.loading-screen .loader { width: 17px; height: 17px; border-color: color-mix(in srgb, var(--text-secondary) 20%, var(--bg-surface)); border-top-color: var(--brand-primary); }
-@media (max-width: 640px) {.permission-toast { top: 10px; right: 10px; left: 10px; max-width: none; }
-}.catalog-pin.acopio, .node-type-badge.acopio { color: color-mix(in srgb, var(--status-info) 84%, var(--text-primary)); background: color-mix(in srgb, var(--status-info) 10%, var(--bg-surface)); }.catalog-loading .loader { width: 15px; height: 15px; border-color: color-mix(in srgb, var(--text-secondary) 20%, var(--bg-surface)); border-top-color: var(--brand-primary); }
+.button-spinner,
+.loader {
+  width: 15px;
+  height: 15px;
+  border: 2px solid color-mix(in srgb, var(--bg-surface) 45%, transparent);
+  border-top-color: var(--bg-surface);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.permission-toast {
+  position: fixed;
+  z-index: 60;
+  top: 18px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 360px;
+  padding: 12px 15px;
+  border: 1px solid
+    color-mix(in srgb, var(--status-danger) 36%, var(--bg-surface));
+  border-radius: 8px;
+  color: color-mix(in srgb, var(--status-danger) 64%, var(--text-primary));
+  background: color-mix(in srgb, var(--status-danger) 4%, var(--bg-surface));
+  box-shadow: 0 7px 25px
+    color-mix(in srgb, var(--text-primary) 12%, transparent);
+  font-size: 11px;
+}
+.permission-toast svg {
+  flex: 0 0 auto;
+}
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: color-mix(in srgb, var(--text-primary) 64%, var(--bg-surface));
+  background: var(--bg-canvas);
+  font-size: 12px;
+}
+.loading-screen .loader {
+  width: 17px;
+  height: 17px;
+  border-color: color-mix(
+    in srgb,
+    var(--text-secondary) 20%,
+    var(--bg-surface)
+  );
+  border-top-color: var(--brand-primary);
+}
+@media (max-width: 640px) {
+  .permission-toast {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+}
+.catalog-pin.acopio,
+.node-type-badge.acopio {
+  color: color-mix(in srgb, var(--status-info) 84%, var(--text-primary));
+  background: color-mix(in srgb, var(--status-info) 10%, var(--bg-surface));
+}
+.catalog-loading .loader {
+  width: 15px;
+  height: 15px;
+  border-color: color-mix(
+    in srgb,
+    var(--text-secondary) 20%,
+    var(--bg-surface)
+  );
+  border-top-color: var(--brand-primary);
+}
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,4 +1,5 @@
-export type EstadoPedido = 'Pendiente' | 'Pagado' | 'Procesando' | 'Enviado' | 'Cancelado';
+export type EstadoPedido =
+  'Pendiente' | 'Pagado' | 'Procesando' | 'Enviado' | 'Cancelado';
 
 export interface ItemPedido {
   id?: number;
@@ -24,7 +25,23 @@ export interface Pedido {
   items: ItemPedido[];
 }
 
-export interface BuyerOption { id: number; nombre: string; punto_entrega?: string | null }
-export interface NodeOption { id: number; nombre: string; tipo: string }
-export interface StockOption { nodo_id: number; nombre: string; tipo: string; stock_qq: string }
-export interface OrderCreated extends Pedido { stock_disponible: string; advertencia_stock: boolean }
+export interface BuyerOption {
+  id: number;
+  nombre: string;
+  punto_entrega?: string | null;
+}
+export interface NodeOption {
+  id: number;
+  nombre: string;
+  tipo: string;
+}
+export interface StockOption {
+  nodo_id: number;
+  nombre: string;
+  tipo: string;
+  stock_qq: string;
+}
+export interface OrderCreated extends Pedido {
+  stock_disponible: string;
+  advertencia_stock: boolean;
+}
