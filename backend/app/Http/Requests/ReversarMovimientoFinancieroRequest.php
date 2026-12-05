@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ReversarMovimientoFinancieroRequest extends FormRequest
@@ -14,6 +15,6 @@ class ReversarMovimientoFinancieroRequest extends FormRequest
     /** @return array<string, mixed> */
     public function rules(): array
     {
-        return ['motivo' => ['required', 'string', 'min:3', 'max:255']];
+        return ['motivo' => ['required', ...ValidationRules::descriptiveText(255, 3)]];
     }
 }

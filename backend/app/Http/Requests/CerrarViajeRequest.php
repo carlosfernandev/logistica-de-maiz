@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CerrarViajeRequest extends FormRequest
@@ -17,7 +18,7 @@ class CerrarViajeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'peso_entregado' => ['required', 'numeric', 'min:0'],
+            'peso_entregado' => ['required', 'min:0', ...ValidationRules::decimal(10)],
         ];
     }
 }

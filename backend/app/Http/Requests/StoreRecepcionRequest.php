@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,11 +27,11 @@ class StoreRecepcionRequest extends FormRequest
                 Rule::exists('ordenes_recoleccion', 'id')
                     ->where(fn ($query) => $query->where('tenant_id', $tenantId)),
             ],
-            'qq_reales' => ['required', 'numeric', 'gt:0'],
-            'humedad' => ['required', 'numeric', 'between:0,100'],
-            'impurezas' => ['required', 'numeric', 'between:0,100'],
+            'qq_reales' => ['required', 'gt:0', ...ValidationRules::decimal(10)],
+            'humedad' => ['required', 'between:0,100', ...ValidationRules::decimal(5)],
+            'impurezas' => ['required', 'between:0,100', ...ValidationRules::decimal(5)],
             'fecha_hora_real' => ['required', 'date'],
-            'observaciones' => ['nullable', 'string', 'max:500'],
+            'observaciones' => ['nullable', ...ValidationRules::descriptiveText(255)],
         ];
     }
 }

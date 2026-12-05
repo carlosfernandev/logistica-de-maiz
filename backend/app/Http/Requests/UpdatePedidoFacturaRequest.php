@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdatePedidoFacturaRequest extends FormRequest
@@ -14,6 +15,6 @@ class UpdatePedidoFacturaRequest extends FormRequest
     /** @return array<string, mixed> */
     public function rules(): array
     {
-        return ['numero_factura' => ['required', 'string', 'max:100']];
+        return ['numero_factura' => ['required', ...ValidationRules::descriptiveText(100)]];
     }
 }

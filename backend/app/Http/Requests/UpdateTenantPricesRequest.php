@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateTenantPricesRequest extends FormRequest
@@ -17,9 +18,9 @@ class UpdateTenantPricesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'precio_base' => ['required', 'numeric', 'min:0'],
-            'precio_piso' => ['required', 'numeric', 'min:0'],
-            'precio_techo' => ['required', 'numeric', 'min:0', 'gte:precio_piso'],
+            'precio_base' => ['required', 'min:0', ...ValidationRules::decimal(12)],
+            'precio_piso' => ['required', 'min:0', ...ValidationRules::decimal(12)],
+            'precio_techo' => ['required', 'min:0', 'gte:precio_piso', ...ValidationRules::decimal(12)],
         ];
     }
 }

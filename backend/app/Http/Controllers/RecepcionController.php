@@ -41,13 +41,23 @@ class RecepcionController extends Controller
             $model,
             (float) $request->validated()['precio_final'],
             $request->user(),
+            $request->boolean('confirmar_fuera_banda'),
         );
+
+        if (! $resultado['confirmada']) {
+            return response()->json([
+                'confirmada' => false,
+                'advertencia_precio' => true,
+                'mensaje' => 'El precio está fuera de la banda configurada. Confirma nuevamente para guardar el precio y crear la cuenta por pagar.',
+            ]);
+        }
 
         $data = (new RecepcionResource($resultado['recepcion']))->resolve();
 
         return response()->json(array_merge($data, [
             'advertencia_precio' => $resultado['advertencia_precio'],
-            'cuenta_por_pagar_id' => $resultado['cuenta']->id,
+            'confirmada' => true,
+            'cuenta_por_pagar_id' => $resultado['cuenta']?->id,
         ]));
     }
 }

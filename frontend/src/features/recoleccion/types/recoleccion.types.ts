@@ -46,7 +46,9 @@ export interface ReceptionPayload {
   observaciones?: string;
 }
 
-export interface PriceResult extends Recepcion {
+export interface PriceResult {
+  confirmada: boolean;
   advertencia_precio: boolean;
-  cuenta_por_pagar_id: number;
+  mensaje?: string;
+  cuenta_por_pagar_id?: number;
 }

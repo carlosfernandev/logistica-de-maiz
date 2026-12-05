@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -28,7 +29,7 @@ class CamionRequest extends FormRequest
                     ->where(fn ($query) => $query->where('tenant_id', $tenantId))
                     ->ignore($this->route('camion')),
             ],
-            'capacidad_qq' => ['required', 'numeric', 'gt:0'],
+            'capacidad_qq' => ['required', 'gt:0', ...ValidationRules::decimal(10)],
         ];
     }
 }

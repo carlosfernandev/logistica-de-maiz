@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use App\Support\ValidationRules;
 
 class FinqueroRequest extends FormRequest
 {
@@ -20,8 +21,8 @@ class FinqueroRequest extends FormRequest
         $tenantId = $this->user()->tenant_id;
 
         return [
-            'nombre' => ['required', 'string', 'max:255'],
-            'telefono' => ['nullable', 'string', 'max:255'],
+            'nombre' => ['required', ...ValidationRules::personName()],
+            'telefono' => ['nullable', ...ValidationRules::phone()],
             'fincas' => ['nullable', 'array'],
             'fincas.*' => [
                 'integer',

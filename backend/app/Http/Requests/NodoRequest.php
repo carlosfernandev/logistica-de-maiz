@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -27,7 +28,7 @@ class NodoRequest extends FormRequest
         }
 
         return [
-            'nombre' => ['required', 'string', 'max:255', $uniqueName],
+            'nombre' => ['required', ...ValidationRules::descriptiveText(), $uniqueName],
             'tipo' => ['required', Rule::in(['finca', 'acopio', 'bodega', 'punto_venta'])],
             'territorio_id' => ['required', 'integer', Rule::exists('territorios', 'id')],
             'finquero_id' => [
@@ -37,7 +38,7 @@ class NodoRequest extends FormRequest
                 Rule::exists('finqueros', 'id')
                     ->where(fn ($query) => $query->where('tenant_id', $tenantId)),
             ],
-            'coordenadas' => ['nullable', 'string', 'max:255'],
+            'coordenadas' => ['nullable', ...ValidationRules::coordinates()],
         ];
     }
 }

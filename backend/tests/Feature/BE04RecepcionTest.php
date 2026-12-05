@@ -424,9 +424,28 @@ class BE04RecepcionTest extends TestCase
         $orden = $this->makeOrden($tenant, $finca, ['estado' => 'concretada']);
         $recepcion = $this->makeRecepcion($tenant, $orden);
 
-        $this->requestAs($this->login($jefe))
+        $token = $this->login($jefe);
+
+        $this->requestAs($token)
             ->putJson('/api/recepciones/'.$recepcion->id.'/precio', ['precio_final' => 20])
             ->assertOk()
+            ->assertJsonPath('confirmada', false)
+            ->assertJsonPath('advertencia_precio', true);
+
+        $this->assertDatabaseHas('recepciones', [
+            'id' => $recepcion->id,
+            'precio_final' => null,
+            'total' => null,
+        ]);
+        $this->assertSame(0, CuentaFinanciera::count());
+
+        $this->requestAs($token)
+            ->putJson('/api/recepciones/'.$recepcion->id.'/precio', [
+                'precio_final' => 20,
+                'confirmar_fuera_banda' => true,
+            ])
+            ->assertOk()
+            ->assertJsonPath('confirmada', true)
             ->assertJsonPath('total', '800.00')
             ->assertJsonPath('advertencia_precio', true);
 
@@ -435,6 +454,7 @@ class BE04RecepcionTest extends TestCase
             'precio_final' => '20.00',
             'total' => '800.00',
         ]);
+        $this->assertSame(1, CuentaFinanciera::count());
     }
 
     public function test_orders_and_receptions_are_isolated_between_tenants(): void

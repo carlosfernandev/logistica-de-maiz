@@ -45,8 +45,8 @@ export function AcopioPage({ user }: { user: User }) {
     await reload();
   }
 
-  async function confirmPrice(receptionId: number, price: string) {
-    return confirmReceptionPrice(receptionId, price);
+  async function confirmPrice(receptionId: number, price: string, confirmarFueraBanda: boolean) {
+    return confirmReceptionPrice(receptionId, price, confirmarFueraBanda);
   }
 
   const receptionOrders = orders.filter((order) => order.estado === 'pendiente' && !order.recepcion);

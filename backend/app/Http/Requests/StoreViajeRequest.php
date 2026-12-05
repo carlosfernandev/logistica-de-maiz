@@ -30,7 +30,9 @@ class StoreViajeRequest extends FormRequest
                 'required',
                 'integer',
                 Rule::exists('users', 'id')
-                    ->where(fn ($query) => $query->where('tenant_id', $tenantId)),
+                    ->where(fn ($query) => $query
+                        ->where('tenant_id', $tenantId)
+                        ->where('rol', 'Conductor')),
             ],
             'fecha' => ['required', 'date'],
             'recepcion_ids' => ['required', 'array', 'min:1'],

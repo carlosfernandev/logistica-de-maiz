@@ -81,10 +81,11 @@
   - [x] Implementar endpoint `PUT /api/tenant/precios` (`RF-025`) para configurar `precio_base`, `precio_piso` y `precio_techo`.
   - [x] Implementar `OrdenRecoleccionController` (`POST /api/ordenes`, `GET /api/ordenes` agrupable por cantón, `PUT /api/ordenes/{id}/cancelar` con motivo si no tiene recepción).
   - [x] Implementar `RecepcionController` (`POST /api/recepciones`) registrando datos físicos y generando movimiento de entrada en inventario dentro de `DB::transaction()`.
-  - [x] Implementar endpoint exclusivo del `Jefe` (`PUT /api/recepciones/{id}/precio`) que confirma `precio_final`, calcula `total = qq_reales * precio_final` y devuelve bandera de advertencia si sale del rango `[piso, techo]` (`RF-026`).
+  - [x] Implementar endpoint exclusivo del `Jefe` (`PUT /api/recepciones/{id}/precio`) que confirma `precio_final`, calcula `total = qq_reales * precio_final` y devuelve bandera de advertencia si sale del rango `[piso, techo]` (`RF-026`). Si el precio está fuera de banda, requiere una segunda confirmación explícita antes de guardar el precio y crear la cuenta por pagar.
 - **Criterios de verificación:**
   - **Given** una orden pendiente para una finca, **When** el `Recolector` envía `POST /api/recepciones` con `40 qq`, `13%` humedad y `1%` impurezas, **Then** se guarda la recepción sin precio final y se incrementa el stock.
   - **Given** una recepción registrada de `40 qq`, **When** el `Jefe` ejecuta `PUT /api/recepciones/{id}/precio` con `$18.00`, **Then** el sistema calcula `$720.00` y dispara la creación de la cuenta por pagar dentro de la misma transacción.
+  - **Given** una banda configurada de `$17.45` a `$19.61`, **When** el `Jefe` envía `$20.00`, **Then** la API devuelve advertencia sin guardar el precio ni crear una cuenta; al repetir la petición con `confirmar_fuera_banda=true`, guarda el precio y crea una sola cuenta por pagar.
 
 ---
 

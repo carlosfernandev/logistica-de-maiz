@@ -17,6 +17,9 @@ export function registerReception(payload: ReceptionPayload): Promise<Recepcion>
   return post<Recepcion>('/recepciones', payload);
 }
 
-export function confirmReceptionPrice(id: number, price: string): Promise<PriceResult> {
-  return put<PriceResult>(`/recepciones/${id}/precio`, { precio_final: price });
+export function confirmReceptionPrice(id: number, price: string, confirmarFueraBanda = false): Promise<PriceResult> {
+  return put<PriceResult>(`/recepciones/${id}/precio`, {
+    precio_final: price,
+    confirmar_fuera_banda: confirmarFueraBanda,
+  });
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use App\Models\Nodo;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
@@ -42,9 +43,9 @@ class StoreOrdenRequest extends FormRequest
                     }
                 },
             ],
-            'qq_estimados' => ['required', 'numeric', 'gt:0'],
+            'qq_estimados' => ['required', 'gt:0', ...ValidationRules::decimal(10)],
             'fecha_prevista' => ['required', 'date'],
-            'precio_pactado' => ['nullable', 'numeric', 'min:0'],
+            'precio_pactado' => ['nullable', 'min:0', ...ValidationRules::decimal(12)],
         ];
     }
 }

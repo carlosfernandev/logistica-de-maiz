@@ -46,7 +46,7 @@
 | RF-023 | El sistema deberá permitir cancelar una orden de recolección con motivo mientras no tenga recepción. | SHOULD | N-01 | Cancelar orden sin recepción: éxito. Con recepción: rechazo. |
 | RF-024 | El sistema deberá mostrar las órdenes pendientes agrupadas por cantón. | SHOULD | N-01 | Crear órdenes en 3 cantones y verificar la agrupación. |
 | RF-025 | El sistema deberá permitir al jefe configurar los parámetros de precio del tenant: precio base por qq (con 13 % de humedad y 1 % de impurezas, entregado en bodega del vendedor), piso y techo. | MUST | N-02 | Configurar piso 17,45 y techo 19,61 y verlos al registrar una recepción. |
-| RF-026 | El sistema deberá advertir cuando el precio final por qq de una recepción quede fuera del rango entre el piso y el techo configurados. | SHOULD | N-02 | Con techo de 19,61, confirmar un precio de 20 y ver la advertencia. |
+| RF-026 | El sistema deberá advertir cuando el precio final por qq de una recepción quede fuera del rango entre el piso y el techo configurados y requerir una confirmación explícita adicional antes de guardarlo. | SHOULD | N-02 | Con techo de 19,61, enviar un precio de 20 y ver la advertencia sin guardar; confirmarlo expresamente para guardar el precio y crear la cuenta por pagar. |
 
 ## 4.4 Camiones y viajes
 

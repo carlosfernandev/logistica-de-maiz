@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CancelarOrdenRequest extends FormRequest
@@ -17,7 +18,7 @@ class CancelarOrdenRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'motivo' => ['required', 'string', 'max:255'],
+            'motivo' => ['required', ...ValidationRules::descriptiveText()],
         ];
     }
 }

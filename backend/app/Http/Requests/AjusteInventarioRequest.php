@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ValidationRules;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -29,14 +30,14 @@ class AjusteInventarioRequest extends FormRequest
             ],
             'qq' => [
                 'required',
-                'numeric',
+                ...ValidationRules::decimal(10),
                 function (string $attribute, mixed $value, Closure $fail): void {
                     if ((float) $value === 0.0) {
                         $fail('La cantidad del ajuste no puede ser cero.');
                     }
                 },
             ],
-            'motivo' => ['required', 'string', 'max:255'],
+            'motivo' => ['required', ...ValidationRules::descriptiveText()],
         ];
     }
 }

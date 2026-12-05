@@ -63,15 +63,33 @@ class RecepcionService
      * Confirm the final price, calculate the payable total and generate the
      * finquero account payable in the same transaction.
      *
-     * @return array{recepcion: Recepcion, advertencia_precio: bool, cuenta: CuentaFinanciera}
+     * @return array{recepcion: Recepcion, advertencia_precio: bool, confirmada: bool, cuenta: CuentaFinanciera|null}
      */
-    public function confirmarPrecio(Recepcion $recepcion, float $precioFinal, User $user): array
+    public function confirmarPrecio(Recepcion $recepcion, float $precioFinal, User $user, bool $confirmarFueraBanda = false): array
     {
-        return DB::transaction(function () use ($recepcion, $precioFinal, $user): array {
+        return DB::transaction(function () use ($recepcion, $precioFinal, $user, $confirmarFueraBanda): array {
             if ($recepcion->precio_final !== null) {
                 throw ValidationException::withMessages([
                     'precio_final' => 'El precio final de esta recepción ya fue confirmado.',
                 ]);
+            }
+
+            $tenant = $user->tenant;
+            $advertencia = $tenant !== null
+                && $tenant->precio_piso !== null
+                && $tenant->precio_techo !== null
+                && (
+                    $precioFinal < (float) $tenant->precio_piso
+                    || $precioFinal > (float) $tenant->precio_techo
+                );
+
+            if ($advertencia && ! $confirmarFueraBanda) {
+                return [
+                    'recepcion' => $recepcion->load(['orden.nodo.territorio', 'nodo.territorio']),
+                    'advertencia_precio' => true,
+                    'confirmada' => false,
+                    'cuenta' => null,
+                ];
             }
 
             $total = round((float) $recepcion->qq_reales * $precioFinal, 2);
@@ -80,16 +98,6 @@ class RecepcionService
                 'precio_final' => $precioFinal,
                 'total' => $total,
             ]);
-
-            $tenant = $user->tenant;
-
-            $advertencia = $tenant !== null
-                && $tenant->precio_piso !== null
-                && $tenant->precio_techo !== null
-                && (
-                    $precioFinal < (float) $tenant->precio_piso
-                    || $precioFinal > (float) $tenant->precio_techo
-                );
 
             $finqueroId = $recepcion->orden?->nodo?->finquero_id;
 
@@ -114,6 +122,7 @@ class RecepcionService
             return [
                 'recepcion' => $recepcion->load(['orden.nodo.territorio', 'nodo.territorio']),
                 'advertencia_precio' => $advertencia,
+                'confirmada' => true,
                 'cuenta' => $cuenta,
             ];
         });
