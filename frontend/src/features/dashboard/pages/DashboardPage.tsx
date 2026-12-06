@@ -34,6 +34,7 @@ interface DashboardPageProps {
 
 export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
   const isJefe = user.rol === 'Jefe';
+  const isConductor = user.rol === 'Conductor';
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [loading, setLoading] = useState(true);
   const [dashboardError, setDashboardError] = useState('');
@@ -45,7 +46,7 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
 
   useEffect(() => {
     let active = true;
-    getDashboardMetrics(isJefe)
+    getDashboardMetrics(user.rol)
       .then((result) => active && setMetrics(result))
       .catch(
         (error: Error) =>
@@ -58,7 +59,7 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
     return () => {
       active = false;
     };
-  }, [isJefe]);
+  }, [user.rol]);
 
   const stock = metrics?.stock;
   const finances = metrics?.finances;
@@ -129,17 +130,19 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
         className={cx(styles, `kpi-grid ${isJefe ? '' : 'kpi-grid-single'}`)}
         aria-label="Indicadores principales"
       >
-        <KpiCard
-          label="Stock disponible"
-          helper={`${formatQuantity(stock?.total_en_transito)} qq en tránsito`}
-          value={formatQuantity(stock?.stock_total)}
-          unit="qq"
-          icon={Boxes}
-          iconTone="kraft"
-          trend="Inventario derivado"
-          trendIcon={PackageCheck}
-          loading={loading}
-        />
+        {!isConductor && (
+          <KpiCard
+            label="Stock disponible"
+            helper={`${formatQuantity(stock?.total_en_transito)} qq en tránsito`}
+            value={formatQuantity(stock?.stock_total)}
+            unit="qq"
+            icon={Boxes}
+            iconTone="kraft"
+            trend="Inventario derivado"
+            trendIcon={PackageCheck}
+            loading={loading}
+          />
+        )}
         {isJefe && (
           <KpiCard
             label="Cuentas por pagar"
@@ -166,7 +169,7 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
             onClick={() => onNavigate('finanzas')}
           />
         )}
-        {!isJefe && (
+        {!isJefe && !isConductor && (
           <KpiCard
             label="Grano en tránsito"
             helper="Recepciones asignadas a viajes abiertos"
@@ -179,10 +182,25 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
             loading={loading}
           />
         )}
+        {isConductor && (
+          <KpiCard
+            label="Viajes asignados"
+            helper="Consulta tu carga y registra el peso en destino"
+            value="Ruta"
+            icon={Truck}
+            iconTone="blue"
+            trend="Ir a viajes"
+            trendIcon={ArrowRight}
+            loading={false}
+            onClick={() => onNavigate('viajes')}
+          />
+        )}
       </section>
 
       <div className={styles['dashboard-lower-grid']}>
-        <ActivityPanel onNavigate={() => onNavigate('acopio')} />
+        <ActivityPanel
+          onNavigate={() => onNavigate(isConductor ? 'viajes' : 'acopio')}
+        />
         <QuickActions
           role={user.rol}
           onNavigate={onNavigate}

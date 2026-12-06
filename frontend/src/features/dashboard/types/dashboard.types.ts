@@ -29,6 +29,6 @@ export interface FinanceSummary {
 }
 
 export interface DashboardMetrics {
-  stock: InventorySummary;
+  stock: InventorySummary | null;
   finances: FinanceSummary | null;
 }

@@ -295,6 +295,12 @@ export function ViajesPage({ user }: { user: User }) {
                 ? 'De la finca al destino'
                 : 'Ingresa el número de tu viaje'}
             </h2>
+            {!loading && !canCreate && (
+              <p role="status">
+                No tienes viajes asignados o consultados todavía. Pide al Jefe
+                el número de viaje para consultar tu carga.
+              </p>
+            )}
             <div className={styles['guide-step']}>
               <span>01</span>
               <div>
