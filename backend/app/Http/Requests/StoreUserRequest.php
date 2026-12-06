@@ -22,7 +22,8 @@ class StoreUserRequest extends FormRequest
             'name' => ['required', ...ValidationRules::personName()],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'max:255'],
-            'rol' => ['required', Rule::in(['Jefe', 'Recolector', 'Conductor', 'Admin'])],
+            // Admin can only provision operational roles; Jefe is provisioned on tenant bootstrap.
+            'rol' => ['required', Rule::in(['Recolector', 'Conductor'])],
         ];
     }
 
