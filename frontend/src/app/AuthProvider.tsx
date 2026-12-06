@@ -13,6 +13,7 @@ import {
   currentUserRequest,
   loginRequest,
   logoutRequest,
+  refreshSessionRequest,
 } from '../features/auth/services/authApi';
 
 interface AuthContextValue {
@@ -28,7 +29,13 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 function readSession(): PersistedSession | null {
   try {
     const saved = sessionStorage.getItem(SESSION_KEY);
-    return saved ? (JSON.parse(saved) as PersistedSession) : null;
+    if (!saved) return null;
+    const parsed = JSON.parse(saved) as PersistedSession;
+    if (parsed.expires_at && Date.parse(parsed.expires_at) <= Date.now()) {
+      sessionStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    return parsed;
   } catch {
     sessionStorage.removeItem(SESSION_KEY);
     return null;
@@ -65,13 +72,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     let active = true;
-    currentUserRequest()
-      .then((user) => {
-        if (!active) return;
-        const refreshed = {
+    const expiresAtMs = session.expires_at ? Date.parse(session.expires_at) : 0;
+    const shouldRotate =
+      expiresAtMs > 0 && expiresAtMs - Date.now() < 15 * 60 * 1000;
+
+    const verify = shouldRotate
+      ? refreshSessionRequest().then((res) => ({
+          token: res.token,
+          expires_at: res.expires_at,
+          user: res.user,
+        }))
+      : currentUserRequest().then((user) => ({
           ...session,
           user: { ...user, tenant: user.tenant || session.user.tenant },
-        };
+        }));
+
+    verify
+      .then((refreshed) => {
+        if (!active) return;
         persist(refreshed);
         setSession(refreshed);
       })
@@ -84,7 +102,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const response = await loginRequest(email, password);
-    const nextSession = { token: response.token, user: response.user };
+    const nextSession: PersistedSession = {
+      token: response.token,
+      expires_at: response.expires_at,
+      user: response.user,
+    };
     persist(nextSession);
     setSession(nextSession);
     return response.user;

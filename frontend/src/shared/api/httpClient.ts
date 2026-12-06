@@ -23,8 +23,15 @@ export class HttpError extends Error {
 
 function sessionToken(): string | null {
   try {
-    const session = sessionStorage.getItem(SESSION_KEY);
-    return session ? (JSON.parse(session).token ?? null) : null;
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const session = JSON.parse(raw) as { token?: string; expires_at?: string };
+    if (session.expires_at && Date.parse(session.expires_at) <= Date.now()) {
+      sessionStorage.removeItem(SESSION_KEY);
+      window.dispatchEvent(new CustomEvent('maiz:unauthorized'));
+      return null;
+    }
+    return session.token ?? null;
   } catch {
     sessionStorage.removeItem(SESSION_KEY);
     return null;

@@ -22,6 +22,7 @@ export interface User {
 
 export interface PersistedSession {
   token: string;
+  expires_at?: string;
   user: User;
 }
 

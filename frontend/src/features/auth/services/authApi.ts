@@ -13,6 +13,10 @@ export function currentUserRequest(): Promise<User> {
   return get<User>('/user');
 }
 
+export function refreshSessionRequest(): Promise<LoginResponse> {
+  return post<LoginResponse>('/auth/refresh', {});
+}
+
 export function logoutRequest(): Promise<{ message: string }> {
   return post<{ message: string }>('/logout', {});
 }

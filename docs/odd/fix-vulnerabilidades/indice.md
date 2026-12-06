@@ -64,12 +64,12 @@ Se considera mitigado el bloque P0 cuando:
 - [x] P1 — [01-global-scope-fail-open.md](multitenancy/01-global-scope-fail-open.md)
 - [x] P1 — [04-registro-publico-tenants-sin-controles.md](autenticacion-sesion/04-registro-publico-tenants-sin-controles.md)
 - [x] P1 — [03-ciclo-vida-usuarios-ausente.md](autenticacion-sesion/03-ciclo-vida-usuarios-ausente.md)
-- [ ] P1 — [05-token-en-sessionstorage-sin-csp.md](autenticacion-sesion/05-token-en-sessionstorage-sin-csp.md)
+- [x] P1 — [05-token-en-sessionstorage-sin-csp.md](autenticacion-sesion/05-token-en-sessionstorage-sin-csp.md)
 - [ ] P1 — [06-auditoria-de-seguridad-ausente.md](autenticacion-sesion/06-auditoria-de-seguridad-ausente.md)
 
 ## Siguiente paso
 
-1. Tomar [`autenticacion-sesion/05-token-en-sessionstorage-sin-csp.md`](autenticacion-sesion/05-token-en-sessionstorage-sin-csp.md).
-2. Revisar cabeceras de seguridad/CSP y endurecimiento de manejo de sesión en frontend/backend.
-3. Implementar y verificar con build/pruebas.
-4. Registrar evidencia de verificación y marcar el octavo ítem como completado en este checklist antes de pasar al último.
+1. Tomar [`autenticacion-sesion/06-auditoria-de-seguridad-ausente.md`](autenticacion-sesion/06-auditoria-de-seguridad-ausente.md) (último ítem del plan).
+2. Centralizar un canal/tabla o servicio de auditoría de seguridad para eventos críticos (login fallido/bloqueado, rotación/revocación, cambios de rol/estado, altas de tenant).
+3. Implementar pruebas de integración que verifiquen el registro de eventos de seguridad.
+4. Registrar evidencia de verificación y marcar el noveno ítem como completado en este checklist.
