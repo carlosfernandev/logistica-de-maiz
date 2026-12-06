@@ -48,6 +48,18 @@ class AuthController extends Controller
             ], Response::HTTP_UNAUTHORIZED);
         }
 
+        if ($user->activo === false) {
+            Log::warning('auth.login.inactive', [
+                'user_id' => $user->id,
+                'tenant_id' => $user->tenant_id,
+                'ip' => $request->ip(),
+            ]);
+
+            return response()->json([
+                'message' => 'Tu cuenta está desactivada. Contacta al administrador.',
+            ], Response::HTTP_FORBIDDEN);
+        }
+
         if ($user->email_verified_at === null) {
             Log::warning('auth.login.unverified', [
                 'user_id' => $user->id,

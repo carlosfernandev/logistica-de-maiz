@@ -48,9 +48,9 @@ export const NAVIGATION: NavigationItem[] = [
     roles: ['Jefe', 'Admin'],
   },
   {
-    label: 'Conductores',
-    key: 'conductores',
-    path: '/conductores',
+    label: 'Administración',
+    key: 'administracion',
+    path: '/administracion',
     icon: UserRoundCog,
     roles: ['Admin'],
   },

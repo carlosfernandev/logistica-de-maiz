@@ -1,0 +1,63 @@
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface);
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 17px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.heading > svg {
+  color: var(--brand-primary);
+}
+
+.heading h2 {
+  margin: 0 0 5px;
+  font:
+    700 calc(14px + var(--desktop-text-increment, 0px)) Manrope,
+    sans-serif;
+}
+
+.heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 17px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
+  font-weight: 700;
+}
+
+.form input,
+.form select {
+  min-height: 45px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font-size: calc(13px + var(--desktop-text-increment, 0px));
+}
+
+.form small {
+  color: var(--text-secondary);
+  font-weight: 400;
+}

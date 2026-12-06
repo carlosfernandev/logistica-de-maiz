@@ -3,20 +3,36 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 class UserController extends Controller
 {
-    /** List tenant conductors for the trip assignment selector. */
+    /**
+     * List all users inside the caller's tenant.
+     */
+    public function index(): AnonymousResourceCollection
+    {
+        $users = User::query()
+            ->orderBy('name')
+            ->get();
+
+        return UserResource::collection($users);
+    }
+
+    /** List active tenant conductors for the trip assignment selector. */
     public function conductores(): JsonResponse
     {
         $conductores = User::query()
             ->where('rol', 'Conductor')
+            ->where('activo', true)
             ->orderBy('name')
             ->get(['id', 'name', 'rol']);
 
@@ -24,7 +40,7 @@ class UserController extends Controller
     }
 
     /**
-     * Create a user inside the caller's tenant.
+     * Create an operational user inside the caller's tenant.
      */
     public function store(StoreUserRequest $request): JsonResponse
     {
@@ -37,6 +53,7 @@ class UserController extends Controller
         abort_unless(in_array($data['rol'], ['Recolector', 'Conductor'], true), Response::HTTP_FORBIDDEN);
 
         $data['email_verified_at'] = now();
+        $data['activo'] = true;
 
         $user = User::create($data);
 
@@ -52,5 +69,81 @@ class UserController extends Controller
         return response()->json([
             'user' => new UserResource($user),
         ], Response::HTTP_CREATED);
+    }
+
+    /**
+     * Update an operational user's name, operational role, or active status.
+     */
+    public function update(UpdateUserRequest $request, int $user): JsonResponse
+    {
+        $target = User::query()->findOrFail($user);
+
+        if (! in_array($target->rol, ['Recolector', 'Conductor'], true)) {
+            return response()->json([
+                'message' => 'No tienes permiso para modificar cuentas de rol privilegiado.',
+            ], Response::HTTP_FORBIDDEN);
+        }
+
+        $data = $request->validated();
+        $previousRole = $target->rol;
+        $previousActive = (bool) $target->activo;
+
+        $revokedTokens = DB::transaction(function () use ($target, $data, $previousRole, $previousActive): int {
+            $target->update($data);
+
+            $deactivated = $previousActive && $target->activo === false;
+            $roleChanged = $previousRole !== $target->rol;
+
+            if ($deactivated || $roleChanged) {
+                return $target->tokens()->delete();
+            }
+
+            return 0;
+        });
+
+        Log::info('users.updated', [
+            'actor_user_id' => $request->user()->id,
+            'target_user_id' => $target->id,
+            'tenant_id' => $target->tenant_id,
+            'previous_rol' => $previousRole,
+            'new_rol' => $target->rol,
+            'previous_activo' => $previousActive,
+            'new_activo' => (bool) $target->activo,
+            'revoked_tokens' => $revokedTokens,
+            'ip' => $request->ip(),
+        ]);
+
+        return response()->json([
+            'user' => new UserResource($target->fresh()),
+        ]);
+    }
+
+    /**
+     * Revoke all active tokens for an operational user inside the caller's tenant.
+     */
+    public function revokeSessions(Request $request, int $user): JsonResponse
+    {
+        $target = User::query()->findOrFail($user);
+
+        if (! in_array($target->rol, ['Recolector', 'Conductor'], true)) {
+            return response()->json([
+                'message' => 'No tienes permiso para revocar sesiones de rol privilegiado.',
+            ], Response::HTTP_FORBIDDEN);
+        }
+
+        $revoked = $target->tokens()->delete();
+
+        Log::info('users.sessions_revoked', [
+            'actor_user_id' => $request->user()->id,
+            'target_user_id' => $target->id,
+            'tenant_id' => $target->tenant_id,
+            'revoked_tokens' => $revoked,
+            'ip' => $request->ip(),
+        ]);
+
+        return response()->json([
+            'message' => 'Sesiones del usuario revocadas.',
+            'revoked_tokens' => $revoked,
+        ]);
     }
 }

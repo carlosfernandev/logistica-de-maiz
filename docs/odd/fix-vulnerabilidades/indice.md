@@ -63,13 +63,13 @@ Se considera mitigado el bloque P0 cuando:
 - [x] P0 — [01-escalada-admin-a-jefe.md](autorizacion-privilegios/01-escalada-admin-a-jefe.md)
 - [x] P1 — [01-global-scope-fail-open.md](multitenancy/01-global-scope-fail-open.md)
 - [x] P1 — [04-registro-publico-tenants-sin-controles.md](autenticacion-sesion/04-registro-publico-tenants-sin-controles.md)
-- [ ] P1 — [03-ciclo-vida-usuarios-ausente.md](autenticacion-sesion/03-ciclo-vida-usuarios-ausente.md)
+- [x] P1 — [03-ciclo-vida-usuarios-ausente.md](autenticacion-sesion/03-ciclo-vida-usuarios-ausente.md)
 - [ ] P1 — [05-token-en-sessionstorage-sin-csp.md](autenticacion-sesion/05-token-en-sessionstorage-sin-csp.md)
 - [ ] P1 — [06-auditoria-de-seguridad-ausente.md](autenticacion-sesion/06-auditoria-de-seguridad-ausente.md)
 
 ## Siguiente paso
 
-1. Tomar [`autenticacion-sesion/03-ciclo-vida-usuarios-ausente.md`](autenticacion-sesion/03-ciclo-vida-usuarios-ausente.md).
-2. Implementar estado `activo`/inactivo, CRUD administrativo de usuarios operativos (listado, edición de rol operativo, desactivación/reactivación) con revocación de tokens y cambio/reset de contraseña, más la sección de administración en el sidebar del frontend.
-3. Implementar pruebas de integración para ciclo de vida, revocación y aislamiento entre tenants.
-4. Registrar evidencia de verificación y marcar el séptimo ítem como completado en este checklist antes de pasar al siguiente.
+1. Tomar [`autenticacion-sesion/05-token-en-sessionstorage-sin-csp.md`](autenticacion-sesion/05-token-en-sessionstorage-sin-csp.md).
+2. Revisar cabeceras de seguridad/CSP y endurecimiento de manejo de sesión en frontend/backend.
+3. Implementar y verificar con build/pruebas.
+4. Registrar evidencia de verificación y marcar el octavo ítem como completado en este checklist antes de pasar al último.

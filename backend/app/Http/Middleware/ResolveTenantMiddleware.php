@@ -25,6 +25,12 @@ class ResolveTenantMiddleware
             ], Response::HTTP_FORBIDDEN);
         }
 
+        if ($user->activo === false) {
+            return response()->json([
+                'message' => 'Tu cuenta está desactivada. Contacta al administrador.',
+            ], Response::HTTP_FORBIDDEN);
+        }
+
         return $this->context->run(
             (int) $user->tenant_id,
             fn (): Response => $next($request),

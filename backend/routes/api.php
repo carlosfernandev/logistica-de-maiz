@@ -8,6 +8,7 @@ use App\Http\Controllers\FinanzasController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\NodoController;
 use App\Http\Controllers\OrdenRecoleccionController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PedidoVentaController;
 use App\Http\Controllers\RecepcionController;
 use App\Http\Controllers\TenantController;
@@ -19,6 +20,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/auth/forgot-password', [PasswordController::class, 'forgot'])->middleware('throttle:login');
+Route::post('/auth/reset-password', [PasswordController::class, 'reset'])->middleware('throttle:login');
 Route::post('/tenants', [TenantController::class, 'store'])->middleware('throttle:tenant-signup');
 Route::get('/tenants/verify-email/{user}/{hash}', [TenantController::class, 'verifyEmail'])
     ->middleware(['signed', 'throttle:tenant-signup'])
@@ -27,11 +30,16 @@ Route::get('/tenants/verify-email/{user}/{hash}', [TenantController::class, 'ver
 Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::get('/user', fn (Request $request) => new UserResource($request->user()));
     Route::post('/auth/refresh', [AuthController::class, 'refresh']);
+    Route::put('/auth/password', [PasswordController::class, 'change']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/logout-all', [AuthController::class, 'logoutAll']);
 
-    Route::post('/users', [UserController::class, 'store'])
-        ->middleware('role:Admin');
+    Route::middleware('role:Admin')->group(function (): void {
+        Route::get('/users', [UserController::class, 'index']);
+        Route::post('/users', [UserController::class, 'store']);
+        Route::patch('/users/{user}', [UserController::class, 'update']);
+        Route::post('/users/{user}/revoke-sessions', [UserController::class, 'revokeSessions']);
+    });
     Route::get('/conductores', [UserController::class, 'conductores'])
         ->middleware('role:Jefe,Admin');
 

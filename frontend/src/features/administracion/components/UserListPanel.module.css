@@ -1,0 +1,131 @@
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface);
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 17px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.heading > svg {
+  color: var(--brand-primary);
+}
+
+.heading h2 {
+  margin: 0 0 5px;
+  font:
+    700 calc(14px + var(--desktop-text-increment, 0px)) Manrope,
+    sans-serif;
+}
+
+.heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 17px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 12%, var(--bg-surface));
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.meta small {
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions select,
+.actionButton {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: calc(12px + var(--desktop-text-increment, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.badgeActive,
+.badgeInactive,
+.protectedTag {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: calc(11px + var(--desktop-text-increment, 0px));
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeActive {
+  color: var(--status-success);
+  background: color-mix(in srgb, var(--status-success) 12%, var(--bg-surface));
+}
+
+.badgeInactive {
+  color: var(--status-danger);
+  background: color-mix(in srgb, var(--status-danger) 12%, var(--bg-surface));
+}
+
+.protectedTag {
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+}
+
+.empty {
+  padding: 17px;
+  color: var(--text-secondary);
+}

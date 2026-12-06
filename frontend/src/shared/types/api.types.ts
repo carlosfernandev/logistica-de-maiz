@@ -16,6 +16,7 @@ export interface User {
   name: string;
   email: string;
   rol: UserRole;
+  activo?: boolean;
   tenant?: Tenant | null;
 }
 
