@@ -34,18 +34,39 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
 
     Route::get('/territorios', [TerritorioController::class, 'index']);
 
-    Route::apiResource('nodos', NodoController::class);
-    Route::apiResource('finqueros', FinqueroController::class);
-    Route::apiResource('compradores', CompradorController::class)
-        ->parameters(['compradores' => 'comprador']);
+    Route::middleware('role:Jefe,Admin,Recolector')->group(function (): void {
+        Route::apiResource('nodos', NodoController::class)->only(['index', 'show']);
+        Route::apiResource('finqueros', FinqueroController::class)->only(['index', 'show']);
+        Route::apiResource('compradores', CompradorController::class)
+            ->parameters(['compradores' => 'comprador'])
+            ->only(['index', 'show']);
+    });
+
+    Route::middleware('role:Jefe,Admin')->group(function (): void {
+        Route::apiResource('nodos', NodoController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('finqueros', FinqueroController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('compradores', CompradorController::class)
+            ->parameters(['compradores' => 'comprador'])
+            ->only(['store', 'update', 'destroy']);
+        Route::apiResource('camiones', CamionController::class)
+            ->parameters(['camiones' => 'camion'])
+            ->only(['store', 'update', 'destroy']);
+    });
+
+    Route::apiResource('camiones', CamionController::class)
+        ->parameters(['camiones' => 'camion'])
+        ->only(['index', 'show'])
+        ->middleware('role:Jefe,Admin,Recolector,Conductor');
 
     Route::put('/tenant/precios', [TenantController::class, 'updatePrecios'])
         ->middleware('role:Jefe');
 
-    Route::get('/ordenes', [OrdenRecoleccionController::class, 'index']);
+    Route::middleware('role:Jefe,Recolector')->group(function (): void {
+        Route::get('/ordenes', [OrdenRecoleccionController::class, 'index']);
+        Route::get('/ordenes/{orden}', [OrdenRecoleccionController::class, 'show']);
+    });
     Route::post('/ordenes', [OrdenRecoleccionController::class, 'store'])
         ->middleware('role:Jefe');
-    Route::get('/ordenes/{orden}', [OrdenRecoleccionController::class, 'show']);
     Route::put('/ordenes/{orden}/cancelar', [OrdenRecoleccionController::class, 'cancelar'])
         ->middleware('role:Jefe');
 
@@ -54,16 +75,19 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::put('/recepciones/{recepcion}/precio', [RecepcionController::class, 'precio'])
         ->middleware('can:confirm-price');
 
-    Route::apiResource('camiones', CamionController::class)
-        ->parameters(['camiones' => 'camion']);
-    Route::post('/viajes', [ViajeController::class, 'store']);
-    Route::get('/viajes/{viaje}', [ViajeController::class, 'show']);
-    Route::put('/viajes/{viaje}/cerrar', [ViajeController::class, 'cerrar']);
+    Route::post('/viajes', [ViajeController::class, 'store'])
+        ->middleware('role:Jefe');
+    Route::get('/viajes/{viaje}', [ViajeController::class, 'show'])
+        ->middleware('role:Jefe,Admin,Conductor');
+    Route::put('/viajes/{viaje}/cerrar', [ViajeController::class, 'cerrar'])
+        ->middleware('role:Jefe,Conductor');
 
-    Route::get('/pedidos', [PedidoVentaController::class, 'index']);
+    Route::middleware('role:Jefe,Admin')->group(function (): void {
+        Route::get('/pedidos', [PedidoVentaController::class, 'index']);
+        Route::get('/pedidos/{pedido}', [PedidoVentaController::class, 'show']);
+        Route::get('/pedidos/{pedido}/comprobante', [PedidoVentaController::class, 'comprobante']);
+    });
     Route::post('/pedidos', [PedidoVentaController::class, 'store'])->middleware('role:Jefe');
-    Route::get('/pedidos/{pedido}', [PedidoVentaController::class, 'show']);
-    Route::get('/pedidos/{pedido}/comprobante', [PedidoVentaController::class, 'comprobante']);
     Route::put('/pedidos/{pedido}/estado', [PedidoVentaController::class, 'cambiarEstado'])->middleware('role:Jefe');
     Route::patch('/pedidos/{pedido}/factura', [PedidoVentaController::class, 'factura'])->middleware('role:Jefe');
 
@@ -73,6 +97,8 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
         Route::post('/movimientos/{movimiento}/reversar', [FinanzasController::class, 'reversar']);
     });
 
-    Route::get('/inventario', [InventarioController::class, 'index']);
-    Route::post('/inventario/ajustes', [InventarioController::class, 'ajuste']);
+    Route::get('/inventario', [InventarioController::class, 'index'])
+        ->middleware('role:Jefe,Admin,Recolector');
+    Route::post('/inventario/ajustes', [InventarioController::class, 'ajuste'])
+        ->middleware('role:Jefe');
 });
