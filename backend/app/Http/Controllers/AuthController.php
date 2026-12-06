@@ -5,13 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\LoginRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Support\SecurityAudit;
 use App\Support\TenantContext;
 use App\Support\TokenPolicy;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -30,7 +30,7 @@ class AuthController extends Controller
         $email = mb_strtolower(trim($data['email']));
         $keys = $this->loginThrottleKeys($email, $request->ip());
 
-        if ($blocked = $this->blockedLoginResponse($keys, $email, $request->ip())) {
+        if ($blocked = $this->blockedLoginResponse($keys, $email, $request)) {
             return $blocked;
         }
 
@@ -41,7 +41,7 @@ class AuthController extends Controller
         );
 
         if ($user === null || ! Hash::check($data['password'], $user->password)) {
-            $this->recordFailedLogin($keys, $email, $request->ip(), $user !== null);
+            $this->recordFailedLogin($keys, $email, $request, $user);
 
             return response()->json([
                 'message' => 'Credenciales inválidas.',
@@ -49,11 +49,7 @@ class AuthController extends Controller
         }
 
         if ($user->activo === false) {
-            Log::warning('auth.login.inactive', [
-                'user_id' => $user->id,
-                'tenant_id' => $user->tenant_id,
-                'ip' => $request->ip(),
-            ]);
+            SecurityAudit::record('auth.login.inactive', 'denied', [], $user->tenant_id, $user->id, $request, 'warning');
 
             return response()->json([
                 'message' => 'Tu cuenta está desactivada. Contacta al administrador.',
@@ -61,11 +57,7 @@ class AuthController extends Controller
         }
 
         if ($user->email_verified_at === null) {
-            Log::warning('auth.login.unverified', [
-                'user_id' => $user->id,
-                'tenant_id' => $user->tenant_id,
-                'ip' => $request->ip(),
-            ]);
+            SecurityAudit::record('auth.login.unverified', 'denied', [], $user->tenant_id, $user->id, $request, 'warning');
 
             return response()->json([
                 'message' => 'Debes verificar tu correo electrónico antes de iniciar sesión.',
@@ -74,11 +66,7 @@ class AuthController extends Controller
 
         $this->clearLoginAttempts($keys);
 
-        Log::info('auth.login.succeeded', [
-            'user_id' => $user->id,
-            'tenant_id' => $user->tenant_id,
-            'ip' => $request->ip(),
-        ]);
+        SecurityAudit::record('auth.login.succeeded', 'success', [], $user->tenant_id, $user->id, $request);
 
         $issued = TokenPolicy::issueApiToken($user);
 
@@ -106,7 +94,7 @@ class AuthController extends Controller
     /**
      * @param  list<string>  $keys
      */
-    private function blockedLoginResponse(array $keys, string $email, ?string $ip): ?JsonResponse
+    private function blockedLoginResponse(array $keys, string $email, Request $request): ?JsonResponse
     {
         foreach ($keys as $key) {
             if (! RateLimiter::tooManyAttempts($key, self::MAX_LOGIN_ATTEMPTS)) {
@@ -115,11 +103,15 @@ class AuthController extends Controller
 
             $seconds = max(1, RateLimiter::availableIn($key));
 
-            Log::warning('auth.login.blocked', [
-                'email_hash' => sha1($email),
-                'ip' => $ip,
-                'retry_after_seconds' => $seconds,
-            ]);
+            SecurityAudit::record(
+                'auth.login.blocked',
+                'blocked',
+                ['email_hash' => sha1($email), 'retry_after_seconds' => $seconds],
+                null,
+                null,
+                $request,
+                'alert',
+            );
 
             return response()->json([
                 'message' => 'Se recibieron demasiadas solicitudes. Inténtalo más tarde.',
@@ -134,17 +126,21 @@ class AuthController extends Controller
     /**
      * @param  list<string>  $keys
      */
-    private function recordFailedLogin(array $keys, string $email, ?string $ip, bool $userFound): void
+    private function recordFailedLogin(array $keys, string $email, Request $request, ?User $user): void
     {
         foreach ($keys as $key) {
             RateLimiter::hit($key, self::LOCKOUT_SECONDS);
         }
 
-        Log::warning('auth.login.failed', [
-            'email_hash' => sha1($email),
-            'ip' => $ip,
-            'user_found' => $userFound,
-        ]);
+        SecurityAudit::record(
+            'auth.login.failed',
+            'failure',
+            ['email_hash' => sha1($email), 'user_found' => $user !== null],
+            $user?->tenant_id,
+            $user?->id,
+            $request,
+            'warning',
+        );
     }
 
     /**
@@ -171,12 +167,14 @@ class AuthController extends Controller
             return TokenPolicy::issueApiToken($user);
         });
 
-        Log::info('auth.token.rotated', [
-            'user_id' => $user->id,
-            'tenant_id' => $user->tenant_id,
-            'old_token_id' => $currentToken->id,
-            'ip' => $request->ip(),
-        ]);
+        SecurityAudit::record(
+            'auth.token.rotated',
+            'success',
+            ['old_token_id' => $currentToken->id],
+            $user->tenant_id,
+            $user->id,
+            $request,
+        );
 
         return response()->json([
             'token' => $issued['token'],
@@ -206,12 +204,15 @@ class AuthController extends Controller
         $user = $request->user();
         $revokedCount = $user->tokens()->delete();
 
-        Log::info('auth.logout_all', [
-            'user_id' => $user->id,
-            'tenant_id' => $user->tenant_id,
-            'revoked_tokens' => $revokedCount,
-            'ip' => $request->ip(),
-        ]);
+        SecurityAudit::record(
+            'auth.logout_all',
+            'success',
+            ['revoked_tokens' => $revokedCount],
+            $user->tenant_id,
+            $user->id,
+            $request,
+            $revokedCount > 1 ? 'warning' : 'info',
+        );
 
         return response()->json([
             'message' => 'Todas las sesiones fueron cerradas.',

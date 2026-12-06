@@ -4,6 +4,7 @@ use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\ForceJsonResponse;
 use App\Http\Middleware\ResolveTenantMiddleware;
 use App\Http\Middleware\SecurityHeadersMiddleware;
+use App\Support\SecurityAudit;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -56,6 +57,16 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             if ($exception instanceof AuthorizationException) {
+                SecurityAudit::record(
+                    'authz.denied',
+                    'denied',
+                    ['path' => $request->path(), 'method' => $request->method()],
+                    $request->user()?->tenant_id,
+                    $request->user()?->id,
+                    $request,
+                    'warning',
+                );
+
                 return response()->json(['message' => 'No tienes permiso para realizar esta acción.'], 403);
             }
 
@@ -89,6 +100,18 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->json([
                     'message' => 'No fue posible completar la solicitud. Inténtalo nuevamente más tarde.',
                 ], 500);
+            }
+
+            if ($status === 403) {
+                SecurityAudit::record(
+                    'authz.denied',
+                    'denied',
+                    ['path' => $request->path(), 'method' => $request->method()],
+                    $request->user()?->tenant_id,
+                    $request->user()?->id,
+                    $request,
+                    'warning',
+                );
             }
 
             $message = match ($status) {

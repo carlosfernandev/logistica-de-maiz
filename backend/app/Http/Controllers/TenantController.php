@@ -9,10 +9,10 @@ use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Notifications\VerifyTenantEmailNotification;
 use App\Services\TenantRegistrationService;
+use App\Support\SecurityAudit;
 use App\Support\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\URL;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -33,12 +33,14 @@ class TenantController extends Controller
 
         $jefe->notify(new VerifyTenantEmailNotification($verificationUrl));
 
-        Log::info('tenants.registered', [
-            'tenant_id' => $tenant->id,
-            'jefe_user_id' => $jefe->id,
-            'ip' => $request->ip(),
-            'user_agent' => $request->userAgent(),
-        ]);
+        SecurityAudit::record(
+            'tenants.registered',
+            'success',
+            ['tenant_id' => $tenant->id],
+            $tenant->id,
+            $jefe->id,
+            $request,
+        );
 
         return response()->json([
             'message' => 'Asociación registrada. Verifica tu correo electrónico para activar el acceso.',
@@ -66,11 +68,14 @@ class TenantController extends Controller
         if ($account->email_verified_at === null) {
             $account->forceFill(['email_verified_at' => now()])->save();
 
-            Log::info('tenants.email_verified', [
-                'user_id' => $account->id,
-                'tenant_id' => $account->tenant_id,
-                'ip' => $request->ip(),
-            ]);
+            SecurityAudit::record(
+                'tenants.email_verified',
+                'success',
+                [],
+                $account->tenant_id,
+                $account->id,
+                $request,
+            );
         }
 
         return response()->json([
@@ -84,8 +89,21 @@ class TenantController extends Controller
     public function updatePrecios(UpdateTenantPricesRequest $request): TenantResource
     {
         $tenant = $request->user()->tenant;
+        $previous = $tenant->only(['precio_base', 'precio_piso', 'precio_techo']);
 
         $tenant->update($request->validated());
+
+        SecurityAudit::record(
+            'tenants.prices_updated',
+            'success',
+            [
+                'previous' => $previous,
+                'new' => $tenant->only(['precio_base', 'precio_piso', 'precio_techo']),
+            ],
+            $tenant->id,
+            $request->user()->id,
+            $request,
+        );
 
         return new TenantResource($tenant);
     }

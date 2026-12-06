@@ -6,11 +6,11 @@ use App\Http\Requests\ChangePasswordRequest;
 use App\Http\Requests\ForgotPasswordRequest;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Models\User;
+use App\Support\SecurityAudit;
 use App\Support\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
@@ -34,12 +34,15 @@ class PasswordController extends Controller
             return $user->tokens()->delete();
         });
 
-        Log::info('auth.password_changed', [
-            'user_id' => $user->id,
-            'tenant_id' => $user->tenant_id,
-            'revoked_tokens' => $revoked,
-            'ip' => $request->ip(),
-        ]);
+        SecurityAudit::record(
+            'auth.password_changed',
+            'success',
+            ['revoked_tokens' => $revoked],
+            $user->tenant_id,
+            $user->id,
+            $request,
+            'warning',
+        );
 
         return response()->json([
             'message' => 'Contraseña actualizada. Debes iniciar sesión nuevamente.',
@@ -60,11 +63,14 @@ class PasswordController extends Controller
         if ($user !== null && $user->activo) {
             Password::broker()->createToken($user);
 
-            Log::info('auth.password_reset_requested', [
-                'user_id' => $user->id,
-                'tenant_id' => $user->tenant_id,
-                'ip' => $request->ip(),
-            ]);
+            SecurityAudit::record(
+                'auth.password_reset_requested',
+                'success',
+                [],
+                $user->tenant_id,
+                $user->id,
+                $request,
+            );
         }
 
         return response()->json([
@@ -96,12 +102,15 @@ class PasswordController extends Controller
                         return $user->tokens()->delete();
                     });
 
-                    Log::info('auth.password_reset', [
-                        'user_id' => $user->id,
-                        'tenant_id' => $user->tenant_id,
-                        'revoked_tokens' => $revoked,
-                        'ip' => $request->ip(),
-                    ]);
+                    SecurityAudit::record(
+                        'auth.password_reset',
+                        'success',
+                        ['revoked_tokens' => $revoked],
+                        $user->tenant_id,
+                        $user->id,
+                        $request,
+                        'warning',
+                    );
                 },
             ),
         );

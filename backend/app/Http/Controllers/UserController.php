@@ -6,11 +6,11 @@ use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Support\SecurityAudit;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 class UserController extends Controller
@@ -57,14 +57,14 @@ class UserController extends Controller
 
         $user = User::create($data);
 
-        Log::info('users.created', [
-            'actor_user_id' => $request->user()->id,
-            'actor_rol' => $request->user()->rol,
-            'created_user_id' => $user->id,
-            'created_rol' => $user->rol,
-            'tenant_id' => $user->tenant_id,
-            'ip' => $request->ip(),
-        ]);
+        SecurityAudit::record(
+            'users.created',
+            'success',
+            ['created_user_id' => $user->id, 'created_rol' => $user->rol],
+            $user->tenant_id,
+            $request->user()->id,
+            $request,
+        );
 
         return response()->json([
             'user' => new UserResource($user),
@@ -101,17 +101,22 @@ class UserController extends Controller
             return 0;
         });
 
-        Log::info('users.updated', [
-            'actor_user_id' => $request->user()->id,
-            'target_user_id' => $target->id,
-            'tenant_id' => $target->tenant_id,
-            'previous_rol' => $previousRole,
-            'new_rol' => $target->rol,
-            'previous_activo' => $previousActive,
-            'new_activo' => (bool) $target->activo,
-            'revoked_tokens' => $revokedTokens,
-            'ip' => $request->ip(),
-        ]);
+        SecurityAudit::record(
+            'users.updated',
+            'success',
+            [
+                'target_user_id' => $target->id,
+                'previous_rol' => $previousRole,
+                'new_rol' => $target->rol,
+                'previous_activo' => $previousActive,
+                'new_activo' => (bool) $target->activo,
+                'revoked_tokens' => $revokedTokens,
+            ],
+            $target->tenant_id,
+            $request->user()->id,
+            $request,
+            $previousRole !== $target->rol || ($previousActive && $target->activo === false) ? 'warning' : 'info',
+        );
 
         return response()->json([
             'user' => new UserResource($target->fresh()),
@@ -133,13 +138,15 @@ class UserController extends Controller
 
         $revoked = $target->tokens()->delete();
 
-        Log::info('users.sessions_revoked', [
-            'actor_user_id' => $request->user()->id,
-            'target_user_id' => $target->id,
-            'tenant_id' => $target->tenant_id,
-            'revoked_tokens' => $revoked,
-            'ip' => $request->ip(),
-        ]);
+        SecurityAudit::record(
+            'users.sessions_revoked',
+            'success',
+            ['target_user_id' => $target->id, 'revoked_tokens' => $revoked],
+            $target->tenant_id,
+            $request->user()->id,
+            $request,
+            'warning',
+        );
 
         return response()->json([
             'message' => 'Sesiones del usuario revocadas.',
