@@ -20,28 +20,42 @@ export interface NavigationItem {
 
 export const NAVIGATION: NavigationItem[] = [
   {
-    label: 'Resumen',
+    label: 'Panel de Control',
     key: 'dashboard',
     path: '/dashboard',
     icon: LayoutDashboard,
     roles: ['Jefe', 'Admin', 'Recolector', 'Conductor'],
   },
   {
-    label: 'Acopio',
+    label: 'Abastecimiento',
     key: 'acopio',
     path: '/acopio',
     icon: Wheat,
     roles: ['Jefe', 'Recolector'],
   },
   {
-    label: 'Viajes',
+    label: 'Logística y Acopio',
     key: 'viajes',
     path: '/viajes',
     icon: Truck,
     roles: ['Jefe', 'Admin', 'Conductor'],
   },
   {
-    label: 'Catálogos',
+    label: 'Ventas y Entregas',
+    key: 'pedidos',
+    path: '/pedidos',
+    icon: ClipboardList,
+    roles: ['Jefe', 'Admin'],
+  },
+  {
+    label: 'Caja y Saldos',
+    key: 'finanzas',
+    path: '/finanzas',
+    icon: Coins,
+    roles: ['Jefe'],
+  },
+  {
+    label: 'Configuración',
     key: 'catalogos',
     path: '/catalogos',
     icon: MapPinned,
@@ -53,20 +67,6 @@ export const NAVIGATION: NavigationItem[] = [
     path: '/administracion',
     icon: UserRoundCog,
     roles: ['Admin'],
-  },
-  {
-    label: 'Pedidos',
-    key: 'pedidos',
-    path: '/pedidos',
-    icon: ClipboardList,
-    roles: ['Jefe', 'Admin'],
-  },
-  {
-    label: 'Finanzas',
-    key: 'finanzas',
-    path: '/finanzas',
-    icon: Coins,
-    roles: ['Jefe'],
   },
 ];
 

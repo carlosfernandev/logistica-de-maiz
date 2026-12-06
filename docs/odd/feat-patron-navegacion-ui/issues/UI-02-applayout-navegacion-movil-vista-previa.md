@@ -2,7 +2,7 @@
 
 ## Metadatos
 
-- **Estado:** Abierto
+- **Estado:** Completado
 - **Área:** Frontend / Navegación y Layout (`shared/`)
 - **Depende de:** `UI-01`
 - **Fuentes:** `01-indicaciones.md` (§2), `02-comportamiento-visual-movil.md` (§1–§3)

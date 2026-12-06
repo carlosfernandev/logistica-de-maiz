@@ -23,12 +23,12 @@ Este índice ordena los issues derivados de [`01-indicaciones.md`](01-indicacion
 ## Checklist de ejecución
 
 - [x] `UI-01` — [UI-01-documentar-patron-navegacion-ui.md](issues/UI-01-documentar-patron-navegacion-ui.md)
-- [ ] `UI-02` — [UI-02-applayout-navegacion-movil-vista-previa.md](issues/UI-02-applayout-navegacion-movil-vista-previa.md)
+- [x] `UI-02` — [UI-02-applayout-navegacion-movil-vista-previa.md](issues/UI-02-applayout-navegacion-movil-vista-previa.md)
 - [ ] `UI-03` — [UI-03-dashboard-centro-comando-accionable.md](issues/UI-03-dashboard-centro-comando-accionable.md)
 - [ ] `UI-04` — [UI-04-banner-siguiente-paso-wf05.md](issues/UI-04-banner-siguiente-paso-wf05.md)
 
 ## Siguiente paso
 
-1. Tomar [`issues/UI-02-applayout-navegacion-movil-vista-previa.md`](issues/UI-02-applayout-navegacion-movil-vista-previa.md).
-2. Refactorizar `navigation.ts`, `AppLayout`, `TopBar`, `RolePreviewSwitch` y `App.tsx` con CSS modular `< 120` líneas.
-3. Verificar con `npm run format && npm run lint && npm run typecheck && npm run build` y marcar `UI-02` como completado.
+1. Tomar [`issues/UI-03-dashboard-centro-comando-accionable.md`](issues/UI-03-dashboard-centro-comando-accionable.md).
+2. Agregar `ActionableInbox` en `DashboardPage.tsx` consumiendo endpoints existentes según `effectiveRole`.
+3. Verificar con `npm run format && npm run lint && npm run typecheck && npm run build` y marcar `UI-03` como completado.
