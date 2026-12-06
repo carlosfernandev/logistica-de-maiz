@@ -64,7 +64,10 @@ class BE09ComprobantesTest extends TestCase
         $this->assertDatabaseCount('jobs', 1);
         Artisan::call('queue:work', ['connection' => 'database', '--once' => true, '--tries' => 1]);
 
-        $pedido = PedidoVenta::findOrFail($pedidoId);
+        $pedido = app(\App\Support\TenantContext::class)->run(
+            $tenant->id,
+            fn () => PedidoVenta::findOrFail($pedidoId),
+        );
         $this->assertNotNull($pedido->comprobante_path);
         Storage::disk('comprobantes')->assertExists($pedido->comprobante_path);
         $this->assertStringStartsWith('%PDF-', Storage::disk('comprobantes')->get($pedido->comprobante_path));
@@ -105,8 +108,10 @@ class BE09ComprobantesTest extends TestCase
             'cantidad_recibida' => '20.00',
         ])->assertOk();
 
-        $pedido = PedidoVenta::findOrFail($pedidoId);
-        $cuenta = $pedido->cuentaPorCobrar;
+        $cuenta = app(\App\Support\TenantContext::class)->run(
+            $tenant->id,
+            fn () => PedidoVenta::findOrFail($pedidoId)->cuentaPorCobrar,
+        );
         $movimientoId = $this->as($token)->postJson('/api/finanzas/movimientos', [
             'cuenta_id' => $cuenta->id,
             'monto' => '100.00',

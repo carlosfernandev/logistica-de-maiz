@@ -115,8 +115,10 @@ class BE08FinanzasTest extends TestCase
             'metodo' => 'efectivo',
         ])->assertForbidden();
 
-        $this->assertSame('500.00', $cuenta->fresh()->saldo_pendiente);
-        $this->assertSame(0, MovimientoFinanciero::count());
+        app(\App\Support\TenantContext::class)->run($tenant->id, function () use ($cuenta): void {
+            $this->assertSame('500.00', $cuenta->fresh()->saldo_pendiente);
+            $this->assertSame(0, MovimientoFinanciero::count());
+        });
     }
 
     public function test_reversal_requires_reason_restores_balance_and_cannot_be_repeated_or_deleted(): void
@@ -148,7 +150,10 @@ class BE08FinanzasTest extends TestCase
             ->assertStatus(422)->assertJsonValidationErrors('movimiento_id');
 
         try {
-            MovimientoFinanciero::findOrFail($reversaId)->delete();
+            app(\App\Support\TenantContext::class)->run(
+                $tenant->id,
+                fn () => MovimientoFinanciero::findOrFail($reversaId)->delete(),
+            );
             $this->fail('Se esperaba que el modelo impidiera eliminar el movimiento financiero.');
         } catch (AuthorizationException) {
             $this->assertDatabaseHas('movimientos_financieros', ['id' => $reversaId]);

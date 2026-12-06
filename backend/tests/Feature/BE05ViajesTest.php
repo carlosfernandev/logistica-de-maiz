@@ -284,8 +284,10 @@ class BE05ViajesTest extends TestCase
             ->putJson('/api/viajes/'.$viajeId.'/cerrar', ['peso_entregado' => 50])
             ->assertNotFound();
 
-        $this->assertSame(1, Viaje::count());
-        $this->assertSame(1, Camion::count());
+        app(\App\Support\TenantContext::class)->withoutTenantScope(function (): void {
+            $this->assertSame(1, Viaje::count());
+            $this->assertSame(1, Camion::count());
+        });
     }
 
     public function test_close_requires_at_least_one_reception(): void

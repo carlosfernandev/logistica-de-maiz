@@ -10,7 +10,8 @@ description: Convenciones para implementar endpoints, migraciones, modelos y pru
    - Excepción: `territorios` es catálogo compartido sin `tenant_id`.
    - Usar tipos decimales exactos para pesos y dinero (`decimal('qq', 10, 2)`, `decimal('monto', 12, 2)`).
 2. **Modelos y Multitenancy:**
-   - Aplicar el trait `BelongsToTenant` a todos los modelos operativos.
+   - Aplicar el trait `BelongsToTenant` a todos los modelos operativos (`fail-closed`: lanza `MissingTenantContextException` si no hay `TenantContext` activo).
+   - En jobs, comandos o servicios fuera de HTTP usar `TenantContext::run($tenantId, ...)`; para flujos globales autorizados (p. ej. login) usar `TenantContext::withoutTenantScope(...)`.
    - Proteger `MovimientoFinanciero` bloqueando el evento `deleting` en Eloquent (`return false;` o lanzando excepción).
 3. **Controladores y Servicios:**
    - Usar `ApiResource` / `ResourceController` retornando siempre JSON y códigos HTTP semánticos (`200`, `201`, `401`, `403`, `404`, `422`).

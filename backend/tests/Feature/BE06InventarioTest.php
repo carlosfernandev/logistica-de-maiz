@@ -168,19 +168,27 @@ class BE06InventarioTest extends TestCase
         $nodo = $this->makeNodo($tenant, $this->makeTerritorio());
 
         $service = app(InventarioService::class);
-        $service->registrarEntrada($nodo->id, 100, $jefe, 'Compra');
-        $salida = $service->registrarSalida($nodo->id, 40, $jefe, 'Despacho');
+        $context = app(\App\Support\TenantContext::class);
+
+        $salida = $context->run($tenant->id, function () use ($service, $nodo, $jefe) {
+            $service->registrarEntrada($nodo->id, 100, $jefe, 'Compra');
+
+            return $service->registrarSalida($nodo->id, 40, $jefe, 'Despacho');
+        });
 
         $response = $this->requestAs($this->login($jefe))->getJson('/api/inventario')->assertOk();
         $this->assertSame('60.00', $this->stockOf($response->json('nodos'), $nodo->id));
 
-        $service->registrarReversa($salida, $jefe, 'Despacho anulado');
+        $context->run($tenant->id, fn () => $service->registrarReversa($salida, $jefe, 'Despacho anulado'));
 
         $response = $this->requestAs($this->login($jefe))->getJson('/api/inventario')->assertOk();
         $this->assertSame('100.00', $this->stockOf($response->json('nodos'), $nodo->id));
 
         $this->expectException(ValidationException::class);
-        $service->registrarReversa($salida->fresh(), $jefe, 'Doble reversa');
+        $context->run(
+            $tenant->id,
+            fn () => $service->registrarReversa($salida->fresh(), $jefe, 'Doble reversa'),
+        );
     }
 
     public function test_total_en_transito_counts_only_open_trips(): void

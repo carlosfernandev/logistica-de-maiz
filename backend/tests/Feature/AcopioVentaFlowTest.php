@@ -116,8 +116,10 @@ class AcopioVentaFlowTest extends TestCase
             'cantidad_recibida' => '58.00',
         ])->assertOk()->assertJsonPath('cantidad_recibida', '58.00');
 
-        $pedido = PedidoVenta::findOrFail($pedidoEntregadoId);
-        $cuentaPorCobrar = $pedido->cuentaPorCobrar;
+        $cuentaPorCobrar = app(\App\Support\TenantContext::class)->run(
+            $tenant->id,
+            fn () => PedidoVenta::findOrFail($pedidoEntregadoId)->cuentaPorCobrar,
+        );
         $movimientoId = $this->as($tokenJefe)->postJson('/api/finanzas/movimientos', [
             'cuenta_id' => $cuentaPorCobrar->id,
             'monto' => '500.00',
@@ -130,17 +132,19 @@ class AcopioVentaFlowTest extends TestCase
         ])->assertCreated()->assertJsonPath('tipo', 'reversa')->assertJsonPath('saldo_posterior', '1160.00');
 
         $this->assertSame('1160.00', $this->as($tokenJefe)->getJson('/api/finanzas/saldos')->json('por_cobrar.saldo_total'));
-        $salidaCancelada = MovimientoInventario::where('tipo', 'salida')
-            ->where('referencia_type', PedidoVenta::class)
-            ->where('referencia_id', $pedidoCanceladoId)
-            ->firstOrFail();
-        $this->assertDatabaseHas('movimientos_inventario', [
-            'tipo' => 'reversa',
-            'referencia_type' => MovimientoInventario::class,
-            'referencia_id' => $salidaCancelada->id,
-            'qq' => '50.00',
-        ]);
-        $this->assertDatabaseHas('viajes', ['id' => $viajeId, 'merma' => '2.00']);
-        $this->assertSame(2, MovimientoFinanciero::where('cuenta_id', $cuentaPorCobrar->id)->count());
+        app(\App\Support\TenantContext::class)->run($tenant->id, function () use ($pedidoCanceladoId, $viajeId, $cuentaPorCobrar): void {
+            $salidaCancelada = MovimientoInventario::where('tipo', 'salida')
+                ->where('referencia_type', PedidoVenta::class)
+                ->where('referencia_id', $pedidoCanceladoId)
+                ->firstOrFail();
+            $this->assertDatabaseHas('movimientos_inventario', [
+                'tipo' => 'reversa',
+                'referencia_type' => MovimientoInventario::class,
+                'referencia_id' => $salidaCancelada->id,
+                'qq' => '50.00',
+            ]);
+            $this->assertDatabaseHas('viajes', ['id' => $viajeId, 'merma' => '2.00']);
+            $this->assertSame(2, MovimientoFinanciero::where('cuenta_id', $cuentaPorCobrar->id)->count());
+        });
     }
 }

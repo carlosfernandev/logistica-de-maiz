@@ -104,8 +104,10 @@ class BE07PedidosTest extends TestCase
             ->assertStatus(422)->assertJsonValidationErrors('estado');
         $this->as($token)->putJson('/api/pedidos/'.$pedidoId.'/estado', ['estado' => 'Procesando'])
             ->assertStatus(422)->assertJsonValidationErrors('estado');
-        $this->assertSame(0, MovimientoInventario::where('tipo', 'salida')->count());
-        $this->assertSame('Pendiente', PedidoVenta::findOrFail($pedidoId)->estado);
+        app(\App\Support\TenantContext::class)->run($tenant->id, function () use ($pedidoId): void {
+            $this->assertSame(0, MovimientoInventario::where('tipo', 'salida')->count());
+            $this->assertSame('Pendiente', PedidoVenta::findOrFail($pedidoId)->estado);
+        });
     }
 
     public function test_delivery_records_received_quantity_and_generates_receivable_and_invoice_is_available(): void

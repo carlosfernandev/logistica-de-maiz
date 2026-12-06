@@ -61,7 +61,7 @@ Se considera mitigado el bloque P0 cuando:
 - [x] P0 — [02-tokens-sin-expiracion-ni-rotacion.md](autenticacion-sesion/02-tokens-sin-expiracion-ni-rotacion.md)
 - [x] P0 — [02-escrituras-sin-control-de-rol.md](autorizacion-privilegios/02-escrituras-sin-control-de-rol.md)
 - [x] P0 — [01-escalada-admin-a-jefe.md](autorizacion-privilegios/01-escalada-admin-a-jefe.md)
-- [ ] P1 — [01-global-scope-fail-open.md](multitenancy/01-global-scope-fail-open.md)
+- [x] P1 — [01-global-scope-fail-open.md](multitenancy/01-global-scope-fail-open.md)
 - [ ] P1 — [04-registro-publico-tenants-sin-controles.md](autenticacion-sesion/04-registro-publico-tenants-sin-controles.md)
 - [ ] P1 — [03-ciclo-vida-usuarios-ausente.md](autenticacion-sesion/03-ciclo-vida-usuarios-ausente.md)
 - [ ] P1 — [05-token-en-sessionstorage-sin-csp.md](autenticacion-sesion/05-token-en-sessionstorage-sin-csp.md)
@@ -69,7 +69,7 @@ Se considera mitigado el bloque P0 cuando:
 
 ## Siguiente paso
 
-1. Tomar [`multitenancy/01-global-scope-fail-open.md`](multitenancy/01-global-scope-fail-open.md) (inicio del bloque P1, con el bloque P0 mitigado).
-2. Revisar `BelongsToTenant` y los flujos sin contexto de tenant (login, seeders, jobs, consola) para hacer el aislamiento *fail-closed*.
-3. Implementar pruebas de integración y verificar la suite completa sin regresiones entre tenants.
-4. Registrar evidencia de verificación y marcar el quinto ítem como completado en este checklist antes de pasar al siguiente.
+1. Tomar [`autenticacion-sesion/04-registro-publico-tenants-sin-controles.md`](autenticacion-sesion/04-registro-publico-tenants-sin-controles.md).
+2. Revisar `POST /api/tenants` (`StoreTenantRequest`, `TenantController`, `TenantRegistrationService`) para endurecer validaciones, rate limit y prevención de enumeración/abuso.
+3. Implementar pruebas de integración para los controles antiabuso de alta pública.
+4. Registrar evidencia de verificación y marcar el sexto ítem como completado en este checklist antes de pasar al siguiente.

@@ -140,8 +140,10 @@ class TenantIsolationTest extends TestCase
 
         $this->assertDatabaseHas('cuentas_financieras', ['id' => $cuentaA->id, 'saldo_pendiente' => '400.00']);
         $this->assertDatabaseHas('movimientos_financieros', ['id' => $movimientoA, 'tenant_id' => $tenantA->id]);
-        $this->assertSame(0, Viaje::where('tenant_id', $tenantB->id)->count());
-        $this->assertSame(0, PedidoVenta::where('tenant_id', $tenantB->id)->count());
-        $this->assertCount(1, MovimientoFinanciero::where('tenant_id', $tenantA->id)->get());
+        app(\App\Support\TenantContext::class)->withoutTenantScope(function () use ($tenantA, $tenantB): void {
+            $this->assertSame(0, Viaje::where('tenant_id', $tenantB->id)->count());
+            $this->assertSame(0, PedidoVenta::where('tenant_id', $tenantB->id)->count());
+            $this->assertCount(1, MovimientoFinanciero::where('tenant_id', $tenantA->id)->get());
+        });
     }
 }

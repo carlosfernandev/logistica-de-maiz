@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\LoginRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Support\TenantContext;
 use App\Support\TokenPolicy;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -33,9 +34,11 @@ class AuthController extends Controller
             return $blocked;
         }
 
-        // Login runs before any tenant context exists, so the global scope is
-        // inactive and the email can be resolved across all tenants.
-        $user = User::where('email', $email)->first();
+        // Login runs before any tenant context exists, so it explicitly uses
+        // the audited bypass to resolve the user email across all tenants.
+        $user = app(TenantContext::class)->withoutTenantScope(
+            fn (): ?User => User::where('email', $email)->first(),
+        );
 
         if ($user === null || ! Hash::check($data['password'], $user->password)) {
             $this->recordFailedLogin($keys, $email, $request->ip(), $user !== null);
