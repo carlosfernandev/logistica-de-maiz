@@ -22,6 +22,7 @@ import type { User } from '../../../shared/types/api.types';
 import { getDashboardMetrics } from '../services/dashboardApi';
 import type { DashboardMetrics } from '../types/dashboard.types';
 import { ActivityPanel } from '../components/ActivityPanel';
+import { ActionableInbox } from '../components/ActionableInbox';
 import { QuickActions } from '../components/QuickActions';
 
 import styles from './DashboardPage.module.css';
@@ -197,6 +198,13 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
           />
         )}
       </section>
+
+      <ActionableInbox
+        role={user.rol}
+        actionable={metrics?.actionable ?? null}
+        loading={loading}
+        onNavigate={onNavigate}
+      />
 
       <div className={styles['dashboard-lower-grid']}>
         <ActivityPanel

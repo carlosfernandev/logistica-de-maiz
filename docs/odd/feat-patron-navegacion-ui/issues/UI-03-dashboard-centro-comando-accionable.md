@@ -2,7 +2,7 @@
 
 ## Metadatos
 
-- **Estado:** Abierto
+- **Estado:** Completado
 - **Área:** Frontend / Dashboard (`features/dashboard/`)
 - **Depende de:** `UI-02`
 - **Fuente:** `01-indicaciones.md` (§3)
