@@ -23,7 +23,9 @@ Route::post('/tenants', [TenantController::class, 'store'])->middleware('throttl
 
 Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::get('/user', fn (Request $request) => new UserResource($request->user()));
+    Route::post('/auth/refresh', [AuthController::class, 'refresh']);
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/logout-all', [AuthController::class, 'logoutAll']);
 
     Route::post('/users', [UserController::class, 'store'])
         ->middleware('role:Admin');

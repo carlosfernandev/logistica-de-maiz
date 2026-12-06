@@ -58,7 +58,7 @@ Se considera mitigado el bloque P0 cuando:
 ## Checklist de ejecución
 
 - [x] P0 — [01-login-sin-rate-limit-ni-bloqueo.md](autenticacion-sesion/01-login-sin-rate-limit-ni-bloqueo.md)
-- [ ] P0 — [02-tokens-sin-expiracion-ni-rotacion.md](autenticacion-sesion/02-tokens-sin-expiracion-ni-rotacion.md)
+- [x] P0 — [02-tokens-sin-expiracion-ni-rotacion.md](autenticacion-sesion/02-tokens-sin-expiracion-ni-rotacion.md)
 - [ ] P0 — [02-escrituras-sin-control-de-rol.md](autorizacion-privilegios/02-escrituras-sin-control-de-rol.md)
 - [ ] P0 — [01-escalada-admin-a-jefe.md](autorizacion-privilegios/01-escalada-admin-a-jefe.md)
 - [ ] P1 — [01-global-scope-fail-open.md](multitenancy/01-global-scope-fail-open.md)
@@ -69,7 +69,7 @@ Se considera mitigado el bloque P0 cuando:
 
 ## Siguiente paso
 
-1. Tomar [`autenticacion-sesion/02-tokens-sin-expiracion-ni-rotacion.md`](autenticacion-sesion/02-tokens-sin-expiracion-ni-rotacion.md).
-2. Revisar la configuración actual de Sanctum y emitir tokens con expiración, rotación/renovación y revocación consistente.
-3. Implementar pruebas de integración de expiración, rotación y revocación.
-4. Registrar evidencia de verificación y marcar el segundo ítem como completado en este checklist antes de pasar al siguiente.
+1. Tomar [`autorizacion-privilegios/02-escrituras-sin-control-de-rol.md`](autorizacion-privilegios/02-escrituras-sin-control-de-rol.md).
+2. Revisar rutas de escritura y lectura sensible en `backend/routes/api.php` y aplicar mínimo privilegio por rol/policy.
+3. Implementar pruebas de integración por rol y aislamiento entre tenants.
+4. Registrar evidencia de verificación y marcar el tercer ítem como completado en este checklist antes de pasar al siguiente.

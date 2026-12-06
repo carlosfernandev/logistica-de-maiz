@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateTenantPricesRequest;
 use App\Http\Resources\TenantResource;
 use App\Http\Resources\UserResource;
 use App\Services\TenantRegistrationService;
+use App\Support\TokenPolicy;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -19,11 +20,12 @@ class TenantController extends Controller
     {
         [$tenant, $jefe] = $service->register($request->validated());
 
-        $token = $jefe->createToken('api')->plainTextToken;
+        $issued = TokenPolicy::issueApiToken($jefe);
 
         return response()->json([
-            'token' => $token,
+            'token' => $issued['token'],
             'token_type' => 'Bearer',
+            'expires_at' => $issued['expires_at'],
             'tenant' => new TenantResource($tenant),
             'user' => new UserResource($jefe->load('tenant')),
         ], Response::HTTP_CREATED);

@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\LoginRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Support\TokenPolicy;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
@@ -51,11 +53,12 @@ class AuthController extends Controller
             'ip' => $request->ip(),
         ]);
 
-        $token = $user->createToken('api')->plainTextToken;
+        $issued = TokenPolicy::issueApiToken($user);
 
         return response()->json([
-            'token' => $token,
+            'token' => $issued['token'],
             'token_type' => 'Bearer',
+            'expires_at' => $issued['expires_at'],
             'user' => new UserResource($user->load('tenant')),
         ]);
     }
@@ -128,6 +131,35 @@ class AuthController extends Controller
     }
 
     /**
+     * Rotate the current Bearer token and revoke the previous one.
+     */
+    public function refresh(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $currentToken = $user->currentAccessToken();
+
+        $issued = DB::transaction(function () use ($user, $currentToken): array {
+            $currentToken->delete();
+
+            return TokenPolicy::issueApiToken($user);
+        });
+
+        Log::info('auth.token.rotated', [
+            'user_id' => $user->id,
+            'tenant_id' => $user->tenant_id,
+            'old_token_id' => $currentToken->id,
+            'ip' => $request->ip(),
+        ]);
+
+        return response()->json([
+            'token' => $issued['token'],
+            'token_type' => 'Bearer',
+            'expires_at' => $issued['expires_at'],
+            'user' => new UserResource($user->load('tenant')),
+        ]);
+    }
+
+    /**
      * Revoke the token used for the current request.
      */
     public function logout(Request $request): JsonResponse
@@ -136,6 +168,27 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Sesión cerrada.',
+        ]);
+    }
+
+    /**
+     * Revoke all active tokens for the authenticated user across all devices.
+     */
+    public function logoutAll(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $revokedCount = $user->tokens()->delete();
+
+        Log::info('auth.logout_all', [
+            'user_id' => $user->id,
+            'tenant_id' => $user->tenant_id,
+            'revoked_tokens' => $revokedCount,
+            'ip' => $request->ip(),
+        ]);
+
+        return response()->json([
+            'message' => 'Todas las sesiones fueron cerradas.',
+            'revoked_tokens' => $revokedCount,
         ]);
     }
 }
