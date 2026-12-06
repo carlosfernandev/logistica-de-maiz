@@ -18,8 +18,8 @@ use App\Http\Resources\UserResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/tenants', [TenantController::class, 'store']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/tenants', [TenantController::class, 'store'])->middleware('throttle:tenant-signup');
 
 Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::get('/user', fn (Request $request) => new UserResource($request->user()));
