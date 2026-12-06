@@ -50,3 +50,47 @@ Inspirados en los elementos visuales de la referencia:
    - Uso de insignias tipo marcador (*map-pin*) en tonos verde (`#5CB85C`), cian (`#29A3B8`) y kraft (`#B68B5E`) para distinguir visualmente `Finca`, `Centro de Acopio` y `Punto de Venta`.
 4. **Iconografía:**
    - **Lucide React** (`stroke-width: 1.75px`), utilizando íconos concretos del dominio: `Truck` (viajes/camiones), `Warehouse` (bodega/acopio), `Wheat` o `Package` (lotes/quintales), `MapPin` (nodos/territorios), `Scale` (pesaje/merma) y `Wallet` / `Receipt` (finanzas/facturas).
+
+## 5. Patrón de Navegación Orientada al Proceso, Centro de Comando y Comportamiento Móvil
+
+### 5.1 Navegación Orientada al Proceso (Menú Lateral)
+
+El menú lateral sigue el orden cronológico del flujo del grano, utilizando **títulos limpios sin prefijos numéricos ni corchetes**, y ocultando automáticamente las secciones restringidas según el rol autenticado (`Jefe`, `Admin`, `Recolector`, `Conductor`):
+
+| Orden | Título en menú | Propósito operativo | Roles visibles |
+|---:|---|---|---|
+| 1 | **Panel de Control** | Resumen diario y bandejas accionables | `Jefe`, `Admin`, `Recolector`, `Conductor` |
+| 2 | **Abastecimiento** | Órdenes de recolección y recepciones | `Jefe`, `Recolector` |
+| 3 | **Logística y Acopio** | Viajes y seguimiento de carga | `Jefe`, `Admin`, `Conductor` |
+| 4 | **Ventas y Entregas** | Pedidos de compradores | `Jefe`, `Admin` |
+| 5 | **Caja y Saldos** | Cuentas por pagar y por cobrar | `Jefe` |
+| 6 | **Configuración** | Catálogos (fincas, clientes, camiones) | `Jefe`, `Admin` |
+| 7 | **Administración** | Gestión de usuarios operativos | `Admin` |
+
+### 5.2 Bandejas Accionables en el Dashboard (`WF-02`)
+
+Además de los KPIs principales (`tabular-nums`), el **Panel de Control** presenta bloques de **Tareas Pendientes Hoy** que enlazan directamente a la acción correspondiente:
+
+- Recepciones pendientes de confirmación de precio final $\rightarrow$ enlace directo a **Abastecimiento** para aprobar precio.
+- Comparativa de stock disponible frente a stock comprometido en pedidos.
+- Pedidos pendientes/pagados con stock suficiente $\rightarrow$ botón directo a **Ventas y Entregas** para despachar.
+- Entregas confirmadas con saldo pendiente de cobro $\rightarrow$ botón directo a **Caja y Saldos** para registrar el cobro.
+
+### 5.3 Banner de Siguiente Paso (Next-Best-Action)
+
+Las vistas de detalle (en especial `WF-05` **Ventas y Entregas**) incorporan un banner contextual que destaca **un único botón primario (`#1D70B8`)** con la siguiente acción lógica permitida:
+
+- Si un pedido supera el stock disponible del nodo origen, se bloquea el despacho, se muestra la advertencia de faltante y se ofrece enlace directo a **Abastecimiento** para crear una orden de recolección.
+- Al confirmar la entrega (`Enviado`), el banner muestra de inmediato el acceso directo para registrar el cobro en **Caja y Saldos**.
+
+### 5.4 Selector de Vista Previa de Rol (`Jefe` / `Admin`)
+
+Cuando el usuario autenticado tiene rol `Jefe` o `Admin`, la interfaz ofrece un **Selector de Vista Previa de Rol** (`Vista Jefe`, `Vista Recolector`, `Vista Conductor`) para inspeccionar el menú y las pantallas filtradas de cada rol sin cerrar sesión ni alterar el token activo.
+
+### 5.5 Comportamiento Visual Móvil (`< 768px` / `360px`)
+
+Para garantizar operación en campo sin desplazamiento horizontal (`RNF-004`, `RNF-005`):
+
+- **Barra superior compacta (`56px`):** a la izquierda, botón hamburguesa (`Menu` con área táctil mínima `44×44 px`) + título corto de la vista o nombre truncado del tenant (`text-overflow: ellipsis`); a la derecha, insignia compacta de rol, botón de cierre de sesión y **atajo rápido en campo** para `Recolector` (`+ Recepción`) y `Conductor` (`Mi Viaje`).
+- **Cajón deslizable (`268px`):** oculto por defecto (`translateX(-100%)`), superpuesto sobre `backdrop` semitransparente oscuro al abrirse, con **cierre automático** al seleccionar una ruta, tocar el `backdrop` o presionar `Escape`.
+- **Ubicación de Vista Previa de Rol en móvil:** en pantallas `< 768px`, el selector se ubica dentro del cajón lateral para no saturar los `360px` superiores.
