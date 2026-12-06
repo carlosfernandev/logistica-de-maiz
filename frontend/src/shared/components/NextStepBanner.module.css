@@ -1,0 +1,104 @@
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-canvas);
+}
+
+.info {
+  border-color: color-mix(
+    in srgb,
+    var(--brand-primary) 35%,
+    var(--border-subtle)
+  );
+}
+
+.warning {
+  border-color: color-mix(
+    in srgb,
+    var(--brand-accent) 55%,
+    var(--border-subtle)
+  );
+  background: color-mix(in srgb, var(--brand-accent) 10%, var(--bg-surface));
+}
+
+.success {
+  border-color: color-mix(
+    in srgb,
+    var(--status-success) 45%,
+    var(--border-subtle)
+  );
+  background: color-mix(in srgb, var(--status-success) 10%, var(--bg-surface));
+}
+
+.copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.info .icon {
+  color: var(--brand-primary);
+}
+
+.warning .icon {
+  color: var(--status-danger);
+}
+
+.success .icon {
+  color: var(--status-success);
+}
+
+.title {
+  display: block;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.description {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.button {
+  align-self: flex-start;
+  min-height: 38px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--brand-primary);
+  color: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 768px) {
+  .banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .button {
+    align-self: center;
+    flex: 0 0 auto;
+  }
+}

@@ -102,7 +102,17 @@ function AppContent() {
         {activePage === 'administracion' && <AdministracionPage />}
         {activePage === 'acopio' && <AcopioPage user={effectiveUser} />}
         {activePage === 'viajes' && <ViajesPage user={effectiveUser} />}
-        {activePage === 'pedidos' && <PedidosPage user={effectiveUser} />}
+        {activePage === 'pedidos' && (
+          <PedidosPage
+            user={effectiveUser}
+            onNavigate={(page) =>
+              navigate(
+                NAVIGATION.find((item) => item.key === page)?.path ||
+                  '/dashboard',
+              )
+            }
+          />
+        )}
         {activePage === 'finanzas' && <FinanzasPage user={effectiveUser} />}
       </AppLayout>
     </>

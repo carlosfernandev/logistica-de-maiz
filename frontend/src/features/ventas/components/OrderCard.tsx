@@ -12,6 +12,7 @@ import {
   formatDate,
   formatQuantity,
 } from '../../../shared/utils/formatters';
+import { NextStepBanner } from '../../../shared/components/NextStepBanner';
 import { StatusStepper } from './StatusStepper';
 import type { EstadoPedido, Pedido } from '../types/ventas.types';
 
@@ -21,7 +22,9 @@ import { cx } from '../../../shared/utils/cx';
 interface Props {
   order: Pedido;
   canManage: boolean;
+  availableStock: number;
   busy: boolean;
+  onNavigate: (page: string) => void;
   onStatus: (
     id: number,
     status: EstadoPedido,
@@ -48,7 +51,9 @@ const NEXT: Partial<
 export function OrderCard({
   order,
   canManage,
+  availableStock,
   busy,
+  onNavigate,
   onStatus,
   onInvoice,
   onDownload,
@@ -58,6 +63,11 @@ export function OrderCard({
   const [showInvoice, setShowInvoice] = useState(false);
   const [error, setError] = useState('');
   const next = NEXT[order.estado];
+  const requestedQq = Number(order.cantidad_solicitada || 0);
+  const insufficientStock =
+    (order.estado === 'Pendiente' || order.estado === 'Pagado') &&
+    requestedQq > availableStock;
+  const shortageQq = Math.max(0, requestedQq - availableStock);
   async function transition(status: EstadoPedido) {
     setError('');
     try {
@@ -108,6 +118,40 @@ export function OrderCard({
         </strong>
       </header>
       <StatusStepper status={order.estado} />
+      {canManage && insufficientStock && (
+        <NextStepBanner
+          tone="warning"
+          title="Stock insuficiente para despachar"
+          description={`Faltan ${formatQuantity(shortageQq)} qq en ${order.nodo_origen?.nombre || 'el nodo'} (disponible: ${formatQuantity(availableStock)} qq).`}
+          actionLabel="Crear orden de recolección"
+          onAction={() => onNavigate('acopio')}
+        />
+      )}
+      {canManage && !insufficientStock && next && (
+        <NextStepBanner
+          tone="info"
+          title="Siguiente paso recomendado"
+          description={
+            next.status === 'Pagado'
+              ? 'Registra el pago previo o inicia el procesamiento cuando corresponda.'
+              : next.status === 'Procesando'
+                ? 'Hay stock suficiente en el nodo origen para iniciar el despacho.'
+                : 'Ingresa la cantidad recibida y confirma la entrega en destino.'
+          }
+          actionLabel={next.label}
+          disabled={busy}
+          onAction={() => void transition(next.status)}
+        />
+      )}
+      {canManage && order.estado === 'Enviado' && (
+        <NextStepBanner
+          tone="success"
+          title="Entrega confirmada"
+          description="El pedido fue entregado. Registra el cobro correspondiente en finanzas."
+          actionLabel="Registrar cobro en Caja y Saldos"
+          onAction={() => onNavigate('finanzas')}
+        />
+      )}
       <div className={styles['sales-items-table']}>
         <div className={styles['sales-items-head']}>
           <span>Descripción</span>
@@ -191,7 +235,9 @@ export function OrderCard({
               className={[styles['primary-button'], styles['small-action']]
                 .filter(Boolean)
                 .join(' ')}
-              disabled={busy}
+              disabled={
+                busy || (next.status === 'Procesando' && insufficientStock)
+              }
               onClick={() => void transition(next.status)}
             >
               {next.label}

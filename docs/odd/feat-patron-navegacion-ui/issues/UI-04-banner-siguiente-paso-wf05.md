@@ -2,7 +2,7 @@
 
 ## Metadatos
 
-- **Estado:** Abierto
+- **Estado:** Completado
 - **Área:** Frontend / Ventas y Componentes Compartidos (`shared/components/`, `features/ventas/`)
 - **Depende de:** `UI-02`
 - **Fuente:** `01-indicaciones.md` (§4)

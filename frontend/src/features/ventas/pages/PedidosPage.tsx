@@ -25,7 +25,13 @@ import type {
 import styles from './PedidosPage.module.css';
 import { cx } from '../../../shared/utils/cx';
 
-export function PedidosPage({ user }: { user: User }) {
+export function PedidosPage({
+  user,
+  onNavigate,
+}: {
+  user: User;
+  onNavigate: (page: string) => void;
+}) {
   const canManage = user.rol === 'Jefe';
   const [orders, setOrders] = useState<Pedido[]>([]);
   const [buyers, setBuyers] = useState<BuyerOption[]>([]);
@@ -224,21 +230,29 @@ export function PedidosPage({ user }: { user: User }) {
           </div>
         ) : shown.length ? (
           <div className={styles['sales-order-list']}>
-            {shown.map((order) => (
-              <OrderCard
-                key={order.id}
-                order={order}
-                canManage={canManage}
-                busy={busyId === order.id}
-                onStatus={(id, state, received) =>
-                  withBusy(id, () => changeOrderStatus(id, state, received))
-                }
-                onInvoice={(id, number) =>
-                  withBusy(id, () => saveInvoice(id, number))
-                }
-                onDownload={(id) => withBusy(id, () => downloadReceipt(id))}
-              />
-            ))}
+            {shown.map((order) => {
+              const availableStock = Number(
+                stock.find((row) => row.nodo_id === order.nodo_origen_id)
+                  ?.stock_qq ?? 0,
+              );
+              return (
+                <OrderCard
+                  key={order.id}
+                  order={order}
+                  canManage={canManage}
+                  availableStock={availableStock}
+                  busy={busyId === order.id}
+                  onNavigate={onNavigate}
+                  onStatus={(id, state, received) =>
+                    withBusy(id, () => changeOrderStatus(id, state, received))
+                  }
+                  onInvoice={(id, number) =>
+                    withBusy(id, () => saveInvoice(id, number))
+                  }
+                  onDownload={(id) => withBusy(id, () => downloadReceipt(id))}
+                />
+              );
+            })}
           </div>
         ) : (
           <div className={styles['empty-state']}>

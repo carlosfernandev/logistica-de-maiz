@@ -25,10 +25,8 @@ Este índice ordena los issues derivados de [`01-indicaciones.md`](01-indicacion
 - [x] `UI-01` — [UI-01-documentar-patron-navegacion-ui.md](issues/UI-01-documentar-patron-navegacion-ui.md)
 - [x] `UI-02` — [UI-02-applayout-navegacion-movil-vista-previa.md](issues/UI-02-applayout-navegacion-movil-vista-previa.md)
 - [x] `UI-03` — [UI-03-dashboard-centro-comando-accionable.md](issues/UI-03-dashboard-centro-comando-accionable.md)
-- [ ] `UI-04` — [UI-04-banner-siguiente-paso-wf05.md](issues/UI-04-banner-siguiente-paso-wf05.md)
+- [x] `UI-04` — [UI-04-banner-siguiente-paso-wf05.md](issues/UI-04-banner-siguiente-paso-wf05.md)
 
 ## Siguiente paso
 
-1. Tomar [`issues/UI-04-banner-siguiente-paso-wf05.md`](issues/UI-04-banner-siguiente-paso-wf05.md) (último issue de este índice).
-2. Crear `NextStepBanner` en `shared/components/` e integrarlo en `WF-05` (`OrderCard.tsx` / `PedidosPage.tsx`) con bloqueo por stock insuficiente y acceso directo a `Caja y Saldos` tras `Enviado`.
-3. Verificar con `npm run format && npm run lint && npm run typecheck && npm run build` y marcar `UI-04` como completado.
+Todos los issues (`UI-01` a `UI-04`) de este índice han sido implementados y verificados.
