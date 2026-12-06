@@ -85,8 +85,9 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
             />
           </h1>
           <p>
-            Este es el pulso operativo de{' '}
-            <strong>{user.tenant?.nombre || 'tu asociación'}</strong>.
+            Pulso operativo de{' '}
+            <strong>{user.tenant?.nombre || 'tu asociación'}</strong> · Vista{' '}
+            <strong>{user.rol}</strong>.
           </p>
         </div>
         <button

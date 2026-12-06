@@ -3,11 +3,12 @@
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  padding: 0 8px;
-  border: 1px solid var(--border-subtle);
+  padding: 0 10px;
+  border: 1px solid
+    color-mix(in srgb, var(--brand-primary) 45%, var(--border-subtle));
   border-radius: 6px;
-  background: var(--bg-canvas);
-  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--bg-surface));
+  color: var(--brand-primary);
 }
 
 .select {
