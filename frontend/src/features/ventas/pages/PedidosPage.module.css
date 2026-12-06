@@ -278,10 +278,9 @@
 }
 .order-item-editor {
   display: grid;
-  grid-template-columns: minmax(180px, 1.8fr) minmax(100px, 0.8fr) minmax(
-      120px,
-      0.9fr
-    ) minmax(100px, 0.8fr) 34px;
+  grid-template-columns:
+    minmax(180px, 1.8fr) minmax(100px, 0.8fr) minmax(120px, 0.9fr)
+    minmax(100px, 0.8fr) 34px;
   align-items: end;
   gap: 9px;
   padding: 10px;
@@ -483,10 +482,9 @@
 .sales-items-head,
 .sales-item-row {
   display: grid;
-  grid-template-columns: minmax(150px, 1.6fr) minmax(80px, 0.8fr) minmax(
-      90px,
-      0.8fr
-    ) minmax(95px, 0.8fr);
+  grid-template-columns:
+    minmax(150px, 1.6fr) minmax(80px, 0.8fr) minmax(90px, 0.8fr)
+    minmax(95px, 0.8fr);
   gap: 8px;
   padding: 9px 11px;
   font-size: calc(10px + var(--desktop-text-increment, 0px));
@@ -738,10 +736,9 @@
   }
   .sales-items-head,
   .sales-item-row {
-    grid-template-columns: minmax(80px, 1.2fr) minmax(48px, 0.7fr) minmax(
-        62px,
-        0.8fr
-      ) minmax(68px, 0.8fr);
+    grid-template-columns:
+      minmax(80px, 1.2fr) minmax(48px, 0.7fr) minmax(62px, 0.8fr)
+      minmax(68px, 0.8fr);
     gap: 4px;
     padding: 8px 6px;
     font-size: calc(8px + var(--desktop-text-increment, 0px));

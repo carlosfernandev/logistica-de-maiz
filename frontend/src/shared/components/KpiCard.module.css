@@ -73,7 +73,8 @@
   overflow: hidden;
   color: color-mix(in srgb, var(--text-secondary) 40%, var(--text-primary));
   font:
-    700 clamp(calc(21px + var(--desktop-text-increment, 0px)), 2.1vw, 27px) Manrope,
+    700 clamp(calc(21px + var(--desktop-text-increment, 0px)), 2.1vw, 27px)
+      Manrope,
     sans-serif;
   letter-spacing: -0.05em;
   text-overflow: ellipsis;

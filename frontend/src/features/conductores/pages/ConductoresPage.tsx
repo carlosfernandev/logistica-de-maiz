@@ -140,7 +140,10 @@ export function ConductoresPage() {
               />
               <small>Mínimo 8 caracteres.</small>
             </label>
-            <button className={controls.primaryButton} disabled={saving}>
+            <button
+              className={controls.primaryButton}
+              disabled={saving}
+            >
               {saving ? 'Registrando…' : 'Registrar conductor'}
             </button>
           </form>
