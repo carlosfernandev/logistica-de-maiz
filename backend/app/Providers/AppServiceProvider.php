@@ -36,6 +36,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-users', fn (User $user): bool => in_array($user->rol, ['Jefe', 'Admin'], true));
 
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(20)->by($request->ip() ?: 'unknown'));
-        RateLimiter::for('tenant-signup', fn (Request $request) => Limit::perHour(10)->by($request->ip() ?: 'unknown'));
+        RateLimiter::for('tenant-signup', fn (Request $request) => Limit::perHour(5)->by($request->ip() ?: 'unknown'));
     }
 }

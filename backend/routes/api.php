@@ -20,6 +20,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 Route::post('/tenants', [TenantController::class, 'store'])->middleware('throttle:tenant-signup');
+Route::get('/tenants/verify-email/{user}/{hash}', [TenantController::class, 'verifyEmail'])
+    ->middleware(['signed', 'throttle:tenant-signup'])
+    ->name('tenants.verify-email');
 
 Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::get('/user', fn (Request $request) => new UserResource($request->user()));

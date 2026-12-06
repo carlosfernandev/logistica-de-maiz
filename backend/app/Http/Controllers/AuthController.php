@@ -48,6 +48,18 @@ class AuthController extends Controller
             ], Response::HTTP_UNAUTHORIZED);
         }
 
+        if ($user->email_verified_at === null) {
+            Log::warning('auth.login.unverified', [
+                'user_id' => $user->id,
+                'tenant_id' => $user->tenant_id,
+                'ip' => $request->ip(),
+            ]);
+
+            return response()->json([
+                'message' => 'Debes verificar tu correo electrónico antes de iniciar sesión.',
+            ], Response::HTTP_FORBIDDEN);
+        }
+
         $this->clearLoginAttempts($keys);
 
         Log::info('auth.login.succeeded', [

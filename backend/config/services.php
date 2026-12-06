@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'onboarding' => [
+        'invite_token' => env('TENANT_SIGNUP_INVITE_TOKEN'),
+    ],
+
 ];

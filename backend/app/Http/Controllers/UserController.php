@@ -36,6 +36,8 @@ class UserController extends Controller
 
         abort_unless(in_array($data['rol'], ['Recolector', 'Conductor'], true), Response::HTTP_FORBIDDEN);
 
+        $data['email_verified_at'] = now();
+
         $user = User::create($data);
 
         Log::info('users.created', [
