@@ -1,30 +1,32 @@
 import { LogOut, Menu, Plus, Truck } from 'lucide-react';
-import type { User, UserRole } from '../types/api.types';
-import { RolePreviewSwitch } from './RolePreviewSwitch';
+import type { User } from '../types/api.types';
 
 import styles from './TopBar.module.css';
 
 interface TopBarProps {
   user: User;
-  effectiveRole: UserRole;
   activeLabel: string;
   tenantName: string;
   onOpenMenu: () => void;
   onNavigate: (page: string) => void;
-  onChangePreviewRole: (role: UserRole) => void;
   onLogout: () => void;
 }
 
 export function TopBar({
   user,
-  effectiveRole,
   activeLabel,
   tenantName,
   onOpenMenu,
   onNavigate,
-  onChangePreviewRole,
   onLogout,
 }: TopBarProps) {
+  const initials = user.name
+    .split(' ')
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+
   return (
     <header className={styles.topbar}>
       <div className={styles.left}>
@@ -50,7 +52,7 @@ export function TopBar({
         </div>
       </div>
       <div className={styles.right}>
-        {effectiveRole === 'Recolector' && (
+        {user.rol === 'Recolector' && (
           <button
             type="button"
             className={styles.quickButton}
@@ -63,7 +65,7 @@ export function TopBar({
             Recepción
           </button>
         )}
-        {effectiveRole === 'Conductor' && (
+        {user.rol === 'Conductor' && (
           <button
             type="button"
             className={styles.quickButton}
@@ -76,14 +78,13 @@ export function TopBar({
             Mi Viaje
           </button>
         )}
-        <div className={styles.desktopPreview}>
-          <RolePreviewSwitch
-            realRole={user.rol}
-            effectiveRole={effectiveRole}
-            onChange={onChangePreviewRole}
-          />
+        <div className={styles.profile}>
+          <span className={styles.avatar}>{initials}</span>
+          <div className={styles.profileCopy}>
+            <strong>{user.name}</strong>
+            <small>{user.rol}</small>
+          </div>
         </div>
-        <span className={styles.roleBadge}>{effectiveRole}</span>
         <button
           type="button"
           className={styles.logoutButton}

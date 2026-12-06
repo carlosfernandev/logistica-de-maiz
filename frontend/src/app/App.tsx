@@ -11,7 +11,6 @@ import { FinanzasPage } from '../features/finanzas/pages/FinanzasPage';
 import { AdministracionPage } from '../features/administracion/pages/AdministracionPage';
 import { AppLayout } from '../shared/components/AppLayout';
 import { allowedPath, NAVIGATION } from '../shared/constants/navigation';
-import type { UserRole } from '../shared/types/api.types';
 
 import styles from './App.module.css';
 
@@ -19,13 +18,6 @@ function AppContent() {
   const { user, isAuthenticated, checkingSession, login, logout } = useAuth();
   const { path, navigate } = useRouter();
   const [permissionMessage, setPermissionMessage] = useState('');
-  const [previewRole, setPreviewRole] = useState<UserRole | null>(null);
-
-  const canPreviewRoles = user?.rol === 'Jefe' || user?.rol === 'Admin';
-  const effectiveRole: UserRole =
-    user && canPreviewRoles && previewRole
-      ? previewRole
-      : (user?.rol ?? 'Jefe');
 
   useEffect(() => {
     const show = (event: Event) => {
@@ -43,9 +35,9 @@ function AppContent() {
     if (checkingSession) return;
     if (!isAuthenticated && path !== '/login') navigate('/login');
     if (isAuthenticated && path === '/login') navigate('/dashboard');
-    if (isAuthenticated && user && !allowedPath(path, effectiveRole))
+    if (isAuthenticated && user && !allowedPath(path, user.rol))
       navigate('/dashboard');
-  }, [checkingSession, isAuthenticated, path, user, effectiveRole, navigate]);
+  }, [checkingSession, isAuthenticated, path, user, navigate]);
 
   if (checkingSession)
     return (
@@ -62,7 +54,6 @@ function AppContent() {
       />
     );
 
-  const effectiveUser = { ...user, rol: effectiveRole };
   const activeItem = NAVIGATION.find((item) => item.path === path);
   const activePage = activeItem?.key || 'dashboard';
   return (
@@ -77,19 +68,17 @@ function AppContent() {
       )}
       <AppLayout
         user={user}
-        effectiveRole={effectiveRole}
         activePage={activePage}
         onNavigate={(page) =>
           navigate(
             NAVIGATION.find((item) => item.key === page)?.path || '/dashboard',
           )
         }
-        onChangePreviewRole={setPreviewRole}
         onLogout={logout}
       >
         {activePage === 'dashboard' && (
           <DashboardPage
-            user={effectiveUser}
+            user={user}
             onNavigate={(page) =>
               navigate(
                 NAVIGATION.find((item) => item.key === page)?.path ||
@@ -100,11 +89,11 @@ function AppContent() {
         )}
         {activePage === 'catalogos' && <CatalogosPage />}
         {activePage === 'administracion' && <AdministracionPage />}
-        {activePage === 'acopio' && <AcopioPage user={effectiveUser} />}
-        {activePage === 'viajes' && <ViajesPage user={effectiveUser} />}
+        {activePage === 'acopio' && <AcopioPage user={user} />}
+        {activePage === 'viajes' && <ViajesPage user={user} />}
         {activePage === 'pedidos' && (
           <PedidosPage
-            user={effectiveUser}
+            user={user}
             onNavigate={(page) =>
               navigate(
                 NAVIGATION.find((item) => item.key === page)?.path ||
@@ -113,7 +102,7 @@ function AppContent() {
             }
           />
         )}
-        {activePage === 'finanzas' && <FinanzasPage user={effectiveUser} />}
+        {activePage === 'finanzas' && <FinanzasPage user={user} />}
       </AppLayout>
     </>
   );

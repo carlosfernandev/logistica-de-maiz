@@ -1,32 +1,25 @@
 import { Wheat, X } from 'lucide-react';
 import { NAVIGATION } from '../constants/navigation';
 import type { UserRole } from '../types/api.types';
-import { RolePreviewSwitch } from './RolePreviewSwitch';
 
 import styles from './SidebarNav.module.css';
 
 interface SidebarNavProps {
-  realRole: UserRole;
-  effectiveRole: UserRole;
+  role: UserRole;
   activePage: string;
   tenantName: string;
   onNavigate: (page: string) => void;
-  onChangePreviewRole: (role: UserRole) => void;
   onCloseMobile: () => void;
 }
 
 export function SidebarNav({
-  realRole,
-  effectiveRole,
+  role,
   activePage,
   tenantName,
   onNavigate,
-  onChangePreviewRole,
   onCloseMobile,
 }: SidebarNavProps) {
-  const visibleItems = NAVIGATION.filter((item) =>
-    item.roles.includes(effectiveRole),
-  );
+  const visibleItems = NAVIGATION.filter((item) => item.roles.includes(role));
 
   return (
     <>
@@ -56,13 +49,6 @@ export function SidebarNav({
       <div className={styles.tenantCard}>
         <span>ASOCIACIÓN ACTIVA</span>
         <strong title={tenantName}>{tenantName}</strong>
-      </div>
-      <div className={styles.mobilePreview}>
-        <RolePreviewSwitch
-          realRole={realRole}
-          effectiveRole={effectiveRole}
-          onChange={onChangePreviewRole}
-        />
       </div>
       <nav
         className={styles.nav}

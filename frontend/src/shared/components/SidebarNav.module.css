@@ -57,10 +57,6 @@
   text-overflow: ellipsis;
 }
 
-.mobilePreview {
-  display: flex;
-}
-
 .nav {
   flex: 1;
   display: flex;
