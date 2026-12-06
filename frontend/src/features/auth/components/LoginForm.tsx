@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { HttpError } from '../../../shared/api/httpClient';
+import { DemoCredentials } from './DemoCredentials';
 
 import styles from '../pages/LoginPage.module.css';
 
@@ -99,6 +100,13 @@ export function LoginForm({ onLogin, onSuccess }: LoginFormProps) {
           sesión.
         </span>
       </div>
+      <DemoCredentials
+        onSelect={(demoEmail, demoPassword) => {
+          setEmail(demoEmail);
+          setPassword(demoPassword);
+          setError('');
+        }}
+      />
     </form>
   );
 }
