@@ -1,5 +1,7 @@
 # Sistema de Gestión de Acopio y Logística de Maíz
 
+> https://github.com/carlosfernandev/logistica-de-maiz
+
 Plataforma SaaS **multitenant** para asociaciones y comercializadoras que compran maíz en fincas, consolidan cargas en camiones y venden a compradores balanceadores. El aislamiento de datos se aplica por asociación (**tenant**) a nivel de fila en PostgreSQL y token Bearer.
 
 **Stack:** Laravel 13 API REST stateless (Sanctum, JSON) + React 19 SPA con Vite + PostgreSQL 16 sobre Docker Compose.  
