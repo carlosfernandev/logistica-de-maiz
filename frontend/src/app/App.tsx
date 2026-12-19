@@ -9,6 +9,7 @@ import { ViajesPage } from '../features/viajes/pages/ViajesPage';
 import { PedidosPage } from '../features/ventas/pages/PedidosPage';
 import { FinanzasPage } from '../features/finanzas/pages/FinanzasPage';
 import { AdministracionPage } from '../features/administracion/pages/AdministracionPage';
+import { PrimerosPasosPage } from '../features/onboarding/pages/PrimerosPasosPage';
 import { AppLayout } from '../shared/components/AppLayout';
 import { allowedPath, NAVIGATION } from '../shared/constants/navigation';
 
@@ -103,6 +104,17 @@ function AppContent() {
           />
         )}
         {activePage === 'finanzas' && <FinanzasPage user={user} />}
+        {activePage === 'primeros-pasos' && (
+          <PrimerosPasosPage
+            user={user}
+            onNavigate={(page) =>
+              navigate(
+                NAVIGATION.find((item) => item.key === page)?.path ||
+                  '/dashboard',
+              )
+            }
+          />
+        )}
       </AppLayout>
     </>
   );

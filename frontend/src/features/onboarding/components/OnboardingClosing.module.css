@@ -1,0 +1,82 @@
+.closingCard {
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--status-success);
+}
+
+.copy h2 {
+  margin: 0 0 4px;
+  font:
+    700 18px Manrope,
+    sans-serif;
+  color: var(--text-primary);
+}
+
+.copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primaryButton,
+.resetButton {
+  min-height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border: 1px solid var(--brand-primary);
+  background: var(--brand-primary);
+  color: var(--bg-surface);
+}
+
+.resetButton {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.primaryButton:focus-visible,
+.resetButton:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .closingCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

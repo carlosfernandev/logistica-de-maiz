@@ -94,3 +94,11 @@ Para garantizar operación en campo sin desplazamiento horizontal (`RNF-004`, `R
 - **Barra superior compacta (`56px`):** a la izquierda, botón hamburguesa (`Menu` con área táctil mínima `44×44 px`) + título corto de la vista o nombre truncado del tenant (`text-overflow: ellipsis`); a la derecha, insignia compacta de rol, botón de cierre de sesión y **atajo rápido en campo** para `Recolector` (`+ Recepción`) y `Conductor` (`Mi Viaje`).
 - **Cajón deslizable (`268px`):** oculto por defecto (`translateX(-100%)`), superpuesto sobre `backdrop` semitransparente oscuro al abrirse, con **cierre automático** al seleccionar una ruta, tocar el `backdrop` o presionar `Escape`.
 - **Ubicación de Vista Previa de Rol en móvil:** en pantallas `< 768px`, el selector se ubica dentro del cajón lateral para no saturar los `360px` superiores.
+
+### 5.6 Onboarding por Rol (`Primeros pasos`, `/primeros-pasos`)
+
+La aplicación incluye una pantalla permanente de guía de negocio accesible para los cuatro roles (`Jefe`, `Admin`, `Recolector`, `Conductor`) desde el menú lateral y desde un banner descartable en el Panel de Control:
+
+- **Enfoque de dominio:** explica el flujo del grano y cuatro conceptos base (*acopio*, *quintal (qq)*, *merma* y *cuenta por pagar/cobrar*) sin alterar ni duplicar la lógica de permisos del backend.
+- **Contenido aislado por rol:** filtra estrictamente por `user.rol`, detallando qué hace y qué no puede hacer cada rol, con enlaces directos a sus módulos operativos y miniaturas declarativas (`aria-hidden="true"`) construidas con tokens y CSS Modules.
+- **Persistencia local por tenant y usuario:** almacena pasos completados, cierre del banner y última visita en `localStorage` bajo `maiz:onboarding:v1:<tenant_id>:<user_id>`, con acción **Reiniciar recorrido** que limpia únicamente esa clave sin afectar el token de sesión.

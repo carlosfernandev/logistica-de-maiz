@@ -23,6 +23,7 @@ import { getDashboardMetrics } from '../services/dashboardApi';
 import type { DashboardMetrics } from '../types/dashboard.types';
 import { ActivityPanel } from '../components/ActivityPanel';
 import { ActionableInbox } from '../components/ActionableInbox';
+import { OnboardingBanner } from '../components/OnboardingBanner';
 import { QuickActions } from '../components/QuickActions';
 
 import styles from './DashboardPage.module.css';
@@ -118,6 +119,10 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
           </button>
         </div>
       )}
+      <OnboardingBanner
+        user={user}
+        onOpenGuide={() => onNavigate('primeros-pasos')}
+      />
       <div className={styles['section-title-row']}>
         <div>
           <span className={styles['section-kicker']}>EN UN VISTAZO</span>

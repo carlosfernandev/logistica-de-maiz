@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   ClipboardList,
   Coins,
+  Compass,
   LayoutDashboard,
   MapPinned,
   Truck,
@@ -67,6 +68,13 @@ export const NAVIGATION: NavigationItem[] = [
     path: '/administracion',
     icon: UserRoundCog,
     roles: ['Admin'],
+  },
+  {
+    label: 'Primeros pasos',
+    key: 'primeros-pasos',
+    path: '/primeros-pasos',
+    icon: Compass,
+    roles: ['Jefe', 'Admin', 'Recolector', 'Conductor'],
   },
 ];
 

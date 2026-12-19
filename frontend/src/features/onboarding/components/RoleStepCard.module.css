@@ -1,0 +1,116 @@
+.card,
+.copyColumn {
+  display: flex;
+  flex-direction: column;
+}
+.card {
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  gap: 14px;
+}
+.cardDone {
+  border-color: color-mix(
+    in srgb,
+    var(--status-success) 55%,
+    var(--border-subtle)
+  );
+}
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.number {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--brand-accent) 22%, var(--bg-surface));
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.titleGroup h3 {
+  margin: 0;
+  font:
+    700 15px Manrope,
+    sans-serif;
+  color: var(--text-primary);
+}
+.checkButton,
+.moduleLink {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.checkButton {
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.checkButtonDone {
+  border-color: var(--status-success);
+  background: color-mix(in srgb, var(--status-success) 14%, var(--bg-surface));
+  color: color-mix(in srgb, var(--status-success) 68%, var(--text-primary));
+}
+.bodyGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.copyColumn {
+  gap: 10px;
+}
+.does {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+.cannotDo {
+  composes: formAlert from '../../../shared/styles/controls.module.css';
+  margin: 0;
+  align-items: flex-start;
+}
+
+.cannotDo svg {
+  margin-top: 2px;
+  color: var(--status-danger);
+}
+
+.moduleLink {
+  align-self: flex-start;
+  padding: 0 14px;
+  border: 1px solid var(--brand-primary);
+  background: var(--bg-surface);
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .bodyGrid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+    align-items: start;
+  }
+}
