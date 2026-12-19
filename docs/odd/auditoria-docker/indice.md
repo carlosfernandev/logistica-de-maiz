@@ -22,12 +22,10 @@ Este índice ordena los issues derivados de [`docs/auditoria-docker/`](../../aud
 ## Checklist de ejecución
 
 - [x] `DK-01` — [DK-01-redis-y-worker-en-laravel.md](issues/DK-01-redis-y-worker-en-laravel.md)
-- [ ] `DK-02` — [DK-02-dockerfile-multistage-y-non-root.md](issues/DK-02-dockerfile-multistage-y-non-root.md)
-- [ ] `DK-03` — [DK-03-compose-red-aislada-puertos-persistencia.md](issues/DK-03-compose-red-aislada-puertos-persistencia.md)
-- [ ] `DK-04` — [DK-04-healthchecks-arranque-resiliencia.md](issues/DK-04-healthchecks-arranque-resiliencia.md)
+- [x] `DK-02` — [DK-02-dockerfile-multistage-y-non-root.md](issues/DK-02-dockerfile-multistage-y-non-root.md)
+- [x] `DK-03` — [DK-03-compose-red-aislada-puertos-persistencia.md](issues/DK-03-compose-red-aislada-puertos-persistencia.md)
+- [x] `DK-04` — [DK-04-healthchecks-arranque-resiliencia.md](issues/DK-04-healthchecks-arranque-resiliencia.md)
 
 ## Siguiente paso
 
-1. Tomar [`issues/DK-02-dockerfile-multistage-y-non-root.md`](issues/DK-02-dockerfile-multistage-y-non-root.md).
-2. Crear `backend/.dockerignore` y migrar `backend/Dockerfile` a multi-stage (`builder`/`runtime`) con extensión `phpredis`, `composer install --no-dev --optimize-autoloader` y usuario `appuser` (`non-root`).
-3. Verificar tamaño de imagen, `whoami`/`id` y permisos en `storage/` y `bootstrap/cache/`.
+Todos los issues técnicos (`DK-01` a `DK-04`) están implementados y validados. Queda únicamente completar la **Fase 5** (validación cruzada en máquina ajena con revisor y estudiante evaluado) en [`informe-final-Carlos-Patiño.md`](../../auditoria-docker/informe/informe-final-Carlos-Patiño.md).
