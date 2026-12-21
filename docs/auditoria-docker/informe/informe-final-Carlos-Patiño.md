@@ -189,8 +189,8 @@ maiz-worker  |   2026-12-19 01:18:54 App\Jobs\GenerarComprobantePedidoJob ..... 
 
 ### 6.3 Sección C — Acta de Verificación Realizada a un Compañero
 
-* **Estudiante verificado (distinto al revisor):** [Nombre y apellidos completos]
-* **URL del repositorio verificado:** [Enlace GitHub / GitLab]
+* **Estudiante verificado (distinto al revisor):** Angel Alejandro Villón Panimboza
+* **URL del repositorio verificado:** https://github.com/angelcontres/crediflow
 * **Entorno de despliegue limpio:** [SO, versión de Docker / Docker Compose, fecha y hora]
 
 | $N.^{\circ}$ | Criterio de Auditoría | Verificación / Evidencia Técnica | Cumple (Sí/No) | Observaciones |
