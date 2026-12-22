@@ -45,6 +45,8 @@ services:
     container_name: maiz-backend
     env_file:
       - .env
+    environment:
+      RUN_MIGRATIONS: "true"
     ports:
       - "8000:8000"
     volumes:
@@ -61,7 +63,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 10s
+      start_period: 20s
     restart: unless-stopped
 
   worker:
@@ -71,6 +73,8 @@ services:
     container_name: maiz-worker
     env_file:
       - .env
+    environment:
+      RUN_MIGRATIONS: "false"
     command: ["php", "artisan", "queue:work", "redis", "--sleep=3", "--tries=3", "--max-time=3600"]
     volumes:
       - app_storage:/var/www/html/storage/app
@@ -80,6 +84,8 @@ services:
       db:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      app:
         condition: service_healthy
     restart: unless-stopped
 
