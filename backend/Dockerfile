@@ -28,7 +28,9 @@ WORKDIR /var/www/html
 
 COPY --from=builder /var/www/html /var/www/html
 
-RUN mkdir -p \
+RUN sed -i 's/\r$//' /var/www/html/docker/entrypoint.sh \
+    && chmod 755 /var/www/html/docker/entrypoint.sh \
+    && mkdir -p \
         storage/app/comprobantes \
         storage/framework/cache \
         storage/framework/sessions \
@@ -42,4 +44,5 @@ USER appuser
 
 EXPOSE 8000
 
+ENTRYPOINT ["/var/www/html/docker/entrypoint.sh"]
 CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
